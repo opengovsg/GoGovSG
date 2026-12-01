@@ -89,7 +89,7 @@
     "file-type": "^22.0.1",
     "helmet": "^4.6.0",
     "history": "^4.10.1",
-    "hot-shots": "^17.1.0",
+    "hot-shots": "^18.0.1",
     "i18next": "^26.7.2",
     "i18next-http-backend": "^4.0.10",
     "inversify": "^8.3.0",
