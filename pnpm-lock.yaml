@@ -453,8 +453,8 @@ importers:
         specifier: ^2.1.5
         version: 2.1.5
       '@types/validator':
-        specifier: ^13.15.10
-        version: 13.15.10
+        specifier: ^13.15.11
+        version: 13.15.11
       auto-changelog:
         specifier: ^2.6.0
         version: 2.6.0
@@ -3591,8 +3591,8 @@ packages:
   '@types/upng-js@2.1.5':
     resolution: {integrity: sha512-CzXg1lcCcWzrmYmke9BLbBPzb2DpdC1bXuXf0BtK3Bygvsozslei8S1bheDI1QUfZzZpMeQI5fywfnMj4CxocQ==}
 
-  '@types/validator@13.15.10':
-    resolution: {integrity: sha512-T8L6i7wCuyoK8A/ZeLYt1+q0ty3Zb9+qbSSvrIVitzT3YjZqkTZ40IbRsPanlB4h1QB3JVL1SYCdR6ngtFYcuA==}
+  '@types/validator@13.15.11':
+    resolution: {integrity: sha512-Hpk1k5wmmbVyQSJMDrr6p0BAoXEXQGwrruN6XIINxbN2EAK5RKhajZSWs3xqSSfU4+i/NhtF3EzlHE+KQt6n0Q==}
 
   '@types/ws@8.18.1':
     resolution: {integrity: sha512-ThVF6DCVhA8kUGy+aazFQ4kXQ7E1Ty7A3ypFOe0IcJV8O/M511G99AW24irKrW56Wt44yG9+ij8FaqoBGkuBXg==}
@@ -11924,7 +11924,7 @@ snapshots:
 
   '@types/upng-js@2.1.5': {}
 
-  '@types/validator@13.15.10': {}
+  '@types/validator@13.15.11': {}
 
   '@types/ws@8.18.1':
     dependencies:
@@ -16509,7 +16509,7 @@ snapshots:
   sequelize@6.37.8(pg@8.23.1)(supports-color@10.2.2):
     dependencies:
       '@types/debug': 4.1.13
-      '@types/validator': 13.15.10
+      '@types/validator': 13.15.11
       debug: 4.4.3(supports-color@10.2.2)
       dottie: 2.0.7
       inflection: 1.13.4
