@@ -173,7 +173,7 @@
     "commitizen": "^4.3.2",
     "concurrently": "^10.0.4",
     "copyfiles": "^2.4.1",
-    "csv-parse": "^7.0.2",
+    "csv-parse": "^7.0.3",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^10.8.0",
     "eslint-plugin-import": "^2.32.0",
