@@ -78,7 +78,7 @@
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "dd-trace": "^6.25.0",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "ejs": "^6.0.1",
     "express": "^5.2.1",
     "express-fileupload": "^1.5.2",
