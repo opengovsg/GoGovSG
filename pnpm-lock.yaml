@@ -456,8 +456,8 @@ importers:
         specifier: ^13.15.11
         version: 13.15.11
       auto-changelog:
-        specifier: ^2.6.0
-        version: 2.6.0
+        specifier: ^2.7.0
+        version: 2.7.0
       babel-loader:
         specifier: ^10.1.1
         version: 10.1.1(@babel/core@8.1.4)(webpack@5.113.0)
@@ -4087,8 +4087,8 @@ packages:
     resolution: {integrity: sha512-+q/t7Ekv1EDY2l6Gda6LLiX14rU9TV20Wa3ofeQmwPFZbOMo9DXrLbOjFaaclkXKWidIaopwAObQDqwWtGUjqg==}
     engines: {node: '>= 4.0.0'}
 
-  auto-changelog@2.6.0:
-    resolution: {integrity: sha512-jJgUkuWXQ7fPLPXOMQk/XSSmy7KvzpzhjJa6w660dq1KTEez/GW2CPckBra3jMMMMpcwxp84bOslo29qRCewzA==}
+  auto-changelog@2.7.0:
+    resolution: {integrity: sha512-8j2Al8+yObcZDe9dxXS2nvhRBPQW2X98OS0B+GF9VybUfTbDGvJVko3uQRF69HP83a2IK8DKQpZ759LtUc7hMA==}
     engines: {node: '>= 10'}
     hasBin: true
 
@@ -12359,7 +12359,7 @@ snapshots:
 
   at-least-node@1.0.0: {}
 
-  auto-changelog@2.6.0:
+  auto-changelog@2.7.0:
     dependencies:
       commander: 7.2.0
       handlebars: 4.7.10
