@@ -195,6 +195,19 @@ GoGovSG uses Github Actions and Serverless to deploy to AWS Elastic Beanstalk an
 |                           ECR_REPO                            |   Yes    | Name of repository in AWS ECR containing images                                     |
 |                         API_KEY_SALT                          |   Yes    | Salt used for APIKey hashing, guide to salt generation [here](#salt-generation)     |
 
+Lambda environment variables and VPC settings are read from SSM Parameter Store at deploy time, under `/<service>-<stage>/` (e.g. `/gogovsg-production/`). Settings changed in the Lambda console are overwritten on the next deploy.
+
+|       SSM Parameter       |     Type     | Used by                                 |
+| :-----------------------: | :----------: | :-------------------------------------- |
+|     LAMBDA_SUBNET_IDS     |  StringList  | migrate-url-to-user, migrate-user-links |
+| LAMBDA_SECURITY_GROUP_IDS |  StringList  | migrate-url-to-user, migrate-user-links |
+|       DATABASE_URL        | SecureString | migrate-url-to-user, migrate-user-links |
+|       ASSET_VARIANT       |    String    | bulk-qrcode-generation                  |
+|          DOMAIN           |    String    | bulk-qrcode-generation                  |
+|  BULK_GENERATION_BUCKET   |    String    | bulk-qrcode-generation                  |
+|   EB_CALLBACK_ENDPOINT    |    String    | bulk-qrcode-generation                  |
+|    EB_CALLBACK_SECRET     | SecureString | bulk-qrcode-generation                  |
+
 ## Operations
 
 ### Transferring links to a new owner or email address
@@ -280,7 +293,7 @@ devServer: {
 
 [ts-node-dev](https://github.com/whitecolor/ts-node-dev) will monitor for any changes in the server source code and automatically restart the server. This is used in development only. It watches changes to all files required from the entry point onwards, and will restart the node server whenever such files are modified.
 
-ts-node-dev also allows debugging via [Inspector](https://nodejs.org/en/docs/guides/debugging-getting-started/#inspector-clients). The quickest way to debug the application will be to use Chrome DevTools via chrome://inspect. VSCode users may want to add the following to their launch.json to quickly attach VSCode to the application for debugging:
+ts-node-dev also allows debugging via [Inspector](https://nodejs.org/en/learn/getting-started/debugging#inspector-clients). The quickest way to debug the application will be to use Chrome DevTools via chrome://inspect. VSCode users may want to add the following to their launch.json to quickly attach VSCode to the application for debugging:
 
 ```json
 {
