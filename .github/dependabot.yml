@@ -191,6 +191,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      codeql-action:
+        patterns:
+          - 'github/codeql-action/*'
 
   # Keeps the digest-pinned base image (see Dockerfile*) refreshed.
   - package-ecosystem: docker
