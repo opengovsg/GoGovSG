@@ -353,7 +353,10 @@ const LoginPage: FunctionComponent<LoginPageProps> = ({
                         {i18next.t('login.referrals.1.link')}
                       </Link>
                       , and {i18next.t('login.referrals.2.officerPhrase')} can
-                      use their {i18next.t('login.referrals.2.emailDomain')}{' '}
+                      use their{' '}
+                      {i18next.t('login.referrals.2.emailDomain', {
+                        defaultValue: '',
+                      })}{' '}
                       emails at{' '}
                       <Link
                         href={`https://${i18next.t('login.referrals.2.link')}`}
