@@ -17,6 +17,8 @@ export const i18nInit = i18next
     lng: 'en',
     fallbackLng: 'en',
     supportedLngs: ['en'],
+    // v27 treats "" as a missing key. Referral copy uses empty domains on purpose.
+    returnEmptyString: true,
     interpolation: {
       escapeValue: false, // React already safes from xss.
     },
