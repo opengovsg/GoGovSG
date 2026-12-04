@@ -1,4 +1,4 @@
-import { isValidGovEmail } from '../email'
+import { assertWhitelistedEmail, isValidGovEmail } from '../email'
 
 /**
  * Unit tests for isValidGovEmail.
@@ -45,5 +45,28 @@ describe('isValidGovEmail', () => {
     expect(
       isValidGovEmail('=?utf-7?b?JkFHWUFid0J2QUdJQVlRQnkt?=@agency.test.sg'),
     ).toBe(false)
+  })
+})
+
+describe('assertWhitelistedEmail', () => {
+  it('rejects a disallowed domain', () => {
+    expect(() => assertWhitelistedEmail('user@gmail.com')).toThrow(
+      'Email domain is not whitelisted.',
+    )
+  })
+
+  it('accepts a whitelisted domain', () => {
+    expect(() => assertWhitelistedEmail('user@agency.test.sg')).not.toThrow()
+  })
+
+  it('skips null and undefined', () => {
+    expect(() => assertWhitelistedEmail(null)).not.toThrow()
+    expect(() => assertWhitelistedEmail(undefined)).not.toThrow()
+  })
+
+  it('rejects non-strings instead of crashing', () => {
+    expect(() => assertWhitelistedEmail(123)).toThrow(
+      'Email domain is not whitelisted.',
+    )
   })
 })
