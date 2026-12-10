@@ -174,7 +174,7 @@
     "concurrently": "^10.0.7",
     "copyfiles": "^2.4.1",
     "csv-parse": "^7.0.3",
-    "cz-conventional-changelog": "^6.1.0",
+    "cz-conventional-changelog": "^6.1.1",
     "eslint": "^10.8.0",
     "eslint-plugin-import": "^2.32.0",
     "form-data": "^4.0.6",
