@@ -154,7 +154,7 @@
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.27",
     "@types/morgan": "^1.9.10",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.11",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^17.0.93",
     "@types/react-dom": "^17.0.26",
