@@ -122,8 +122,8 @@ importers:
         specifier: ^3.1186.0
         version: 3.1186.0(@aws-sdk/client-s3@3.1186.0)
       '@datadog/browser-rum':
-        specifier: ^7.19.0
-        version: 7.19.0
+        specifier: ^7.20.0
+        version: 7.20.0
       '@material-ui/core':
         specifier: ^4.12.4
         version: 4.12.4(@types/react@17.0.93)(react-dom@17.0.2(react@17.0.2))(react@17.0.2)
@@ -357,8 +357,8 @@ importers:
         specifier: ^21.3.0
         version: 21.3.0
       '@datadog/datadog-ci':
-        specifier: 5.29.0
-        version: 5.29.0
+        specifier: 5.30.0
+        version: 5.30.0
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2
@@ -1545,27 +1545,27 @@ packages:
   '@dabh/diagnostics@2.0.8':
     resolution: {integrity: sha512-R4MSXTVnuMzGD7bzHdW2ZhhdPC/igELENcq5IjEverBvq5hn1SXCWcsi6eSsdWP0/Ur+SItRRjAktmdoX/8R/Q==}
 
-  '@datadog/browser-core@7.19.0':
-    resolution: {integrity: sha512-Ubxx8kg1eH892fE/skMUD9AAzlyjs6MsGOzewVdATbU44IXIJuIFufCsm+bY7a2+nB0zX85g8u26LW1T2YIvqQ==}
+  '@datadog/browser-core@7.20.0':
+    resolution: {integrity: sha512-sBX6cKSgVCeoGaHWcnUh1JgHC4NE422fvsKainGYqFRbL0BOK8By6Az8soDCuDkq87zm2XgzyYyzKyQaMibYaQ==}
 
-  '@datadog/browser-rum-core@7.19.0':
-    resolution: {integrity: sha512-knyAaaiQpibS7rDDh1kTT7s2beP1xML5svHa9aGCNDWlP3Qsb+YYpFWKjSBdk4bKS53vf12/ZGN81I900htzpQ==}
+  '@datadog/browser-rum-core@7.20.0':
+    resolution: {integrity: sha512-A6MZayD0KaGkpii9K9vyKdTj2f/ZNMJo9w22ZXoPBQjTQUBtIuQyOU7+IWYgidzEpRZ7W+NND+tDs2B4wApl4A==}
 
-  '@datadog/browser-rum@7.19.0':
-    resolution: {integrity: sha512-bM7uezxt89EPbItIxwUNIf44vF0sJ3tInky3ftJkZlqNDbu9LLq4BVkxcn4bUoEmRBQWTDgRSnRvAZMPgobkIQ==}
+  '@datadog/browser-rum@7.20.0':
+    resolution: {integrity: sha512-JaktdAwYIRqxP9n5XqqjtvIlT1WfQsV4SiLTeqCu/8L6r3kpWBQvIbeUHXNacpLPIwWT+w7/y3cyDhi85q4m7w==}
     peerDependencies:
-      '@datadog/browser-logs': 7.19.0
+      '@datadog/browser-logs': 7.20.0
     peerDependenciesMeta:
       '@datadog/browser-logs':
         optional: true
 
-  '@datadog/datadog-ci@5.29.0':
-    resolution: {integrity: sha512-hHEI/DI+GHZTNmdiyJB8vrCGSiB1T63ScnlUBJ5bY8CFxpXBLy0eCOggYbAKgEINP9zMnRUF6DztLl9ddIdH1Q==}
+  '@datadog/datadog-ci@5.30.0':
+    resolution: {integrity: sha512-PF7zRZKLVzbxih8nUKAvWSG7HyIXsxopuHCeHSMlOTvsyELS3U0Quck+l3Y7XMcqGqlsGIdE16gKpSisEU5yIQ==}
     engines: {node: '>=20'}
     hasBin: true
 
-  '@datadog/js-core@0.0.23':
-    resolution: {integrity: sha512-AaDluda54W3mCsRGkjUEO2LjQQP3iwQKi5Lei1WDmGGV7kSb46GnAi6kEUN5PsgOZcQfdDIXEi3Qv27eMJoEDw==}
+  '@datadog/js-core@0.0.24':
+    resolution: {integrity: sha512-dHEafHWiP+mALA4koJtl+rsHDhFAvI8QGbt2KjZ5VaoRH4hjGZ1ID1PLTxjeKmUa2APoLR3LbgaHOehBQLuxjQ==}
 
   '@datadog/libdatadog-extras@0.21.0':
     resolution: {integrity: sha512-VgAlNdNtilutWsEoDy6cAtn1iRLVQuj84lppjGlrwfvMwoCJ40B4pIttrZr0R7n01a6H83zv2SNt7SiH3smJRg==}
@@ -9955,24 +9955,24 @@ snapshots:
       enabled: 2.0.0
       kuler: 2.0.0
 
-  '@datadog/browser-core@7.19.0':
+  '@datadog/browser-core@7.20.0':
     dependencies:
-      '@datadog/js-core': 0.0.23
+      '@datadog/js-core': 0.0.24
 
-  '@datadog/browser-rum-core@7.19.0':
+  '@datadog/browser-rum-core@7.20.0':
     dependencies:
-      '@datadog/browser-core': 7.19.0
-      '@datadog/js-core': 0.0.23
+      '@datadog/browser-core': 7.20.0
+      '@datadog/js-core': 0.0.24
 
-  '@datadog/browser-rum@7.19.0':
+  '@datadog/browser-rum@7.20.0':
     dependencies:
-      '@datadog/browser-core': 7.19.0
-      '@datadog/browser-rum-core': 7.19.0
-      '@datadog/js-core': 0.0.23
+      '@datadog/browser-core': 7.20.0
+      '@datadog/browser-rum-core': 7.20.0
+      '@datadog/js-core': 0.0.24
 
-  '@datadog/datadog-ci@5.29.0': {}
+  '@datadog/datadog-ci@5.30.0': {}
 
-  '@datadog/js-core@0.0.23': {}
+  '@datadog/js-core@0.0.24': {}
 
   '@datadog/libdatadog-extras@0.21.0':
     optional: true
