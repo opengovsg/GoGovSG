@@ -1,7 +1,6 @@
 name: Deploy to staging
 
-permissions:
-  contents: read
+permissions: {}
 
 # GHA is free for public repos
 # jactionlint ignore=concurrency-limits
@@ -34,6 +33,9 @@ jobs:
             serverless_service: health
             eb_env: health-staging
             use_existing_version: true
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/build-and-deploy.yml
     with:
       asset_variant: ${{ matrix.variant.asset_variant }}
@@ -43,7 +45,6 @@ jobs:
       eb_env: ${{ matrix.variant.eb_env }}
       branch_env: staging
       use_existing_version: ${{ matrix.variant.use_existing_version }}
+      aws_role_arn: arn:aws:iam::116366738264:role/go-stg-github-oidc-deploy-role
     secrets:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       DD_API_KEY: ${{ secrets.DD_API_KEY }}
