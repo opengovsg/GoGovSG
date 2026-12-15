@@ -3,6 +3,7 @@ import { ddEnv, ddService } from '../../../shared/util/environment-variables'
 
 const initMonitoring = () => {
   // Set before init so the first view event carries it
+  datadogRum.setGlobalContextProperty('team', 'go')
   datadogRum.setGlobalContextProperty('product', 'go')
   datadogRum.init({
     applicationId: '898ea704-7347-45dc-b40c-bf85359e062e',
