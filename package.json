@@ -59,7 +59,7 @@
     "@material-ui/lab": "4.0.0-alpha.61",
     "@opengovsg/confetti": "0.9.7",
     "@opengovsg/validators": "^1.4.1",
-    "@redux-devtools/extension": "^3.3.0",
+    "@redux-devtools/extension": "^4.0.1",
     "@types/papaparse": "^5.5.2",
     "archiver": "^8.0.0",
     "babel-polyfill": "^6.26.0",
