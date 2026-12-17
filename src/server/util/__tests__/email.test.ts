@@ -46,6 +46,18 @@ describe('isValidGovEmail', () => {
       isValidGovEmail('=?utf-7?b?JkFHWUFid0J2QUdJQVlRQnkt?=@agency.test.sg'),
     ).toBe(false)
   })
+
+  /**
+   * Forms addressed by nodemailer 10.6.7 security advisories; must be rejected
+   * before addresses reach nodemailer so validator and transport agree.
+   */
+  it('rejects nodemailer 10.6.7 address-parser bypass payloads', () => {
+    expect(isValidGovEmail('user@evil.com @agency.test.sg')).toBe(false)
+    expect(isValidGovEmail('victim . attacker@agency.test.sg')).toBe(false)
+    expect(isValidGovEmail('user1@agency.test.sg user2@agency.test.sg')).toBe(
+      false,
+    )
+  })
 })
 
 describe('assertWhitelistedEmail', () => {
