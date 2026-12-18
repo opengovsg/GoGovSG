@@ -17,6 +17,7 @@ export const i18nInit = i18next
     lng: 'en',
     fallbackLng: 'en',
     supportedLngs: ['en'],
+    returnEmptyString: true,
     interpolation: {
       escapeValue: false, // React already safes from xss.
     },
