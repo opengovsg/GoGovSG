@@ -479,6 +479,9 @@ importers:
       lint-staged:
         specifier: ^17.7.0
         version: 17.7.0
+      minimizer-webpack-plugin:
+        specifier: 5.16.2
+        version: 5.16.2(@swc/core@1.16.31)(clean-css@5.3.3)(esbuild@0.28.1)(html-minifier-terser@6.1.0)(postcss@8.5.25)(sharp@0.35.5(@types/node@24.13.3))(uglify-js@3.19.3)(webpack@5.114.0)
       node-mocks-http:
         specifier: ^1.18.1
         version: 1.18.1(@types/express@5.0.6)(@types/node@24.13.3)
