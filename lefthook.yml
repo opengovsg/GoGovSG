@@ -21,3 +21,5 @@ pre-push:
       run: pnpm run lint && pnpm exec commitlint --from origin/develop --to HEAD --verbose
     typecheck:
       run: pnpm run typecheck
+    format:
+      run: pnpm run format:check
