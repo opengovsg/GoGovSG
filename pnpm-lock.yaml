@@ -533,9 +533,6 @@ importers:
       sequelize-cli:
         specifier: 6.6.5
         version: 6.6.5
-      sequelize-mock:
-        specifier: ^0.10.2
-        version: 0.10.2
       serverless-plugin-include-dependencies:
         specifier: ^6.1.1
         version: 6.1.1(supports-color@10.2.2)
@@ -7584,9 +7581,6 @@ packages:
     resolution: {integrity: sha512-DqyISCULOaEbTM+rRQH4YvcUWeOC1XDiSKcjsC6TfAnT7W837mNkChJhtB/Z4FdCFHRCojmiP7zsrA4pARmacA==}
     engines: {node: '>=10.0.0'}
     hasBin: true
-
-  sequelize-mock@0.10.2:
-    resolution: {integrity: sha512-Vu95by/Bmhcx9PHKlZe+w7/7zw1AycV/SeevxQ5lDokAb50H7Kaf2SkjK5mqKxHWX6y/ICZ8JEfyMOg0nd1M2w==}
 
   sequelize-pool@7.1.0:
     resolution: {integrity: sha512-G9c0qlIWQSK29pR/5U2JF5dDQeqqHRragoyahj/Nx4KOOQ3CPPfzxnfqFPCSB7x5UgjOgnZ61nSxz+fjDpRlJg==}
@@ -16301,12 +16295,6 @@ snapshots:
       resolve: 1.22.12
       umzug: 2.3.0
       yargs: 16.2.2
-
-  sequelize-mock@0.10.2:
-    dependencies:
-      bluebird: 3.7.2
-      inflection: 1.13.4
-      lodash: 4.18.1
 
   sequelize-pool@7.1.0: {}
 
