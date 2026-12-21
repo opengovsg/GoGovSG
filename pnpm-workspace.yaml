@@ -1,4 +1,4 @@
-# The app's webpack config and several ambient @types imports assume a flat,
+# The app's rspack config and several ambient @types imports assume a flat,
 # npm-style node_modules (Node core-module polyfills, @types packages pulled
 # in only transitively) rather than declaring every one of those explicitly.
 # Hoisted linking matches npm's flat resolution instead of pnpm's isolated

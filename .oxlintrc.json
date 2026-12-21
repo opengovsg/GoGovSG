@@ -821,7 +821,7 @@
               "**/test/end-to-end/**",
               "**/test/integration/**",
               "**/*.test.ts",
-              "webpack.config.ts",
+              "rspack.config.ts",
               "playwright.config.ts"
             ]
           }

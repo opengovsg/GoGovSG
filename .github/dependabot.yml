@@ -13,14 +13,9 @@ updates:
     groups:
       # --- Build toolchains (tight coupling) ---
 
-      webpack:
+      rspack:
         patterns:
-          - webpack
-          - webpack-cli
-          - webpack-dev-server
-          - html-webpack-plugin
-          - clean-webpack-plugin
-          - swc-loader
+          - '@rspack/*'
 
       typescript:
         patterns:
@@ -149,12 +144,10 @@ updates:
 
       # --- Security updates: mirror critical toolchains ---
 
-      webpack-security:
+      rspack-security:
         applies-to: security-updates
         patterns:
-          - webpack
-          - webpack-cli
-          - webpack-dev-server
+          - '@rspack/*'
 
       typescript-security:
         applies-to: security-updates
