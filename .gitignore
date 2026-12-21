@@ -16,3 +16,6 @@ test-results
 test/end-to-end/.auth
 blob-report
 .env.*
+
+# Per-developer lefthook overrides
+lefthook-local.yml
