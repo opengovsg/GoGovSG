@@ -136,7 +136,7 @@ export default () => {
         new rspack.SwcJsMinimizerRspackPlugin({
           extractComments: true,
         }),
-        '...',
+        new rspack.LightningCssMinimizerRspackPlugin(),
       ],
     },
     devtool: 'source-map',
