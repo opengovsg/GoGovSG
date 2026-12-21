@@ -3,6 +3,7 @@ import { fileURLToPath } from 'url'
 import { createRequire } from 'module'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import { CleanWebpackPlugin } from 'clean-webpack-plugin'
+import MinimizerPlugin from 'minimizer-webpack-plugin'
 import webpack from 'webpack'
 
 import assetVariant from './src/shared/util/asset-variant.js'
@@ -131,6 +132,9 @@ export default () => {
       ],
       historyApiFallback: true,
       allowedHosts: 'all',
+    },
+    optimization: {
+      minimizer: [new MinimizerPlugin({ minify: MinimizerPlugin.swcMinify })],
     },
     devtool: 'source-map',
     plugins: [
