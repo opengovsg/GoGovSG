@@ -23,9 +23,9 @@ container
 // container.bind() mock registrations above by the compiler, but setup.ts's
 // bindInversifyDependencies() only binds an identifier if nothing else has
 // claimed it yet -- these mocks need to run first.
-const app = require('./setup').default
+const app = (await import('./setup')).default
 
-describe('GET /api/login/email/domains', () => {
+describe('GET /api/login/email/domains', async () => {
   test('return an email domain', async () => {
     const res = await request(app).get('/api/login/emaildomains')
 
@@ -34,7 +34,7 @@ describe('GET /api/login/email/domains', () => {
   })
 })
 
-describe('GET /api/login/message', () => {
+describe('GET /api/login/message', async () => {
   test('get back message banner', async () => {
     const res = await request(app).get('/api/login/message')
 
@@ -43,7 +43,7 @@ describe('GET /api/login/message', () => {
   })
 })
 
-describe('POST /api/login/otp', () => {
+describe('POST /api/login/otp', async () => {
   test('notify the generation of an OTP', async () => {
     const res = await request(app)
       .post('/api/login/otp')
@@ -54,7 +54,7 @@ describe('POST /api/login/otp', () => {
   })
 })
 
-describe('POST /api/login/verify', () => {
+describe('POST /api/login/verify', async () => {
   test('verify the OTP', async () => {
     // Prime cache
     getOtpCache().setOtpForEmail('otpgo.gov@open.test.sg', '127.0.0.1', {
@@ -69,7 +69,7 @@ describe('POST /api/login/verify', () => {
   })
 })
 
-describe('GET /api/login/isLoggedIn', () => {
+describe('GET /api/login/isLoggedIn', async () => {
   test('verify is loggedin', async () => {
     const res = await request(app)
       .get('/api/login/isLoggedIn')

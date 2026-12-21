@@ -1,22 +1,21 @@
-/* eslint-disable node/global-require */
-
-describe('SafeBrowsingService', () => {
-  const get = jest.fn()
-  const set = jest.fn()
-  const mockFetch = jest.fn()
+describe('SafeBrowsingService', async () => {
+  const get = vi.fn()
+  const set = vi.fn()
+  const mockFetch = vi.fn()
 
   const url = 'https://google.com'
 
-  afterAll(jest.resetModules)
+  afterAll(vi.resetModules)
 
-  describe('isThreat, without safeBrowsingKey', () => {
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+  describe('isThreat, without safeBrowsingKey', async () => {
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       safeBrowsingKey: '',
     }))
 
-    const { SafeBrowsingService } = require('..')
+    const { SafeBrowsingService } = await import('..')
     const service = new SafeBrowsingService({ get, set })
 
     it('always returns false', async () => {
@@ -27,20 +26,21 @@ describe('SafeBrowsingService', () => {
     })
   })
 
-  describe('isThreat, with safeBrowsingKey but log-only', () => {
-    jest.resetModules()
+  describe('isThreat, with safeBrowsingKey but log-only', async () => {
+    vi.resetModules()
 
-    jest.mock('../../../../config', () => ({
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: true,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
+    vi.doMock('cross-fetch', () => ({ default: mockFetch }))
 
-    const { SafeBrowsingService } = require('..')
+    const { SafeBrowsingService } = await import('..')
     const service = new SafeBrowsingService({ get, set })
 
-    beforeEach(() => {
+    beforeEach(async () => {
       get.mockReset()
       set.mockReset()
       mockFetch.mockReset()
@@ -56,7 +56,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when fetchWebRiskData is empty', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -67,7 +67,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when fetchWebRiskData is null', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -78,7 +78,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('only returns false when response is not ok', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({ error: { message: '' } })
       mockFetch.mockResolvedValue({ ok: false, json })
 
@@ -89,7 +89,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('does not throw when response is not ok and the error body has no error field (e.g. a gateway 502)', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({
         ok: false,
@@ -102,7 +102,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('does not throw when the response body is not valid JSON', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockRejectedValue(new SyntaxError('Unexpected token < in JSON'))
       mockFetch.mockResolvedValue({
         ok: false,
@@ -115,7 +115,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('throws when the response is ok but the body is not valid JSON', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockRejectedValue(new SyntaxError('Unexpected token < in JSON'))
       mockFetch.mockResolvedValue({
         ok: true,
@@ -135,7 +135,7 @@ describe('SafeBrowsingService', () => {
           expireTime: '2024-03-20T05:29:41.898456500Z',
         },
       }
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(result)
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -146,20 +146,21 @@ describe('SafeBrowsingService', () => {
     })
   })
 
-  describe('isThreat, with safeBrowsingKey and active', () => {
-    jest.resetModules()
+  describe('isThreat, with safeBrowsingKey and active', async () => {
+    vi.resetModules()
 
-    jest.mock('../../../../config', () => ({
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: false,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
+    vi.doMock('cross-fetch', () => ({ default: mockFetch }))
 
-    const { SafeBrowsingService } = require('..')
+    const { SafeBrowsingService } = await import('..')
     const service = new SafeBrowsingService({ get, set })
 
-    beforeEach(() => {
+    beforeEach(async () => {
       get.mockReset()
       set.mockReset()
       mockFetch.mockReset()
@@ -175,7 +176,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when fetchWebRiskData is empty', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -186,7 +187,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when fetchWebRiskData is null', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -197,7 +198,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('throws when response is not ok', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
       mockFetch.mockResolvedValue({ ok: false, json })
 
@@ -208,7 +209,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('still throws (fails closed) when response is not ok and the error body is malformed', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockRejectedValue(new SyntaxError('Unexpected token < in JSON'))
       mockFetch.mockResolvedValue({
         ok: false,
@@ -221,7 +222,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('throws when the response is ok but the body is not valid JSON', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockRejectedValue(new SyntaxError('Unexpected token < in JSON'))
       mockFetch.mockResolvedValue({
         ok: true,
@@ -241,7 +242,7 @@ describe('SafeBrowsingService', () => {
           expireTime: '2024-03-20T05:29:41.898456500Z',
         },
       }
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(result)
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -252,20 +253,20 @@ describe('SafeBrowsingService', () => {
     })
 
     it('sends the API key in a header, not in the URL', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({ ok: true, json })
 
       await service.isThreat(url)
 
-      const { safeBrowsingKey } = require('../../../../config')
+      const { safeBrowsingKey } = await import('../../../../config')
       const [endpoint, options] = mockFetch.mock.calls[0]
       expect(endpoint).not.toContain('key=')
       expect(options.headers['X-Goog-Api-Key']).toBe(safeBrowsingKey)
     })
 
     it('sets a timeout on the request', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -276,7 +277,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('retries once when the request fails', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch
         .mockRejectedValueOnce(new Error('read ECONNRESET'))
@@ -287,7 +288,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('retries once on a 5xx response', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch
         .mockResolvedValueOnce({ ok: false, status: 502, json })
@@ -298,9 +299,9 @@ describe('SafeBrowsingService', () => {
     })
 
     it('retries once when reading the response body fails', async () => {
-      const failedJson = jest.fn()
+      const failedJson = vi.fn()
       failedJson.mockRejectedValue(new Error('read ECONNRESET'))
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch
         .mockResolvedValueOnce({ ok: true, status: 200, json: failedJson })
@@ -318,7 +319,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('does not retry a 4xx response', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({ error: { message: 'API key not valid' } })
       mockFetch.mockResolvedValue({ ok: false, status: 400, json })
 
@@ -327,21 +328,22 @@ describe('SafeBrowsingService', () => {
     })
   })
 
-  describe('isThreatBulk, without safeBrowsingKey', () => {
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+  describe('isThreatBulk, without safeBrowsingKey', async () => {
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       safeBrowsingKey: '',
     }))
-    jest.mock('cross-fetch', () => mockFetch)
+    vi.doMock('cross-fetch', () => ({ default: mockFetch }))
 
-    const { SafeBrowsingService } = require('..')
+    const { SafeBrowsingService } = await import('..')
     const service = new SafeBrowsingService({ get, set })
 
-    beforeEach(() => {
+    beforeEach(async () => {
       mockFetch.mockReset()
     })
-    const spy = jest.spyOn(service, 'fetchWebRiskData')
+    const spy = vi.spyOn(service, 'fetchWebRiskData')
 
     it('always returns false', async () => {
       await expect(service.isThreatBulk([url, url])).resolves.toBeFalsy()
@@ -350,29 +352,30 @@ describe('SafeBrowsingService', () => {
     })
   })
 
-  describe('isThreatBulk, with safeBrowsingKey but log-only', () => {
-    jest.resetModules()
+  describe('isThreatBulk, with safeBrowsingKey but log-only', async () => {
+    vi.resetModules()
 
-    jest.mock('../../../../config', () => ({
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: true,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
+    vi.doMock('cross-fetch', () => ({ default: mockFetch }))
 
-    const { SafeBrowsingService } = require('..')
+    const { SafeBrowsingService } = await import('..')
     const service = new SafeBrowsingService({ get, set })
-    const spy = jest.spyOn(service, 'fetchWebRiskData')
+    const spy = vi.spyOn(service, 'fetchWebRiskData')
 
     const urls = [url, url, url, url]
 
-    beforeEach(() => {
+    beforeEach(async () => {
       mockFetch.mockReset()
       spy.mockClear()
     })
 
     it('returns false when fetchWebRiskData is empty', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -382,7 +385,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when fetchWebRiskData is null', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -392,7 +395,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when any response is not ok', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json
         .mockResolvedValueOnce({ error: { message: '' } })
         .mockResolvedValue({})
@@ -412,9 +415,9 @@ describe('SafeBrowsingService', () => {
           expireTime: '2024-03-20T05:29:41.898456500Z',
         },
       }
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
-      const jsonThreat = jest.fn()
+      const jsonThreat = vi.fn()
       jsonThreat.mockResolvedValue(result)
       mockFetch
         .mockResolvedValueOnce({ ok: true, json: jsonThreat })
@@ -428,29 +431,30 @@ describe('SafeBrowsingService', () => {
     })
   })
 
-  describe('isThreatBulk, with safeBrowsingKey and active', () => {
-    jest.resetModules()
+  describe('isThreatBulk, with safeBrowsingKey and active', async () => {
+    vi.resetModules()
 
-    jest.mock('../../../../config', () => ({
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: false,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
+    vi.doMock('cross-fetch', () => ({ default: mockFetch }))
 
-    const { SafeBrowsingService } = require('..')
+    const { SafeBrowsingService } = await import('..')
     const service = new SafeBrowsingService({ get, set })
-    const spy = jest.spyOn(service, 'fetchWebRiskData')
+    const spy = vi.spyOn(service, 'fetchWebRiskData')
 
     const urls = [url, url, url, url]
 
-    beforeEach(() => {
+    beforeEach(async () => {
       mockFetch.mockReset()
       spy.mockClear()
     })
 
     it('returns false when all fetchWebRiskData are empty', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -460,7 +464,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('returns false when fetchWebRiskData is null', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
       mockFetch.mockResolvedValue({ ok: true, json })
 
@@ -470,7 +474,7 @@ describe('SafeBrowsingService', () => {
     })
 
     it('throws when any response is not ok', async () => {
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
       mockFetch
         .mockResolvedValue({ ok: true, json })
@@ -488,9 +492,9 @@ describe('SafeBrowsingService', () => {
           expireTime: '2024-03-20T05:29:41.898456500Z',
         },
       }
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue(null)
-      const jsonThreat = jest.fn()
+      const jsonThreat = vi.fn()
       jsonThreat.mockResolvedValue(result)
       mockFetch
         .mockResolvedValueOnce({ ok: true, json: jsonThreat })
@@ -511,7 +515,7 @@ describe('SafeBrowsingService', () => {
         { length: MAX_BULK_UPLOAD_SIZE },
         (_, i) => `https://example.com/${i}`,
       )
-      const json = jest.fn()
+      const json = vi.fn()
       json.mockResolvedValue({})
       mockFetch.mockImplementation(
         () =>
@@ -520,13 +524,13 @@ describe('SafeBrowsingService', () => {
           }),
       )
 
-      jest.useFakeTimers()
+      vi.useFakeTimers()
       let isDone = false
       service.isThreatBulk(manyUrls).then(() => {
         isDone = true
       })
-      await jest.advanceTimersByTimeAsync(LOAD_BALANCER_TIMEOUT_MS)
-      jest.useRealTimers()
+      await vi.advanceTimersByTimeAsync(LOAD_BALANCER_TIMEOUT_MS)
+      vi.useRealTimers()
 
       expect(isDone).toBe(true)
     })

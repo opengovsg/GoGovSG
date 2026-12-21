@@ -4,12 +4,10 @@ import {
   BULK_QR_DOWNLOAD_MAPPINGS,
 } from '../../../shared/constants'
 
-/* eslint-disable node/global-require */
-
 /**
  * Unit tests for Mailer.
  */
-describe('Mailer tests', () => {
+describe('Mailer tests', async () => {
   const testMailBody = {
     to: 'alexis@open.gov.sg',
     body: 'Hi',
@@ -17,22 +15,23 @@ describe('Mailer tests', () => {
     senderDomain: 'go.gov.sg',
   } as MailBody
 
-  const mockFetch = jest.fn()
+  const mockFetch = vi.fn()
 
-  beforeEach(() => {
-    jest.resetModules()
+  beforeEach(async () => {
+    vi.resetModules()
     mockFetch.mockReset()
   })
 
-  afterAll(jest.resetModules)
+  afterAll(vi.resetModules)
 
-  describe('sendPostmanMail', () => {
+  describe('sendPostmanMail', async () => {
     it('should throw error if postman api key is undefined', async () => {
-      jest.mock('../../config', () => ({
+      vi.doMock('../../config', async () => ({
+        ...(await import('../../../../test/server/config')).configMock,
         logger: console,
         postmanApiKey: '',
       }))
-      const { MailerNode } = require('../email')
+      const { MailerNode } = await import('../email')
       const service = new MailerNode()
 
       await expect(service.sendPostmanMail(testMailBody)).rejects.toThrow()
@@ -40,12 +39,13 @@ describe('Mailer tests', () => {
     })
 
     it('should throw error if postman api url is undefined', async () => {
-      jest.mock('../../config', () => ({
+      vi.doMock('../../config', async () => ({
+        ...(await import('../../../../test/server/config')).configMock,
         logger: console,
         postmanApiUrl: '',
         postmanApiKey: 'hey',
       }))
-      const { MailerNode } = require('../email')
+      const { MailerNode } = await import('../email')
       const service = new MailerNode()
 
       await expect(service.sendPostmanMail(testMailBody)).rejects.toThrow()
@@ -53,13 +53,14 @@ describe('Mailer tests', () => {
     })
 
     it('should throw error if postman fails to send mail', async () => {
-      jest.mock('cross-fetch', () => mockFetch)
-      jest.mock('../../config', () => ({
+      vi.doMock('cross-fetch', () => ({ default: mockFetch }))
+      vi.doMock('../../config', async () => ({
+        ...(await import('../../../../test/server/config')).configMock,
         logger: console,
         postmanApiKey: 'key',
         postmanApiUrl: 'url',
       }))
-      const { MailerNode } = require('../email')
+      const { MailerNode } = await import('../email')
       const service = new MailerNode()
 
       mockFetch.mockResolvedValue({ ok: false })
@@ -69,19 +70,21 @@ describe('Mailer tests', () => {
     })
   })
 
-  describe('sendTransporterMail', () => {
+  describe('sendTransporterMail', async () => {
     it('should throw error if transporter fails to send mail', async () => {
-      const sendMailMock = jest.fn((_, callback) => {
+      const sendMailMock = vi.fn((_, callback) => {
         const err = new Error('error')
         callback(err, null)
       })
-      jest.mock('nodemailer', () => ({
-        createTransport: jest.fn().mockImplementation(() => ({
-          sendMail: sendMailMock,
-        })),
+      vi.doMock('nodemailer', () => ({
+        default: {
+          createTransport: vi.fn().mockImplementation(() => ({
+            sendMail: sendMailMock,
+          })),
+        },
       }))
 
-      const { MailerNode } = require('../email')
+      const { MailerNode } = await import('../email')
       const service = new MailerNode()
       service.initMailer()
       await expect(service.sendTransporterMail(testMailBody)).rejects.toThrow()
@@ -89,16 +92,18 @@ describe('Mailer tests', () => {
     })
   })
 
-  describe('sendMail', () => {
+  describe('sendMail', async () => {
     it('should send via nodemailer by default', async () => {
-      const sendMailMock = jest.fn((_, callback) => callback())
-      jest.mock('nodemailer', () => ({
-        createTransport: jest.fn().mockImplementation(() => ({
-          sendMail: sendMailMock,
-        })),
+      const sendMailMock = vi.fn((_, callback) => callback())
+      vi.doMock('nodemailer', () => ({
+        default: {
+          createTransport: vi.fn().mockImplementation(() => ({
+            sendMail: sendMailMock,
+          })),
+        },
       }))
 
-      const { MailerNode } = require('../email')
+      const { MailerNode } = await import('../email')
       const service = new MailerNode()
       service.initMailer()
       await service.sendMail(testMailBody)
@@ -106,17 +111,18 @@ describe('Mailer tests', () => {
     })
 
     it('should send via Postman if activatePostmanFallback is true', async () => {
-      jest.mock('cross-fetch', () => mockFetch)
-      jest.mock('../../config', () => ({
+      vi.doMock('cross-fetch', () => ({ default: mockFetch }))
+      vi.doMock('../../config', async () => ({
+        ...(await import('../../../../test/server/config')).configMock,
         logger: console,
         activatePostmanFallback: true,
         postmanApiKey: 'key',
         postmanApiUrl: 'url',
       }))
-      const { MailerNode } = require('../email')
+      const { MailerNode } = await import('../email')
       const service = new MailerNode()
 
-      const postmanSpy = jest.spyOn(service, 'sendPostmanMail')
+      const postmanSpy = vi.spyOn(service, 'sendPostmanMail')
       mockFetch.mockResolvedValue({ ok: true })
 
       await service.sendMail(testMailBody)
@@ -125,21 +131,22 @@ describe('Mailer tests', () => {
     })
   })
 
-  describe('mailOTP', () => {
+  describe('mailOTP', async () => {
     const ogUrl = 'gogo.sg'
     const otpExpiry = 300
     const domainVariant = 'go.gov.sg'
 
-    jest.mock('../../config', () => ({
+    vi.doMock('../../config', async () => ({
+      ...(await import('../../../../test/server/config')).configMock,
       ogUrl,
       otpExpiry,
       logger: console,
     }))
-    const { MailerNode } = require('../email')
+    const { MailerNode } = await import('../email')
     const service = new MailerNode()
-    const sendMailSpy = jest.spyOn(service, 'sendMail').mockImplementation()
+    const sendMailSpy = vi.spyOn(service, 'sendMail').mockReturnValue(undefined)
 
-    beforeEach(() => {
+    beforeEach(async () => {
       sendMailSpy.mockClear()
     })
 
@@ -182,13 +189,13 @@ describe('Mailer tests', () => {
     })
   })
 
-  describe('mailJobSuccess', () => {
-    const { MailerNode } = require('../email')
+  describe('mailJobSuccess', async () => {
+    const { MailerNode } = await import('../email')
     const service = new MailerNode()
-    const sendMailSpy = jest.spyOn(service, 'sendMail').mockImplementation()
+    const sendMailSpy = vi.spyOn(service, 'sendMail').mockReturnValue(undefined)
     const domainVariant = 'go.gov.sg'
 
-    beforeEach(() => {
+    beforeEach(async () => {
       sendMailSpy.mockClear()
     })
 
@@ -233,13 +240,13 @@ describe('Mailer tests', () => {
     })
   })
 
-  describe('mailJobFailure', () => {
-    const { MailerNode } = require('../email')
+  describe('mailJobFailure', async () => {
+    const { MailerNode } = await import('../email')
     const service = new MailerNode()
-    const sendMailSpy = jest.spyOn(service, 'sendMail').mockImplementation()
+    const sendMailSpy = vi.spyOn(service, 'sendMail').mockReturnValue(undefined)
     const domainVariant = 'go.gov.sg'
 
-    beforeEach(() => {
+    beforeEach(async () => {
       sendMailSpy.mockClear()
     })
 
@@ -265,12 +272,12 @@ describe('Mailer tests', () => {
     })
   })
 
-  describe('mailDeactivatedMaliciousShortUrl', () => {
-    const { MailerNode } = require('../email')
+  describe('mailDeactivatedMaliciousShortUrl', async () => {
+    const { MailerNode } = await import('../email')
     const service = new MailerNode()
-    const sendMailSpy = jest.spyOn(service, 'sendMail').mockImplementation()
+    const sendMailSpy = vi.spyOn(service, 'sendMail').mockReturnValue(undefined)
 
-    beforeEach(() => {
+    beforeEach(async () => {
       sendMailSpy.mockClear()
     })
 

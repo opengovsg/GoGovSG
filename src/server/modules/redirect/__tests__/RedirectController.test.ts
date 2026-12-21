@@ -1,3 +1,4 @@
+import type { Mocked } from 'vitest'
 /* eslint-disable no-underscore-dangle */
 import httpMocks from 'node-mocks-http'
 import redisMock from 'redis-mock'
@@ -125,37 +126,37 @@ const urlClicksModelMock = sequelizeMock.define('url_clicks', {
 
 const mockTransaction = sequelizeMock.transaction
 
-jest.resetModules()
+vi.resetModules()
 
-jest.mock('../../../models/url', () => ({
+vi.mock('../../../models/url', () => ({
   Url: urlModelMock,
 }))
 
-jest.mock('../../../models/statistics/daily', () => ({
+vi.mock('../../../models/statistics/daily', () => ({
   Clicks: clicksModelMock,
 }))
 
-jest.mock('../../../models/statistics/weekday', () => ({
+vi.mock('../../../models/statistics/weekday', () => ({
   WeekdayClicks: heatMapModelMock,
 }))
 
-jest.mock('../../../models/statistics/devices', () => ({
+vi.mock('../../../models/statistics/devices', () => ({
   Devices: devicesModelMock,
 }))
 
-jest.mock('../../../models/statistics/clicks', () => ({
+vi.mock('../../../models/statistics/clicks', () => ({
   UrlClicks: urlClicksModelMock,
 }))
 
-jest.mock('../../../models/user', () => ({
+vi.mock('../../../models/user', () => ({
   User: userModelMock,
 }))
 
-jest.mock('../../../redis', () => ({
+vi.mock('../../../redis', () => ({
   redirectClient: redisMockClient,
 }))
 
-jest.mock('../../../util/sequelize', () => ({
+vi.mock('../../../util/sequelize', () => ({
   sequelize: sequelizeMock,
   transaction: mockTransaction,
 }))
@@ -170,26 +171,25 @@ function createRequestWithShortUrl(shortUrl: string | undefined) {
   })
 }
 
-const {
-  default: UrlRepository,
-} = require('../../../repositories/UrlRepository')
+const { default: UrlRepository } =
+  await import('../../../repositories/UrlRepository')
 
 const s3Mock = {
-  setS3ObjectACL: jest.fn().mockRejectedValue(undefined),
+  setS3ObjectACL: vi.fn().mockRejectedValue(undefined),
 
-  uploadFileToS3: jest.fn().mockRejectedValue(undefined),
+  uploadFileToS3: vi.fn().mockRejectedValue(undefined),
 
   buildFileLongUrl: (key: string) => key,
 
   getKeyFromLongUrl: (longUrl: string) => longUrl,
 }
 
-const loggerErrorSpy = jest.spyOn(logger, 'error')
+const loggerErrorSpy = vi.spyOn(logger, 'error')
 const repository = new UrlRepository(s3Mock, new UrlMapper())
 const linkStatisticsServiceMock = {
-  updateLinkStatistics: jest.fn().mockResolvedValue(undefined),
+  updateLinkStatistics: vi.fn().mockResolvedValue(undefined),
 
-  getLinkStatistics: jest.fn().mockResolvedValue({
+  getLinkStatistics: vi.fn().mockResolvedValue({
     totalClicks: 1,
     deviceClicks: {
       desktop: 1,
@@ -202,33 +202,30 @@ const linkStatisticsServiceMock = {
   }),
 }
 const updateStatisticsSpy = linkStatisticsServiceMock.updateLinkStatistics
-const dbFindOneSpy = jest.spyOn(urlModelMock, 'findOne')
-const cacheGetSpy = jest.spyOn(redisMockClient, 'get')
+const dbFindOneSpy = vi.spyOn(urlModelMock, 'findOne')
+const cacheGetSpy = vi.spyOn(redisMockClient, 'get')
 
-const mockAnalyticsLogger: jest.Mocked<AnalyticsLoggerService> = {
-  logRedirectAnalytics: jest.fn(),
-  generateCookie: jest.fn(generateCookie),
+const mockAnalyticsLogger: Mocked<AnalyticsLoggerService> = {
+  logRedirectAnalytics: vi.fn(),
+  generateCookie: vi.fn(generateCookie),
 }
 
 // eslint-disable-next-line no-unused-vars
-const writeShortlinkToCookie = jest.fn(
+const writeShortlinkToCookie = vi.fn(
   (_: string[] | undefined, __: string) => [],
 )
 
-const cookieArrayReducerMockUnvisited: jest.Mocked<CookieArrayReducerService> =
-  {
-    // eslint-disable-next-line no-unused-vars
-    userHasVisitedShortlink: jest.fn(
-      (_: string[] | undefined, __: string) => false,
-    ),
-    writeShortlinkToCookie,
-  }
-
-const cookieArrayReducerMockVisited: jest.Mocked<CookieArrayReducerService> = {
+const cookieArrayReducerMockUnvisited: Mocked<CookieArrayReducerService> = {
   // eslint-disable-next-line no-unused-vars
-  userHasVisitedShortlink: jest.fn(
-    (_: string[] | undefined, __: string) => true,
+  userHasVisitedShortlink: vi.fn(
+    (_: string[] | undefined, __: string) => false,
   ),
+  writeShortlinkToCookie,
+}
+
+const cookieArrayReducerMockVisited: Mocked<CookieArrayReducerService> = {
+  // eslint-disable-next-line no-unused-vars
+  userHasVisitedShortlink: vi.fn((_: string[] | undefined, __: string) => true),
   writeShortlinkToCookie,
 }
 
@@ -255,11 +252,11 @@ function mockDbEmpty() {
 /**
  * Redirect API integration tests. I.E UrlRepository is not mocked but redis and sequelize are.
  */
-describe('redirect API tests', () => {
+describe('redirect API tests', async () => {
   const userAgent =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.169 Safari/537.36'
 
-  beforeEach(() => {
+  beforeEach(async () => {
     mockAnalyticsLogger.logRedirectAnalytics.mockClear()
     container
       .bind<CookieArrayReducerService>(DependencyIds.cookieReducer)
@@ -285,18 +282,18 @@ describe('redirect API tests', () => {
     container
       .bind<UrlThreatScanService>(DependencyIds.urlThreatScanService)
       .toConstantValue({
-        isThreat: jest.fn().mockResolvedValue(false),
-        isThreatBulk: jest.fn().mockResolvedValue([]),
+        isThreat: vi.fn().mockResolvedValue(false),
+        isThreatBulk: vi.fn().mockResolvedValue([]),
       })
     container
       .bind<UrlManagementServiceInterface>(DependencyIds.urlManagementService)
       .toConstantValue({
-        deactivateMaliciousShortUrl: jest.fn(),
-        bulkCreate: jest.fn(),
-        createUrl: jest.fn(),
-        updateUrl: jest.fn(),
-        changeOwnership: jest.fn(),
-        getUrlsWithConditions: jest.fn(),
+        deactivateMaliciousShortUrl: vi.fn(),
+        bulkCreate: vi.fn(),
+        createUrl: vi.fn(),
+        updateUrl: vi.fn(),
+        changeOwnership: vi.fn(),
+        getUrlsWithConditions: vi.fn(),
       })
     redisMockClient.flushall()
   })
@@ -309,7 +306,7 @@ describe('redirect API tests', () => {
   })
 
   afterAll(() => {
-    jest.resetModules()
+    vi.resetModules()
   })
 
   test('url exists in cache and db, real user unvisited', async () => {

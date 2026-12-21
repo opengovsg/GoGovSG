@@ -14,20 +14,20 @@ import { AuthService } from '../services'
 
 import { LoginController } from '..'
 
-const loggerErrorSpy = jest.spyOn(logger, 'error')
+const loggerErrorSpy = vi.spyOn(logger, 'error')
 
-jest.mock('../../../models/user', () => ({
+vi.mock('../../../models/user', () => ({
   User: userModelMock,
 }))
 
 function getMockResponse(): any {
   return {
-    ok: jest.fn(),
-    notFound: jest.fn(),
-    send: jest.fn(),
-    badRequest: jest.fn(),
-    serverError: jest.fn(),
-    unauthorized: jest.fn(),
+    ok: vi.fn(),
+    notFound: vi.fn(),
+    send: vi.fn(),
+    badRequest: vi.fn(),
+    serverError: vi.fn(),
+    unauthorized: vi.fn(),
   }
 }
 
@@ -40,9 +40,9 @@ describe('LoginController', () => {
   })
   describe('getIsLoggedIn', () => {
     const authService = {
-      generateOtp: jest.fn(),
-      verifyOtp: jest.fn(),
-      genDBUserWithOfficerEmail: jest.fn(),
+      generateOtp: vi.fn(),
+      verifyOtp: vi.fn(),
+      genDBUserWithOfficerEmail: vi.fn(),
     }
     const controller = new LoginController(authService)
 
@@ -69,9 +69,9 @@ describe('LoginController', () => {
 
   describe('getLoginMessage', () => {
     const authService = {
-      generateOtp: jest.fn(),
-      verifyOtp: jest.fn(),
-      genDBUserWithOfficerEmail: jest.fn(),
+      generateOtp: vi.fn(),
+      verifyOtp: vi.fn(),
+      genDBUserWithOfficerEmail: vi.fn(),
     }
     const controller = new LoginController(authService)
 
@@ -87,9 +87,9 @@ describe('LoginController', () => {
 
   describe('getEmailDomains', () => {
     const authService = {
-      generateOtp: jest.fn(),
-      verifyOtp: jest.fn(),
-      genDBUserWithOfficerEmail: jest.fn(),
+      generateOtp: vi.fn(),
+      verifyOtp: vi.fn(),
+      genDBUserWithOfficerEmail: vi.fn(),
     }
     const controller = new LoginController(authService)
 
@@ -108,18 +108,18 @@ describe('LoginController', () => {
     const otp = '1'
     const ip = '1.1.1.1'
 
-    const hash = jest.fn()
-    const compare = jest.fn()
+    const hash = vi.fn()
+    const compare = vi.fn()
 
-    const mailOTP = jest.fn()
-    const initMailer = jest.fn()
-    const mailJobFailure = jest.fn()
-    const mailJobSuccess = jest.fn()
-    const mailDeactivatedMaliciousShortUrl = jest.fn()
+    const mailOTP = vi.fn()
+    const initMailer = vi.fn()
+    const mailJobFailure = vi.fn()
+    const mailJobSuccess = vi.fn()
+    const mailDeactivatedMaliciousShortUrl = vi.fn()
 
-    const deleteOtpByEmail = jest.fn()
-    const setOtpForEmail = jest.fn()
-    const getOtpForEmail = jest.fn()
+    const deleteOtpByEmail = vi.fn()
+    const setOtpForEmail = vi.fn()
+    const getOtpForEmail = vi.fn()
 
     const urlMapper = new UrlMapper()
     const authService = new AuthService(
@@ -200,18 +200,18 @@ describe('LoginController', () => {
     const otp = '1'
     const ip = '1.1.1.1' // This should match the IP set in createRequestWithEmailAndIpAndOtp
 
-    const hash = jest.fn()
-    const compare = jest.fn()
+    const hash = vi.fn()
+    const compare = vi.fn()
 
-    const mailOTP = jest.fn()
-    const initMailer = jest.fn()
-    const mailJobFailure = jest.fn()
-    const mailJobSuccess = jest.fn()
-    const mailDeactivatedMaliciousShortUrl = jest.fn()
+    const mailOTP = vi.fn()
+    const initMailer = vi.fn()
+    const mailJobFailure = vi.fn()
+    const mailJobSuccess = vi.fn()
+    const mailDeactivatedMaliciousShortUrl = vi.fn()
 
-    const deleteOtpByEmail = jest.fn()
-    const setOtpForEmail = jest.fn()
-    const getOtpForEmail = jest.fn()
+    const deleteOtpByEmail = vi.fn()
+    const setOtpForEmail = vi.fn()
+    const getOtpForEmail = vi.fn()
 
     const urlMapper = new UrlMapper()
     const userRepository = new UserRepository(
@@ -219,7 +219,7 @@ describe('LoginController', () => {
       urlMapper,
     )
 
-    const findOrCreateWithEmail = jest.spyOn(
+    const findOrCreateWithEmail = vi.spyOn(
       userRepository,
       'findOrCreateWithEmail',
     )
@@ -413,23 +413,23 @@ describe('LoginController', () => {
     const ip1 = '192.168.1.1'
     const ip2 = '192.168.1.2'
 
-    const hash = jest.fn()
-    const compare = jest.fn()
-    const mailOTP = jest.fn()
-    const initMailer = jest.fn()
-    const mailJobFailure = jest.fn()
-    const mailJobSuccess = jest.fn()
-    const mailDeactivatedMaliciousShortUrl = jest.fn()
-    const deleteOtpByEmail = jest.fn()
-    const setOtpForEmail = jest.fn()
-    const getOtpForEmail = jest.fn()
+    const hash = vi.fn()
+    const compare = vi.fn()
+    const mailOTP = vi.fn()
+    const initMailer = vi.fn()
+    const mailJobFailure = vi.fn()
+    const mailJobSuccess = vi.fn()
+    const mailDeactivatedMaliciousShortUrl = vi.fn()
+    const deleteOtpByEmail = vi.fn()
+    const setOtpForEmail = vi.fn()
+    const getOtpForEmail = vi.fn()
 
     const urlMapper = new UrlMapper()
     const userRepository = new UserRepository(
       new UserMapper(urlMapper),
       urlMapper,
     )
-    const findOrCreateWithEmail = jest.spyOn(
+    const findOrCreateWithEmail = vi.spyOn(
       userRepository,
       'findOrCreateWithEmail',
     )

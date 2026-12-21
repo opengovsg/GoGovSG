@@ -1,8 +1,8 @@
 import { CloudmersiveScanService } from '..'
 
 const scanFile = () => {}
-const scanWebsite = jest.fn()
-const scanFileAdvanced = jest.fn()
+const scanWebsite = vi.fn()
+const scanFileAdvanced = vi.fn()
 
 const api = { scanFile, scanWebsite, scanFileAdvanced }
 const file = { data: Buffer.from(''), name: '' }
@@ -30,7 +30,9 @@ describe('CloudmersiveScanService', () => {
     const service = new CloudmersiveScanService('key', api)
 
     describe('hasVirus', () => {
-      beforeEach(() => scanFileAdvanced.mockClear())
+      beforeEach(() => {
+        scanFileAdvanced.mockClear()
+      })
       it('returns false on clean file', async () => {
         scanFileAdvanced.mockImplementation((_ignored, _ignored2, callback) =>
           callback(null, {
@@ -68,7 +70,9 @@ describe('CloudmersiveScanService', () => {
     })
 
     describe('isThreat', () => {
-      beforeEach(() => scanWebsite.mockClear())
+      beforeEach(() => {
+        scanWebsite.mockClear()
+      })
       it('returns false on clean URL', async () => {
         scanWebsite.mockImplementation((_ignored, callback) =>
           callback(null, { CleanResult: true }),

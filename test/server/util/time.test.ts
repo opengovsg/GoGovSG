@@ -3,10 +3,10 @@ import * as time from '../../../src/server/util/time'
 describe('time util tests', () => {
   beforeAll(() => {
     // Monday June 29 2020 12:41:25 SGT.
-    jest.spyOn(Date, 'now').mockReturnValue(1593405685247)
+    vi.spyOn(Date, 'now').mockReturnValue(1593405685247)
   })
   afterAll(() => {
-    jest.spyOn(Date, 'now').mockRestore()
+    vi.spyOn(Date, 'now').mockRestore()
   })
 
   test('getLocalDayGroup returns correct local dates', () => {

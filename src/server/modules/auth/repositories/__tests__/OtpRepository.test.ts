@@ -1,15 +1,15 @@
 import { OtpMapper } from '../../../../mappers/OtpMapper'
 import { redisMockClient } from '../../../../../../test/server/api/util'
 
-jest.mock('../../../../redis', () => ({
+vi.mock('../../../../redis', () => ({
   otpClient: redisMockClient,
 }))
 
-const setSpy = jest.spyOn(redisMockClient, 'set')
-const getSpy = jest.spyOn(redisMockClient, 'get')
-const delSpy = jest.spyOn(redisMockClient, 'del')
+const setSpy = vi.spyOn(redisMockClient, 'set')
+const getSpy = vi.spyOn(redisMockClient, 'get')
+const delSpy = vi.spyOn(redisMockClient, 'del')
 
-const { OtpRepository } = require('../OtpRepository')
+const { OtpRepository } = await import('../OtpRepository')
 
 const cache = new OtpRepository(new OtpMapper())
 const otp = {
@@ -19,7 +19,7 @@ const otp = {
 const email = 'aaa@aa.com'
 const ip = '1.1.1.1'
 
-describe('otp cache redis test', () => {
+describe('otp cache redis test', async () => {
   beforeEach(async () => {
     await new Promise<void>((resolve) => {
       redisMockClient.flushall(() => resolve())

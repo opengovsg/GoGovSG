@@ -1,4 +1,3 @@
-/* eslint-disable node/global-require */
 import httpMocks from 'node-mocks-http'
 import express from 'express'
 
@@ -6,26 +5,26 @@ import { BulkController } from '..'
 import { createRequestWithFile } from '../../threat/__tests__/FileCheckController.test'
 
 const mockBulkService = {
-  parseCsv: jest.fn(),
-  generateUrlMappings: jest.fn(),
+  parseCsv: vi.fn(),
+  generateUrlMappings: vi.fn(),
 }
 const mockUrlManagementService = {
-  createUrl: jest.fn(),
-  updateUrl: jest.fn(),
-  changeOwnership: jest.fn(),
-  getUrlsWithConditions: jest.fn(),
-  bulkCreate: jest.fn(),
-  deactivateMaliciousShortUrl: jest.fn(),
+  createUrl: vi.fn(),
+  updateUrl: vi.fn(),
+  changeOwnership: vi.fn(),
+  getUrlsWithConditions: vi.fn(),
+  bulkCreate: vi.fn(),
+  deactivateMaliciousShortUrl: vi.fn(),
 }
 
 const controller = new BulkController(mockBulkService, mockUrlManagementService)
 
-describe('BulkController unit test', () => {
-  describe('validateAndParseCsv tests', () => {
-    const badRequest = jest.fn()
-    const ok = jest.fn()
+describe('BulkController unit test', async () => {
+  describe('validateAndParseCsv tests', async () => {
+    const badRequest = vi.fn()
+    const ok = vi.fn()
 
-    beforeEach(() => {
+    beforeEach(async () => {
       badRequest.mockClear()
       ok.mockClear()
     })
@@ -33,7 +32,7 @@ describe('BulkController unit test', () => {
     it('validateAndParseCsv responds with error if no csv is found', async () => {
       const req = createRequestWithFile(undefined)
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       res.badRequest = badRequest
 
@@ -48,7 +47,7 @@ describe('BulkController unit test', () => {
       const invalidFile = { data: Buffer.from('Original'), name: 'file.blah' }
       const req = createRequestWithFile(invalidFile)
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       res.badRequest = badRequest
       mockBulkService.parseCsv.mockRejectedValue(new Error(''))
@@ -64,7 +63,7 @@ describe('BulkController unit test', () => {
       const file = { data: Buffer.from('data'), name: 'file.csv' }
       const req = createRequestWithFile(file) as any
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
       const longUrls = ['https://google.com']
 
       res.badRequest = badRequest
@@ -79,24 +78,25 @@ describe('BulkController unit test', () => {
     })
   })
 
-  describe('bulkCreate config tests', () => {
-    const ok = jest.fn()
+  describe('bulkCreate config tests', async () => {
+    const ok = vi.fn()
 
-    beforeEach(() => {
+    beforeEach(async () => {
       ok.mockClear()
     })
 
     it('bulkCreate with shouldGenerateQRCodes true should call next', async () => {
-      jest.resetModules()
+      vi.resetModules()
       const logger = {
-        info: jest.fn(),
+        info: vi.fn(),
       }
-      jest.mock('../../../config', () => ({
+      vi.doMock('../../../config', async () => ({
+        ...(await import('../../../../../test/server/config')).configMock,
         shouldGenerateQRCodes: true,
         logger,
       }))
 
-      const { BulkController } = require('..')
+      const { BulkController } = await import('..')
 
       const controller = new BulkController(
         mockBulkService,
@@ -117,7 +117,7 @@ describe('BulkController unit test', () => {
       })
       const res = httpMocks.createResponse() as any
       res.ok = ok
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       mockBulkService.generateUrlMappings.mockResolvedValue(urlMappings)
       mockUrlManagementService.bulkCreate.mockResolvedValue({})
@@ -130,16 +130,17 @@ describe('BulkController unit test', () => {
     })
 
     it('bulkCreate with shouldGenerateQRCodes false should call res.ok', async () => {
-      jest.resetModules()
+      vi.resetModules()
       const logger = {
-        info: jest.fn(),
+        info: vi.fn(),
       }
-      jest.mock('../../../config', () => ({
+      vi.doMock('../../../config', async () => ({
+        ...(await import('../../../../../test/server/config')).configMock,
         shouldGenerateQRCodes: false,
         logger,
       }))
 
-      const { BulkController } = require('..')
+      const { BulkController } = await import('..')
 
       const controller = new BulkController(
         mockBulkService,
@@ -160,7 +161,7 @@ describe('BulkController unit test', () => {
       })
       const res = httpMocks.createResponse() as any
       res.ok = ok
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       mockBulkService.generateUrlMappings.mockResolvedValue(urlMappings)
       mockUrlManagementService.bulkCreate.mockResolvedValue({})
@@ -173,11 +174,11 @@ describe('BulkController unit test', () => {
     })
   })
 
-  describe('bulkCreate main tests', () => {
-    const badRequest = jest.fn()
-    const ok = jest.fn()
+  describe('bulkCreate main tests', async () => {
+    const badRequest = vi.fn()
+    const ok = vi.fn()
 
-    beforeEach(() => {
+    beforeEach(async () => {
       badRequest.mockClear()
       ok.mockClear()
     })
@@ -196,7 +197,7 @@ describe('BulkController unit test', () => {
         body: { userId, longUrls: [longUrl] },
       })
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       res.badRequest = badRequest
       res.ok = ok
@@ -226,7 +227,7 @@ describe('BulkController unit test', () => {
 
       const req = httpMocks.createRequest({ body: { userId, longUrls } })
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       res.badRequest = badRequest
       res.ok = ok
@@ -259,7 +260,7 @@ describe('BulkController unit test', () => {
         body: { userId, longUrls: [longUrl], tags },
       })
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       res.badRequest = badRequest
       res.ok = ok
@@ -290,7 +291,7 @@ describe('BulkController unit test', () => {
 
       const req = httpMocks.createRequest({ body: { userId, longUrls, tags } })
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
 
       res.badRequest = badRequest
       res.ok = ok

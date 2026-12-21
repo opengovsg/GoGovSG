@@ -27,7 +27,7 @@
     "es2018": true,
     "browser": true,
     "node": true,
-    "jest": true
+    "vitest": true
   },
   "options": {
     "typeAware": true
@@ -927,8 +927,7 @@
               "test.{js,jsx}",
               "test-*.{js,jsx}",
               "**/*{.,_}{test,spec}.{js,jsx}",
-              "**/jest.config.cjs",
-              "**/jest.setup.js",
+              "**/vitest.config.ts",
               "**/vue.config.js",
               "**/webpack.config.js",
               "**/webpack.config.*.js",

@@ -5,62 +5,60 @@ import { RedirectService } from '../RedirectService'
 const ogUrl = 'https://go.gov.sg'
 
 // Mock the config module
-jest.mock('../../../../config', () => {
+vi.mock('../../../../config', async () => {
   return {
+    ...(await import('../../../../../../../test/server/config')).configMock,
     logger: {
-      warn: jest.fn(),
-      error: jest.fn(),
+      warn: vi.fn(),
+      error: vi.fn(),
     },
     ogUrl: 'https://go.gov.sg',
     safeBrowsingKey: 'test-safe-browsing-api-key',
   }
 })
 
-// eslint-disable-next-line node/global-require
-const {
-  logger: mockLogger,
-  safeBrowsingKey: mockSafeBrowsingKey,
-} = require('../../../../config')
+const { logger: mockLogger, safeBrowsingKey: mockSafeBrowsingKey } =
+  await import('../../../../config')
 
 // Mock dependencies
 const mockUrlRepository = {
-  getLongUrl: jest.fn(),
-  updateSafeBrowsingExpiry: jest.fn(),
-  deactivateShortUrl: jest.fn(),
-  findByShortUrlWithTotalClicks: jest.fn(),
-  update: jest.fn(),
-  create: jest.fn(),
-  isShortUrlAvailable: jest.fn(),
-  rawDirectorySearch: jest.fn(),
-  bulkCreate: jest.fn(),
+  getLongUrl: vi.fn(),
+  updateSafeBrowsingExpiry: vi.fn(),
+  deactivateShortUrl: vi.fn(),
+  findByShortUrlWithTotalClicks: vi.fn(),
+  update: vi.fn(),
+  create: vi.fn(),
+  isShortUrlAvailable: vi.fn(),
+  rawDirectorySearch: vi.fn(),
+  bulkCreate: vi.fn(),
 }
 
 const mockCrawlerCheckService = {
-  isCrawler: jest.fn(),
+  isCrawler: vi.fn(),
 }
 
 const mockCookieArrayReducerService = {
-  userHasVisitedShortlink: jest.fn(),
-  writeShortlinkToCookie: jest.fn(),
+  userHasVisitedShortlink: vi.fn(),
+  writeShortlinkToCookie: vi.fn(),
 }
 
 const mockLinkStatisticsService = {
-  updateLinkStatistics: jest.fn(),
-  getLinkStatistics: jest.fn(),
+  updateLinkStatistics: vi.fn(),
+  getLinkStatistics: vi.fn(),
 }
 
 const mockUrlThreatScanService = {
-  isThreat: jest.fn(),
-  isThreatBulk: jest.fn(),
+  isThreat: vi.fn(),
+  isThreatBulk: vi.fn(),
 }
 
 const mockUrlManagementService = {
-  bulkCreate: jest.fn(),
-  createUrl: jest.fn(),
-  updateUrl: jest.fn(),
-  changeOwnership: jest.fn(),
-  getUrlsWithConditions: jest.fn(),
-  deactivateMaliciousShortUrl: jest.fn(),
+  bulkCreate: vi.fn(),
+  createUrl: vi.fn(),
+  updateUrl: vi.fn(),
+  changeOwnership: vi.fn(),
+  getUrlsWithConditions: vi.fn(),
+  deactivateMaliciousShortUrl: vi.fn(),
 }
 
 // Create service instance with mocked dependencies
@@ -73,10 +71,10 @@ const service = new RedirectService(
   mockUrlManagementService,
 )
 
-describe('RedirectService', () => {
-  describe('RedirectService', () => {
-    beforeEach(() => {
-      jest.clearAllMocks()
+describe('RedirectService', async () => {
+  describe('RedirectService', async () => {
+    beforeEach(async () => {
+      vi.clearAllMocks()
 
       // Setup default mock returns after clearing
       mockUrlRepository.getLongUrl.mockResolvedValue('https://example.com')
@@ -89,9 +87,9 @@ describe('RedirectService', () => {
       ])
     })
 
-    afterAll(jest.resetModules)
+    afterAll(vi.resetModules)
 
-    describe('redirectFor', () => {
+    describe('redirectFor', async () => {
       it.skip('should throw NotFoundError for invalid shortUrl', () => {})
       it.skip('should throw NotFoundError for non-existent shortUrl', () => {})
 

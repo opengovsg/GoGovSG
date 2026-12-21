@@ -21,7 +21,7 @@ describe('DirectorySearchService tests', () => {
         isFile: false,
         isEmail: false,
       }
-      const spy = jest.spyOn(repository, 'rawDirectorySearch')
+      const spy = vi.spyOn(repository, 'rawDirectorySearch')
       await expect(service.plainTextSearch(conditions)).resolves.toStrictEqual({
         urls: [
           {

@@ -3,15 +3,15 @@ import { Request } from 'express'
 import { logger } from '../../../../../test/server/config'
 import { OneGovSgController } from '..'
 
-const loggerErrorSpy = jest.spyOn(logger, 'error')
+const loggerErrorSpy = vi.spyOn(logger, 'error')
 
 function getMockResponse(): any {
   return {
-    redirect: jest.fn(),
-    status: jest.fn().mockReturnThis(),
-    render: jest.fn(),
-    cookie: jest.fn(),
-    clearCookie: jest.fn(),
+    redirect: vi.fn(),
+    status: vi.fn().mockReturnThis(),
+    render: vi.fn(),
+    cookie: vi.fn(),
+    clearCookie: vi.fn(),
   }
 }
 
@@ -24,7 +24,7 @@ function createRequest(options: {
     query: options.query ?? {},
     signedCookies: options.signedCookies ?? {},
   })
-  ;(req.session as any).regenerate = jest.fn((cb: (error?: Error) => void) =>
+  ;(req.session as any).regenerate = vi.fn((cb: (error?: Error) => void) =>
     cb(),
   )
   return req
@@ -44,19 +44,19 @@ const transaction = { state: 'state', nonce: 'nonce', verifier: 'verifier' }
 
 describe('OneGovSgController', () => {
   const authService = {
-    generateOtp: jest.fn(),
-    verifyOtp: jest.fn(),
-    genDBUserWithOfficerEmail: jest.fn(),
+    generateOtp: vi.fn(),
+    verifyOtp: vi.fn(),
+    genDBUserWithOfficerEmail: vi.fn(),
   }
   const oneGovSgService = {
-    createTransaction: jest.fn(),
-    getAuthorizationUrl: jest.fn(),
-    handleCallback: jest.fn(),
+    createTransaction: vi.fn(),
+    getAuthorizationUrl: vi.fn(),
+    handleCallback: vi.fn(),
   }
   const controller = new OneGovSgController(authService, oneGovSgService)
 
   beforeEach(() => {
-    jest.clearAllMocks()
+    vi.clearAllMocks()
   })
 
   describe('login', () => {
@@ -158,7 +158,7 @@ describe('OneGovSgController', () => {
       '/not-a-private-route',
       '/users',
       ['/user'],
-    ])('drops a disallowed next value: %p', async (next) => {
+    ])('drops a disallowed next value: %j', async (next) => {
       oneGovSgService.createTransaction.mockReturnValue(transaction)
       oneGovSgService.getAuthorizationUrl.mockResolvedValue('https://x')
       const res = getMockResponse()
@@ -173,7 +173,7 @@ describe('OneGovSgController', () => {
     })
 
     test.each(['/user', '/user/links', '/directory', '/apiintegration'])(
-      'keeps an allowed next value: %p',
+      'keeps an allowed next value: %j',
       async (next) => {
         oneGovSgService.createTransaction.mockReturnValue(transaction)
         oneGovSgService.getAuthorizationUrl.mockResolvedValue('https://x')

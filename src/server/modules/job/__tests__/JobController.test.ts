@@ -1,4 +1,3 @@
-/* eslint-disable node/global-require */
 import httpMocks from 'node-mocks-http'
 import _ from 'lodash'
 import express from 'express'
@@ -9,18 +8,18 @@ import { JobInformation } from '../interfaces'
 import { UserType } from '../../../models/user'
 
 const jobManagementService = {
-  createJob: jest.fn(),
-  createJobItem: jest.fn(),
-  updateJobItemStatus: jest.fn(),
-  computeJobStatus: jest.fn(),
-  updateJobStatus: jest.fn(),
-  getLatestJobForUser: jest.fn(),
-  pollJobStatusUpdate: jest.fn(),
-  sendJobCompletionEmail: jest.fn(),
+  createJob: vi.fn(),
+  createJobItem: vi.fn(),
+  updateJobItemStatus: vi.fn(),
+  computeJobStatus: vi.fn(),
+  updateJobStatus: vi.fn(),
+  getLatestJobForUser: vi.fn(),
+  pollJobStatusUpdate: vi.fn(),
+  sendJobCompletionEmail: vi.fn(),
 }
 
 const sqsService = {
-  sendMessage: jest.fn(),
+  sendMessage: vi.fn(),
 }
 
 const getMockMessageParams = (
@@ -34,14 +33,14 @@ const getMockMessageParams = (
   }
 }
 
-const { JobController } = require('..')
+const { JobController } = await import('..')
 
 const controller = new JobController(jobManagementService, sqsService)
 
-describe('JobController unit test', () => {
-  afterAll(jest.resetModules)
+describe('JobController unit test', async () => {
+  afterAll(vi.resetModules)
 
-  describe('createAndStartJob tests', () => {
+  describe('createAndStartJob tests', async () => {
     const userId = 1
     const longUrl = 'https://google.com'
     const jobParamsList = [
@@ -58,9 +57,9 @@ describe('JobController unit test', () => {
         longUrl,
       },
     ]
-    const serverError = jest.fn()
+    const serverError = vi.fn()
 
-    beforeEach(() => {
+    beforeEach(async () => {
       jobManagementService.createJob.mockReset()
       jobManagementService.createJobItem.mockReset()
       sqsService.sendMessage.mockReset()
@@ -68,15 +67,16 @@ describe('JobController unit test', () => {
     })
 
     it('createAndStartJob works with 1 batch', async () => {
-      jest.resetModules()
-      jest.mock('../../../config', () => ({
+      vi.resetModules()
+      vi.doMock('../../../config', async () => ({
+        ...(await import('../../../../../test/server/config')).configMock,
         qrCodeJobBatchSize: 5,
         logger: {
-          error: jest.fn(),
+          error: vi.fn(),
         },
       }))
 
-      const { JobController } = require('..')
+      const { JobController } = await import('..')
 
       const controller = new JobController(jobManagementService, sqsService)
 
@@ -115,15 +115,16 @@ describe('JobController unit test', () => {
 
     it('createAndStartJob works with multiple batch', async () => {
       const qrCodeJobBatchSize = 1
-      jest.resetModules()
-      jest.mock('../../../config', () => ({
+      vi.resetModules()
+      vi.doMock('../../../config', async () => ({
+        ...(await import('../../../../../test/server/config')).configMock,
         qrCodeJobBatchSize,
         logger: {
-          error: jest.fn(),
+          error: vi.fn(),
         },
       }))
 
-      const { JobController } = require('..')
+      const { JobController } = await import('..')
 
       const controller = new JobController(jobManagementService, sqsService)
 
@@ -205,11 +206,11 @@ describe('JobController unit test', () => {
     })
   })
 
-  describe('updateJobItem', () => {
-    const badRequest = jest.fn()
-    const ok = jest.fn()
+  describe('updateJobItem', async () => {
+    const badRequest = vi.fn()
+    const ok = vi.fn()
 
-    beforeEach(() => {
+    beforeEach(async () => {
       badRequest.mockClear()
       ok.mockClear()
     })
@@ -219,7 +220,7 @@ describe('JobController unit test', () => {
         body: { jobItemId: 1, status: { isSuccess: true, errorMessage: ' ' } },
       })
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
       res.badRequest = badRequest
       res.ok = ok
 
@@ -249,10 +250,10 @@ describe('JobController unit test', () => {
         body: { jobItemId: 24, status: { isSuccess: true, errorMessage: ' ' } },
       })
       const res = httpMocks.createResponse() as any
-      const next = jest.fn() as unknown as express.NextFunction
+      const next = vi.fn() as unknown as express.NextFunction
       res.badRequest = badRequest
       res.ok = ok
-      const responseSpy = jest.spyOn(res, 'status')
+      const responseSpy = vi.spyOn(res, 'status')
 
       jobManagementService.updateJobItemStatus.mockRejectedValue(
         new NotFoundError('Job item not found'),
@@ -267,8 +268,8 @@ describe('JobController unit test', () => {
     })
   })
 
-  describe('updateJob', () => {
-    beforeEach(() => {
+  describe('updateJob', async () => {
+    beforeEach(async () => {
       jobManagementService.updateJobStatus.mockClear()
       jobManagementService.sendJobCompletionEmail.mockClear()
     })
@@ -328,11 +329,11 @@ describe('JobController unit test', () => {
       expect(jobManagementService.sendJobCompletionEmail).not.toHaveBeenCalled()
     })
 
-    describe('getLatestJob', () => {
-      const ok = jest.fn()
-      const serverError = jest.fn()
+    describe('getLatestJob', async () => {
+      const ok = vi.fn()
+      const serverError = vi.fn()
 
-      beforeEach(() => {
+      beforeEach(async () => {
         ok.mockClear()
         serverError.mockClear()
       })
@@ -409,15 +410,15 @@ describe('JobController unit test', () => {
       })
     })
 
-    describe('pollJobStatusUpdate', () => {
-      const ok = jest.fn()
-      const notFound = jest.fn()
+    describe('pollJobStatusUpdate', async () => {
+      const ok = vi.fn()
+      const notFound = vi.fn()
       const userCredentials = {
         id: 2,
         email: 'hello@open.gov.sg',
       } as UserType
 
-      beforeEach(() => {
+      beforeEach(async () => {
         ok.mockClear()
         notFound.mockClear()
       })
@@ -482,8 +483,8 @@ describe('JobController unit test', () => {
         })
         const res = httpMocks.createResponse() as any
         res.ok = ok
-        res.send = jest.fn()
-        res.status = jest.fn(() => res)
+        res.send = vi.fn()
+        res.status = vi.fn(() => res)
         res.notFound = notFound
 
         jobManagementService.pollJobStatusUpdate.mockRejectedValue(

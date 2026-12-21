@@ -18,8 +18,8 @@ const searchResults = {
   count: 0,
 }
 
-const plainTextSearch = jest.fn()
-const loggerErrorSpy = jest.spyOn(logger, 'error')
+const plainTextSearch = vi.fn()
+const loggerErrorSpy = vi.spyOn(logger, 'error')
 
 const controller = new DirectoryController({ plainTextSearch })
 
@@ -45,7 +45,7 @@ describe('DirectoryController unit test', () => {
       },
     })
     const res: any = httpMock.createResponse()
-    const okSpy = jest.fn()
+    const okSpy = vi.fn()
     res.ok = okSpy
     await controller.getDirectoryWithConditions(req, res)
     const conditions = {
@@ -75,7 +75,7 @@ describe('DirectoryController unit test', () => {
       },
     })
     const res: any = httpMock.createResponse()
-    const okSpy = jest.fn()
+    const okSpy = vi.fn()
     res.ok = okSpy
     await controller.getDirectoryWithConditions(req, res)
     const conditions = {
@@ -105,7 +105,7 @@ describe('DirectoryController unit test', () => {
       },
     })
     const res: any = httpMock.createResponse()
-    const serverErrorSpy = jest.fn()
+    const serverErrorSpy = vi.fn()
     res.serverError = serverErrorSpy
     plainTextSearch.mockRejectedValue(new Error('Service error'))
     await controller.getDirectoryWithConditions(req, res)

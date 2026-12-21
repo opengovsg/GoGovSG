@@ -1,4 +1,4 @@
-jest.mock('sanitize-html', () => (html: string) => html)
+vi.mock('sanitize-html', () => ({ default: (html: string) => html }))
 
 import {
   THRESHOLD_VAL,

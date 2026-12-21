@@ -30,29 +30,29 @@ import TagRepositoryMock from '../mocks/repositories/TagRepository'
 import { TAG_SEPARATOR } from '../../../src/shared/constants'
 import { StorableUrl } from '../../../src/server/repositories/types'
 
-jest.mock('../../../src/server/models/url', () => ({
+vi.mock('../../../src/server/models/url', () => ({
   Url: urlModelMock,
   sanitise: sanitiseMock,
 }))
-jest.mock('../../../src/server/models/tag', () => ({
+vi.mock('../../../src/server/models/tag', () => ({
   Tag: tagModelMock,
 }))
-jest.mock('../../../src/server/models/statistics/clicks', () => ({
+vi.mock('../../../src/server/models/statistics/clicks', () => ({
   UrlClicks: urlClicksModelMock,
 }))
-jest.mock('../../../src/server/models/statistics/daily', () => ({
+vi.mock('../../../src/server/models/statistics/daily', () => ({
   Clicks: clicksModelMock,
 }))
-jest.mock('../../../src/server/models/statistics/weekday', () => ({
+vi.mock('../../../src/server/models/statistics/weekday', () => ({
   WeekdayClicks: heatMapModelMock,
 }))
-jest.mock('../../../src/server/models/statistics/devices', () => ({
+vi.mock('../../../src/server/models/statistics/devices', () => ({
   Devices: devicesModelMock,
 }))
-jest.mock('../../../src/server/redis', () => ({
+vi.mock('../../../src/server/redis', () => ({
   redirectClient: redisMockClient,
 }))
-jest.mock('../../../src/server/util/sequelize', () => ({
+vi.mock('../../../src/server/util/sequelize', () => ({
   transaction: mockTransaction,
   sequelize: { query: mockQuery, transaction: mockTransaction },
 }))
@@ -65,7 +65,7 @@ const fileBucket = new S3ServerSide(s3Client, s3Bucket, fileURLPrefix)
 const tagRepository = new TagRepositoryMock()
 
 const repository = new UrlRepository(fileBucket, new UrlMapper(), tagRepository)
-const cacheGetSpy = jest.spyOn(redisMockClient, 'get')
+const cacheGetSpy = vi.spyOn(redisMockClient, 'get')
 
 describe('UrlRepository', () => {
   const baseUserId = 2
@@ -102,7 +102,7 @@ describe('UrlRepository', () => {
     UrlClicks: baseUrlClicks,
     tags: baseTagObjects,
     tagStrings: baseTagStrings,
-    addTags: jest.fn(),
+    addTags: vi.fn(),
   }
 
   const baseStorableUrl = {
@@ -118,11 +118,11 @@ describe('UrlRepository', () => {
   beforeEach(async () => {
     redisMockClient.flushall()
     cacheGetSpy.mockClear()
-    jest.clearAllMocks()
+    vi.clearAllMocks()
   })
 
   it('passes findByShortUrl through to Url.findOne', async () => {
-    const findOne = jest.spyOn(urlModelMock, 'findOne')
+    const findOne = vi.spyOn(urlModelMock, 'findOne')
     try {
       const shortUrl = 'abcdef'
       findOne.mockResolvedValue(null)
@@ -137,11 +137,11 @@ describe('UrlRepository', () => {
   })
 
   describe('create', () => {
-    const create = jest.spyOn(urlModelMock, 'create')
-    const scope = jest.spyOn(urlModelMock, 'scope')
-    const putObject = jest.fn()
-    const tagFindOrCreate = jest.spyOn(tagModelMock, 'findOrCreate')
-    const findByPk = jest.fn()
+    const create = vi.spyOn(urlModelMock, 'create')
+    const scope = vi.spyOn(urlModelMock, 'scope')
+    const putObject = vi.fn()
+    const tagFindOrCreate = vi.spyOn(tagModelMock, 'findOrCreate')
+    const findByPk = vi.fn()
 
     const userId = 2
     const shortUrl = 'abcdef'
@@ -153,7 +153,7 @@ describe('UrlRepository', () => {
       putObject.mockClear()
       putObject.mockReturnValue(Promise.resolve())
       // @ts-ignore
-      jest.spyOn(s3Client, 'send').mockImplementation((command) => {
+      vi.spyOn(s3Client, 'send').mockImplementation((command) => {
         if (command instanceof PutObjectCommand) return putObject(command.input)
         return Promise.resolve()
       })
@@ -272,7 +272,7 @@ describe('UrlRepository', () => {
         ...baseUrlWithTags,
         isFile: true,
         longUrl: fileBucket.buildFileLongUrl(file.key),
-        addTags: jest.fn(),
+        addTags: vi.fn(),
       }
       const storableUrlWithTags = {
         ...baseStorableUrlWithTags,
@@ -319,11 +319,11 @@ describe('UrlRepository', () => {
   })
 
   describe('update', () => {
-    const findOne = jest.spyOn(urlModelMock, 'findOne')
-    const scope = jest.spyOn(urlModelMock, 'scope')
-    const putObject = jest.fn()
-    const putObjectAcl = jest.fn()
-    const tagFindOrCreate = jest.spyOn(tagModelMock, 'findOrCreate')
+    const findOne = vi.spyOn(urlModelMock, 'findOne')
+    const scope = vi.spyOn(urlModelMock, 'scope')
+    const putObject = vi.fn()
+    const putObjectAcl = vi.fn()
+    const tagFindOrCreate = vi.spyOn(tagModelMock, 'findOrCreate')
     beforeEach(() => {
       findOne.mockReset()
       scope.mockReset()
@@ -332,7 +332,7 @@ describe('UrlRepository', () => {
       putObjectAcl.mockClear()
       putObjectAcl.mockReturnValue(Promise.resolve())
       // @ts-ignore
-      jest.spyOn(s3Client, 'send').mockImplementation((command) => {
+      vi.spyOn(s3Client, 'send').mockImplementation((command) => {
         if (command instanceof PutObjectCommand) return putObject(command.input)
         if (command instanceof PutObjectAclCommand)
           return putObjectAcl(command.input)
@@ -361,8 +361,8 @@ describe('UrlRepository', () => {
 
     it('should update non-file links', async () => {
       const description = 'Changes made'
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       scope.mockImplementation(() => urlModelMock)
       findOne.mockResolvedValue({ ...baseUrl, isFile: false, update, setTags })
       await expect(
@@ -379,8 +379,8 @@ describe('UrlRepository', () => {
 
     it('should update tags on non-file links', async () => {
       const description = 'Changes made'
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       const newTags = baseTags
       scope.mockImplementation(() => urlModelMock)
       findOne.mockResolvedValue({ ...baseUrl, isFile: false, update, setTags })
@@ -410,8 +410,8 @@ describe('UrlRepository', () => {
 
     it('should update non-state changes on file links', async () => {
       const description = 'Changes made'
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       const url: any = {
         ...baseUrl,
         isFile: true,
@@ -442,8 +442,8 @@ describe('UrlRepository', () => {
     it('should update tags changes on file links', async () => {
       const description = 'Changes made'
       const newTags = baseTags
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       const url: any = {
         ...baseUrl,
         isFile: true,
@@ -479,8 +479,8 @@ describe('UrlRepository', () => {
 
     it('should update state change to Active on file links', async () => {
       const state = StorableUrlState.Active
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       const url = {
         ...baseUrl,
         isFile: true,
@@ -511,8 +511,8 @@ describe('UrlRepository', () => {
 
     it('should update state change to Inactive on file links', async () => {
       const state = StorableUrlState.Inactive
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       const url = {
         ...baseUrl,
         isFile: true,
@@ -558,8 +558,8 @@ describe('UrlRepository', () => {
         mimetype: 'text/csv',
       }
 
-      const update = jest.fn()
-      const setTags = jest.fn()
+      const update = vi.fn()
+      const setTags = vi.fn()
       const url = {
         ...baseUrl,
         isFile: true,
@@ -703,7 +703,7 @@ describe('UrlRepository', () => {
       // Arrange
       const shortUrl = 'nonexistent'
       const expiry = new Date(Date.now() + 1000)
-      jest.spyOn(urlModelMock, 'findOne').mockResolvedValue(null)
+      vi.spyOn(urlModelMock, 'findOne').mockResolvedValue(null)
 
       // Act & Assert
       await expect(

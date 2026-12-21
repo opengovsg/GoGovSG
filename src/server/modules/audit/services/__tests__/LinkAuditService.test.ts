@@ -1,12 +1,12 @@
 import { LinkAuditService } from '..'
 import { LinkChangeKey, LinkChangeSet } from '../../interfaces'
 
-const NO_OP = jest.fn()
+const NO_OP = vi.fn()
 
-const findOneUrlForUser = jest.fn()
+const findOneUrlForUser = vi.fn()
 
-const findByShortUrl = jest.fn()
-const getCountByShortUrl = jest.fn()
+const findByShortUrl = vi.fn()
+const getCountByShortUrl = vi.fn()
 
 const service = new LinkAuditService(
   {
@@ -192,12 +192,10 @@ describe('LinkAuditService tests', () => {
         updatedAt: '2022-10-01T13:31:39.419Z',
       } as LinkChangeSet
 
-      jest
-        .spyOn(service, 'computeInitialChangeSet')
-        .mockImplementation(() => [changeSet])
-      jest
-        .spyOn(service, 'computePairwiseChangeSet')
-        .mockImplementation(() => [])
+      vi.spyOn(service, 'computeInitialChangeSet').mockImplementation(() => [
+        changeSet,
+      ])
+      vi.spyOn(service, 'computePairwiseChangeSet').mockImplementation(() => [])
 
       expect(service.getChangeSets(urlHistories, isLastCreate)).toStrictEqual([
         changeSet,
@@ -207,7 +205,7 @@ describe('LinkAuditService tests', () => {
       )
       expect(service.computePairwiseChangeSet).not.toHaveBeenCalled()
 
-      jest.restoreAllMocks()
+      vi.restoreAllMocks()
     })
 
     it('should not call computeInitialChangeSet if records does not include initial creation', () => {
@@ -221,12 +219,10 @@ describe('LinkAuditService tests', () => {
         updatedAt: '2022-10-01T13:31:39.419Z',
       } as LinkChangeSet
 
-      jest
-        .spyOn(service, 'computeInitialChangeSet')
-        .mockImplementation(() => [])
-      jest
-        .spyOn(service, 'computePairwiseChangeSet')
-        .mockImplementation(() => [changeSet])
+      vi.spyOn(service, 'computeInitialChangeSet').mockImplementation(() => [])
+      vi.spyOn(service, 'computePairwiseChangeSet').mockImplementation(() => [
+        changeSet,
+      ])
 
       expect(service.getChangeSets(urlHistories, isLastCreate)).toStrictEqual([
         changeSet,
@@ -237,7 +233,7 @@ describe('LinkAuditService tests', () => {
         prevUrlHistory,
       )
 
-      jest.restoreAllMocks()
+      vi.restoreAllMocks()
     })
   })
 
@@ -268,7 +264,7 @@ describe('LinkAuditService tests', () => {
       findByShortUrl.mockResolvedValue(urlHistories)
       getCountByShortUrl.mockResolvedValue(totalUrlHistories)
 
-      jest.spyOn(service, 'getChangeSets').mockImplementation(() => changeSets)
+      vi.spyOn(service, 'getChangeSets').mockImplementation(() => changeSets)
 
       await expect(
         service.getLinkAudit(123, mockUrl.shortUrl),
@@ -285,7 +281,7 @@ describe('LinkAuditService tests', () => {
         defaultOffset,
       )
       expect(service.getChangeSets).toHaveBeenCalledWith(urlHistories, true)
-      jest.restoreAllMocks()
+      vi.restoreAllMocks()
     })
 
     it('should forward limit and offset to repository', async () => {
@@ -307,7 +303,7 @@ describe('LinkAuditService tests', () => {
       findByShortUrl.mockResolvedValue(urlHistories)
       getCountByShortUrl.mockResolvedValue(totalUrlHistories)
 
-      jest.spyOn(service, 'getChangeSets').mockImplementation(() => changeSets)
+      vi.spyOn(service, 'getChangeSets').mockImplementation(() => changeSets)
 
       await expect(
         service.getLinkAudit(123, mockUrl.shortUrl, limit, offset),
@@ -324,7 +320,7 @@ describe('LinkAuditService tests', () => {
         offset,
       )
       expect(service.getChangeSets).toHaveBeenCalledWith(urlHistories, false)
-      jest.restoreAllMocks()
+      vi.restoreAllMocks()
     })
 
     it('should throw error if invalid offset or limit provided', async () => {

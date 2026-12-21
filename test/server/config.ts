@@ -2,7 +2,7 @@ import { createLogger, format, transports } from 'winston'
 import * as minimatch from 'minimatch'
 
 // define assetVariant env for testing
-jest.mock('../../src/shared/util/asset-variant', () => 'gov')
+vi.mock('../../src/shared/util/asset-variant', () => ({ default: 'gov' }))
 
 // Winston for generic logging
 export const logger = createLogger({
@@ -31,7 +31,32 @@ export const redirectExpiry = 60
 
 export const saltRounds = 5
 
-jest.mock('../../src/server/config', () => ({
+export const configMock = {
+  // Unset in tests; listed so modules importing them see undefined
+  // instead of vitest's missing-export error.
+  activatePostmanFallback: undefined,
+  apiEnv: undefined,
+  apiKeyVersion: undefined,
+  apiLinkRandomStrLength: undefined,
+  bulkUploadMaxNum: undefined,
+  bulkUploadRandomStrLength: undefined,
+  cloudmersiveKey: undefined,
+  confettiSurvey: undefined,
+  cookieSessionMaxSizeBytes: undefined,
+  dbPoolSize: undefined,
+  displayHostname: undefined,
+  ffExternalApi: undefined,
+  ffUseReplicaForRedirects: undefined,
+  masterDatabaseCredentials: undefined,
+  ogUrl: undefined,
+  replicaDatabaseCredentials: undefined,
+  s3Region: undefined,
+  shouldGenerateQRCodes: undefined,
+  sqsRegion: undefined,
+  sqsTimeout: undefined,
+  transporterOptions: undefined,
+  userAnnouncement: undefined,
+  userMessage: undefined,
   DEV_ENV: false,
   emailValidator: new minimatch.Minimatch('*.test.sg', {
     noext: false,
@@ -61,4 +86,6 @@ jest.mock('../../src/server/config', () => ({
   oneGovSgClientId: 'test-client-id',
   oneGovSgRedirectUri: 'https://go.gov.sg/api/sso/callback',
   cookieSettings: { secure: false, maxAge: 86400000 },
-}))
+}
+
+vi.mock('../../src/server/config', () => configMock)

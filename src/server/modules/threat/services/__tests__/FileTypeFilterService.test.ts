@@ -3,8 +3,8 @@ import { FileTypeFilterService } from '..'
 // file-type is pure ESM; Jest's CommonJS transform can't resolve it via
 // dynamic import (see FileTypeFilterService's runtime import), so its
 // detection behaviour is stubbed here rather than exercised for real.
-const fileTypeFromBuffer = jest.fn()
-jest.mock(
+const fileTypeFromBuffer = vi.fn()
+vi.mock(
   'file-type',
   () => ({
     fileTypeFromBuffer: (...args: unknown[]) => fileTypeFromBuffer(...args),
