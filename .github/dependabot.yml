@@ -23,11 +23,6 @@ updates:
           - babel-loader
           - swc-loader
 
-      typescript:
-        patterns:
-          - typescript
-          - tsx
-
       babel:
         patterns:
           - '@babel/*'
@@ -49,13 +44,13 @@ updates:
           - '@types/supertest'
           - node-mocks-http
 
-      # oxlint-tsgolint's version encodes the TypeScript version it embeds and
-      # must stay paired with oxlint; oxlint-plugin-eslint tracks oxlint's release
+      # tsrs provides tsrs-lint, oxlint's type-aware backend, and must stay
+      # paired with oxlint; oxlint-plugin-eslint tracks oxlint's release
       # cadence. eslint-plugin-import is a jsPlugin loaded by oxlint at lint time.
       oxc:
         patterns:
           - oxlint
-          - oxlint-tsgolint
+          - tsrs
           - oxlint-plugin-eslint
           - oxfmt
           - eslint-plugin-import
@@ -160,11 +155,6 @@ updates:
           - webpack
           - webpack-cli
           - webpack-dev-server
-
-      typescript-security:
-        applies-to: security-updates
-        patterns:
-          - typescript
 
       jest-security:
         applies-to: security-updates
