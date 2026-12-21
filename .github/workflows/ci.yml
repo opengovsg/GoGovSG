@@ -81,7 +81,7 @@ jobs:
           api_key: ${{ secrets.DD_API_KEY }}
       - run: pnpm run test
         env:
-          NODE_OPTIONS: ${{ env.DD_TRACE_PACKAGE && format('-r {0}', env.DD_TRACE_PACKAGE) || '' }}
+          NODE_OPTIONS: ${{ env.DD_TRACE_PACKAGE && format('-r {0} --import {1}', env.DD_TRACE_PACKAGE, env.DD_TRACE_ESM_IMPORT) || '' }}
 
   playwright:
     name: End To End Tests (${{ matrix.browser }})
@@ -176,7 +176,7 @@ jobs:
           api_key: ${{ secrets.DD_API_KEY }}
       - run: pnpm run test:integration
         env:
-          NODE_OPTIONS: ${{ env.DD_TRACE_PACKAGE && format('-r {0}', env.DD_TRACE_PACKAGE) || '' }}
+          NODE_OPTIONS: ${{ env.DD_TRACE_PACKAGE && format('-r {0} --import {1}', env.DD_TRACE_PACKAGE, env.DD_TRACE_ESM_IMPORT) || '' }}
       # Without these, a stack that fails to boot leaves nothing to diagnose it
       # with: the readiness gate above only reports that it never came up.
       - if: failure()

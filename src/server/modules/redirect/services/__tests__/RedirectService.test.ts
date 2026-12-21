@@ -7,7 +7,7 @@ const ogUrl = 'https://go.gov.sg'
 // Mock the config module
 vi.mock('../../../../config', async () => {
   return {
-    ...(await import('../../../../../../../test/server/config')).configMock,
+    ...(await import('../../../../../../test/server/config')).configMock,
     logger: {
       warn: vi.fn(),
       error: vi.fn(),

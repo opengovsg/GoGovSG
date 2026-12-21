@@ -20,7 +20,7 @@ import bindInversifyDependencies from '../../../src/server/inversify.config'
 bindInversifyDependencies()
 
 // Import testing Routes.
-// A dynamic require, not a static import: ES imports are hoisted above
+// A dynamic import(), not a static import: ES imports are hoisted above
 // bindInversifyDependencies() by the compiler, but this file (and api/index.ts,
 // which resolves inversify bindings at module-load time) depends on binding
 // registration having already run first.

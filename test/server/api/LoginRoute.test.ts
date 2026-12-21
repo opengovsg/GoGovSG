@@ -19,7 +19,7 @@ container
   .to(MockUserRepository)
 
 // Importing setup app.
-// A dynamic require, not a static import: ES imports are hoisted above the
+// A dynamic import(), not a static import: ES imports are hoisted above the
 // container.bind() mock registrations above by the compiler, but setup.ts's
 // bindInversifyDependencies() only binds an identifier if nothing else has
 // claimed it yet -- these mocks need to run first.
