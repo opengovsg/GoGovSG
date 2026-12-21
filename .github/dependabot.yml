@@ -147,10 +147,9 @@ updates:
           - commitizen
           - cz-conventional-changelog
 
-      husky-lint-staged:
+      lefthook:
         patterns:
-          - husky
-          - lint-staged
+          - lefthook
 
       # --- Security updates: mirror critical toolchains ---
 
