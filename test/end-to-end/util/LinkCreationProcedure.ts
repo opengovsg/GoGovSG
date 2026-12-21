@@ -1,4 +1,3 @@
-import { fetch } from 'cross-fetch'
 import { Page } from '@playwright/test'
 import { apiLocation, dummyFilePath, shortUrl, smallFileSize } from './config'
 import { createEmptyFileOfSize, deleteFile } from './fileHandle'

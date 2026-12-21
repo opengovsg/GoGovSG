@@ -1,11 +1,11 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
-import { saveAs } from 'file-saver'
 import Typography from '@material-ui/core/Typography'
 import makeStyles from '@material-ui/core/styles/makeStyles'
 import rootActions from '../../../../../../../app/components/pages/RootPage/actions'
 import downloadIcon from '../../assets/download.svg'
 import { get } from '../../../../../../../app/util/requests'
+import { saveBlob } from '../../../../../../../app/util/download'
 import { useDrawerState } from '../../../../index'
 import { GAEvent } from '../../../../../../../app/util/ga'
 
@@ -26,7 +26,7 @@ async function downloadClicks(shortUrl: string, onError: () => void) {
     type: 'text/csv;charset=utf-8',
   })
 
-  saveAs(blob, 'clicks.csv')
+  saveBlob(blob, 'clicks.csv')
   GAEvent('Link stats CSV download', shortUrl, 'successful')
 }
 

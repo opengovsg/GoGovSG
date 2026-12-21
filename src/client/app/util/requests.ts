@@ -1,5 +1,3 @@
-import crossFetch from 'cross-fetch'
-
 export const postJson = (
   url?: string,
   data?: object,
@@ -15,7 +13,7 @@ export const postJson = (
     credentials: 'include',
     body: JSON.stringify(data ?? {}),
   }
-  return crossFetch(url ?? '', opts)
+  return fetch(url ?? '', opts)
 }
 
 export const postFormData = (
@@ -30,7 +28,7 @@ export const postFormData = (
     credentials: 'include',
     body: data,
   }
-  return crossFetch(url, opts)
+  return fetch(url, opts)
 }
 
 export const patch = (url?: string, data?: object, options?: RequestInit) => {
@@ -45,7 +43,7 @@ export const patch = (url?: string, data?: object, options?: RequestInit) => {
     body: JSON.stringify(data ?? {}),
   }
 
-  return crossFetch(url ?? '', opts)
+  return fetch(url ?? '', opts)
 }
 
 export const patchFormData = (
@@ -61,7 +59,7 @@ export const patchFormData = (
     body: data,
   }
 
-  return crossFetch(url, opts)
+  return fetch(url, opts)
 }
 
 export const get = (url: string, options?: RequestInit) => {
@@ -72,5 +70,5 @@ export const get = (url: string, options?: RequestInit) => {
     credentials: 'include',
   }
 
-  return crossFetch(url, opts)
+  return fetch(url, opts)
 }

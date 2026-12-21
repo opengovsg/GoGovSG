@@ -1,5 +1,4 @@
 import React from 'react'
-import copy from 'copy-to-clipboard'
 import {
   Button,
   Typography,
@@ -49,7 +48,7 @@ export default function CopyButton({
     <OnClickTooltip tooltipText="Short link copied">
       <Button
         onClick={(e) => {
-          copy(urlToCopy)
+          navigator.clipboard.writeText(urlToCopy).catch(() => {})
           if (stopPropagation) {
             e.stopPropagation()
           }

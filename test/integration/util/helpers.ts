@@ -87,5 +87,5 @@ export const getAuthCookie: (email: string) => Promise<string> = async (
 }
 
 export const readFile = (path: string) => {
-  return fs.createReadStream(path, 'utf-8')
+  return new File([fs.readFileSync(path)], path.split('/').pop() ?? path)
 }

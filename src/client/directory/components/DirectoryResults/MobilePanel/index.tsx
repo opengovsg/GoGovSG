@@ -1,5 +1,4 @@
 import React, { FunctionComponent } from 'react'
-import copy from 'copy-to-clipboard'
 import { useDispatch } from 'react-redux'
 import {
   Button,
@@ -98,7 +97,7 @@ const MobilePanel: FunctionComponent<MobilePanelProps> = ({
   const dispatch = useDispatch()
 
   const onCopyEmail = () => {
-    copy(url.email)
+    navigator.clipboard.writeText(url.email).catch(() => {})
     dispatch<SetSuccessMessageAction>(
       rootActions.setSuccessMessage('Email has been copied'),
     )

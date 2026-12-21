@@ -1,4 +1,3 @@
-import FormData from 'form-data'
 import {
   API_USER_URL,
   IMAGE_FILE_PATH,

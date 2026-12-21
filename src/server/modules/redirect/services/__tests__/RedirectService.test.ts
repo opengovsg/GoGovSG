@@ -281,7 +281,7 @@ describe('RedirectService', () => {
       })
 
       it('should not leak the Safe Browsing API key into logs when the scan fails with a network error', async () => {
-        // Arrange: simulate the FetchError node-fetch/cross-fetch throws on a
+        // Arrange: simulate a fetch error (as node-fetch threw) on a
         // network-level failure, which embeds the full request URL --
         // including the API key query param -- in its message.
         mockUrlRepository.getLongUrl.mockResolvedValue({

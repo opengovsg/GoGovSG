@@ -1,6 +1,5 @@
 import express, { NextFunction, Request, Response } from 'express'
 import session from 'express-session'
-import bodyParser from 'body-parser'
 import { MailerMock } from '../mocks/services/email'
 import {
   clicksModelMock,
@@ -27,7 +26,12 @@ bindInversifyDependencies()
 const api = require('../../../src/server/api').default
 
 const app = express()
-app.use(bodyParser.json())
+app.use(express.json())
+// Mirror src/server/index.ts: default req.body to {} like body-parser@1 did.
+app.use((req, _res, next) => {
+  req.body ??= {}
+  next()
+})
 
 // Preset response
 function presetResponse(_: Request, res: Response, next: NextFunction): void {

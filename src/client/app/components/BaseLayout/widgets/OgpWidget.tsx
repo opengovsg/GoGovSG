@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link, createStyles, makeStyles } from '@material-ui/core'
 import i18next from 'i18next'
-import classNames from 'classnames'
+import clsx from 'clsx'
 import OgpIcon from '@assets/widgets/app/ogp-icon.svg'
 
 const useStyles = makeStyles((theme) =>
@@ -24,7 +24,7 @@ type BuiltByWidgetProps = {
 function OgpWidget({ className }: BuiltByWidgetProps) {
   const classes = useStyles()
   return (
-    <div className={classNames(className, classes.builtByLinkGroup)}>
+    <div className={clsx(className, classes.builtByLinkGroup)}>
       <Link
         href={i18next.t('general.links.builtBy')}
         target="_blank"

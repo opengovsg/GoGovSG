@@ -1,6 +1,5 @@
 import React, { FunctionComponent } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import copy from 'copy-to-clipboard'
 import {
   Hidden,
   Link,
@@ -226,7 +225,7 @@ const DirectoryTableRow: FunctionComponent<DirectoryTableRowProps> = ({
     )
     if (!isMobileView) {
       e.stopPropagation()
-      copy(url.email)
+      navigator.clipboard.writeText(url.email).catch(() => {})
       dispatch<SetSuccessMessageAction>(
         rootActions.setSuccessMessage('Email has been copied'),
       )

@@ -2,7 +2,6 @@ import './util/tracing.js' // This is import has to be placed at the top for Tra
 import 'reflect-metadata' // This import has to be placed at the top level for Dependency Injection
 import path from 'path'
 import { fileURLToPath } from 'url'
-import bodyParser from 'body-parser'
 import express from 'express'
 import helmet from 'helmet'
 import morgan from 'morgan'
@@ -208,14 +207,18 @@ Promise.all([
         ...sessionSettings,
       } as session.SessionOptions),
       // application/json
-      // Deliberately body-parser@1.x, not Express 5's own bundled
-      // express.json() (body-parser@2.x): body-parser@1.x sets
-      // `req.body = req.body || {}` even on a bodyless GET request, while
-      // express.json() would leave req.body as `undefined`. Several /api
-      // middlewares (userGuard, apiKeyAuthMiddleware, preprocess) do
-      // `req.body.xyz = ...` and would throw on GET requests if this were
-      // swapped for express.json().
-      bodyParser.json(),
+      express.json(),
+      // express.json() (body-parser@2) leaves req.body undefined on bodyless
+      // requests; body-parser@1 defaulted it to {}. userGuard,
+      // apiKeyAuthMiddleware and preprocess do `req.body.xyz = ...` on GETs.
+      (
+        req: express.Request,
+        _res: express.Response,
+        next: express.NextFunction,
+      ) => {
+        req.body ??= {}
+        next()
+      },
     ]
 
     const redirectSpecificMiddleware = [

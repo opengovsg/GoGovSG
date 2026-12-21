@@ -1,5 +1,4 @@
 import { injectable } from 'inversify'
-import fetch from 'cross-fetch'
 import { gaTrackingId, logger } from '../../../config.js'
 import IGaPageViewForm from '../ga/types/IGaPageViewForm.js'
 import { generateCookie } from '../ga/index.js'

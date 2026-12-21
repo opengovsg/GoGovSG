@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import classNames from 'classnames'
+import clsx from 'clsx'
 import i18next from 'i18next'
 import { useDispatch, useSelector } from 'react-redux'
 import { Dispatch } from 'redux'
@@ -372,7 +372,7 @@ const LoginPage: FunctionComponent<LoginPageProps> = ({
                         </TextButton>
                       ) : (
                         <TextButton
-                          className={classNames(
+                          className={clsx(
                             classes.secondaryButton,
                             classes.resendOTPBtn,
                           )}

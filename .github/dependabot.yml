@@ -93,7 +93,6 @@ updates:
       express:
         patterns:
           - express
-          - body-parser
           - express-*
           - helmet
           - morgan
@@ -102,7 +101,6 @@ updates:
           - '@types/express*'
           - '@types/cookie*'
           - '@types/morgan'
-          - '@types/body-parser'
 
       sequelize-pg:
         patterns:

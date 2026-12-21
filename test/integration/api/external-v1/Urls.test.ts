@@ -1,4 +1,3 @@
-import FormData from 'form-data'
 import { API_EXTERNAL_V1_URLS, SMALL_TEXT_FILE_PATH } from '../../config'
 import {
   DATETIME_REGEX,
