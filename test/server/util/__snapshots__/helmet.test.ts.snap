@@ -1,0 +1,31 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`helmet security headers enforces CSP without a report URI 1`] = `
+{
+  "content-security-policy": "default-src 'self';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/ https://confetti.gov.sg;font-src 'self' https://fonts.gstatic.com/;img-src 'self' data: https://www.google-analytics.com/ https://www.googletagmanager.com/ https://stats.g.doubleclick.net/ https://bucket.example/;script-src 'self' https://www.google-analytics.com/ https://ssl.google-analytics.com/ https://www.googletagmanager.com/ https://browser-intake-datadoghq.com/ https://quota.browser-intake-datadoghq.com/ https://*.browser-intake-datadoghq.com/ https://www.datadoghq-browser-agent.com/ https://confetti.gov.sg;worker-src blob:;connect-src 'self' https://confetti.gov.sg https://www.google-analytics.com/ https://stats.g.doubleclick.net/ https://browser-intake-datadoghq.com/ https://quota.browser-intake-datadoghq.com/ https://*.browser-intake-datadoghq.com/;frame-ancestors 'self';upgrade-insecure-requests",
+  "expect-ct": "max-age=0",
+  "referrer-policy": "no-referrer",
+  "strict-transport-security": "max-age=15552000; includeSubDomains",
+  "x-content-type-options": "nosniff",
+  "x-dns-prefetch-control": "off",
+  "x-download-options": "noopen",
+  "x-frame-options": "SAMEORIGIN",
+  "x-permitted-cross-domain-policies": "none",
+  "x-xss-protection": "0",
+}
+`;
+
+exports[`helmet security headers report-only CSP with a report URI 1`] = `
+{
+  "content-security-policy-report-only": "default-src 'self';style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/ https://confetti.gov.sg;font-src 'self' https://fonts.gstatic.com/;img-src 'self' data: https://www.google-analytics.com/ https://www.googletagmanager.com/ https://stats.g.doubleclick.net/ https://bucket.example/;script-src 'self' https://www.google-analytics.com/ https://ssl.google-analytics.com/ https://www.googletagmanager.com/ https://browser-intake-datadoghq.com/ https://quota.browser-intake-datadoghq.com/ https://*.browser-intake-datadoghq.com/ https://www.datadoghq-browser-agent.com/ https://confetti.gov.sg;worker-src blob:;connect-src 'self' https://confetti.gov.sg https://www.google-analytics.com/ https://stats.g.doubleclick.net/ https://browser-intake-datadoghq.com/ https://quota.browser-intake-datadoghq.com/ https://*.browser-intake-datadoghq.com/ report.example;frame-ancestors 'self';report-uri https://report.example/csp;upgrade-insecure-requests",
+  "expect-ct": "max-age=0",
+  "referrer-policy": "no-referrer",
+  "strict-transport-security": "max-age=15552000; includeSubDomains",
+  "x-content-type-options": "nosniff",
+  "x-dns-prefetch-control": "off",
+  "x-download-options": "noopen",
+  "x-frame-options": "SAMEORIGIN",
+  "x-permitted-cross-domain-policies": "none",
+  "x-xss-protection": "0",
+}
+`;

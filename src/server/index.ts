@@ -4,7 +4,6 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import bodyParser from 'body-parser'
 import express from 'express'
-import helmet from 'helmet'
 import morgan from 'morgan'
 import session from 'express-session'
 import cookieSession from 'cookie-session'
@@ -59,7 +58,7 @@ import getIp from './util/request.js'
 import { container } from './util/inversify.js'
 import { DependencyIds, ERROR_404_PATH } from './constants.js'
 import { Mailer } from './services/email.js'
-import parseDomain from './util/domain.js'
+import securityHeaders from './util/helmet.js'
 import {
   RedirectController,
   shortUrlRouteGuard,
@@ -98,69 +97,11 @@ const morganOutputStream = {
   },
 }
 
-const confettiOrigin = 'https://confetti.gov.sg'
-
-// v5+ RUM uses the apex intake host (not rum.*); *. does not match the apex.
-const datadogIntakeOrigins = [
-  'https://browser-intake-datadoghq.com/',
-  'https://quota.browser-intake-datadoghq.com/',
-  'https://*.browser-intake-datadoghq.com/',
-]
-
-const connectSrc = [
-  "'self'",
-  confettiOrigin,
-  'https://www.google-analytics.com/',
-  'https://stats.g.doubleclick.net/',
-  ...datadogIntakeOrigins,
-]
-if (cspReportUri) {
-  connectSrc.push(parseDomain(cspReportUri))
-}
-
 const app = express()
 // Secret enables signed cookies (req.signedCookies), used by the one.gov.sg
 // login flow's own short-lived, SameSite=Lax transaction cookie.
 app.use(cookieParser(sessionSettings.secret))
-app.use(
-  helmet({
-    contentSecurityPolicy: {
-      directives: {
-        defaultSrc: ["'self'"],
-        styleSrc: [
-          "'self'",
-          "'unsafe-inline'",
-          'https://fonts.googleapis.com/',
-          confettiOrigin,
-        ],
-        fontSrc: ["'self'", 'https://fonts.gstatic.com/'],
-        imgSrc: [
-          "'self'",
-          'data:',
-          'https://www.google-analytics.com/',
-          'https://www.googletagmanager.com/',
-          'https://stats.g.doubleclick.net/',
-          `https://${s3Bucket}/`,
-        ],
-        scriptSrc: [
-          "'self'",
-          'https://www.google-analytics.com/',
-          'https://ssl.google-analytics.com/',
-          'https://www.googletagmanager.com/',
-          ...datadogIntakeOrigins,
-          'https://www.datadoghq-browser-agent.com/',
-          confettiOrigin,
-        ],
-        workerSrc: ['blob:'],
-        connectSrc,
-        frameAncestors: ["'self'"],
-        ...(cspReportUri ? { reportUri: cspReportUri } : {}),
-        upgradeInsecureRequests: [],
-      },
-      reportOnly: cspOnlyReportViolations,
-    },
-  }),
-)
+app.use(securityHeaders(s3Bucket, cspReportUri, cspOnlyReportViolations))
 
 Promise.all([
   initDb(),
