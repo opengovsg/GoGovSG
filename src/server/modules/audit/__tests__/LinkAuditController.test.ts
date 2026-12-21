@@ -7,10 +7,10 @@ import { NotFoundError } from '../../../util/error'
 
 import { LinkAuditController } from '..'
 
-const getLinkAudit = jest.fn()
-const getChangeSets = jest.fn()
-const computeInitialChangeSet = jest.fn()
-const computePairwiseChangeSet = jest.fn()
+const getLinkAudit = vi.fn()
+const getChangeSets = vi.fn()
+const computeInitialChangeSet = vi.fn()
+const computePairwiseChangeSet = vi.fn()
 getLinkAudit.mockResolvedValue({
   changes: [
     {
@@ -49,7 +49,7 @@ describe('LinkAuditController test', () => {
   test('no short url included', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
 
     await controller.getLinkAudit(req, res)
     expect(getLinkAudit).not.toHaveBeenCalled()
@@ -59,7 +59,7 @@ describe('LinkAuditController test', () => {
   test('authenticated user with no short url', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.session!.user = userCredentials
 
     await controller.getLinkAudit(req, res)
@@ -70,7 +70,7 @@ describe('LinkAuditController test', () => {
   test('unauthenticated user with short url', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
 
     await controller.getLinkAudit(req, res)
@@ -81,7 +81,7 @@ describe('LinkAuditController test', () => {
   test('authenticated user with short url', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.session!.user = userCredentials
 
@@ -98,7 +98,7 @@ describe('LinkAuditController test', () => {
   test('authenticated user with short url, limit and offset', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.query.offset = '10'
     req.query.limit = '10'
@@ -117,7 +117,7 @@ describe('LinkAuditController test', () => {
   test('LinkAuditService throws error for invalid limit or offset', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.session!.user = userCredentials
 
@@ -136,7 +136,7 @@ describe('LinkAuditController test', () => {
   test('LinkAuditService throws NotFoundError', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.session!.user = userCredentials
 

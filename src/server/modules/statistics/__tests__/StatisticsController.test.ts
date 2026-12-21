@@ -3,7 +3,7 @@ import httpMocks from 'node-mocks-http'
 import { StatisticsController } from '..'
 
 describe('StatisticsController test', () => {
-  const getGlobalStatistics = jest.fn()
+  const getGlobalStatistics = vi.fn()
   const controller = new StatisticsController({ getGlobalStatistics })
 
   it('gets global statistics', async () => {

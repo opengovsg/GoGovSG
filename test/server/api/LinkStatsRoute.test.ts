@@ -23,8 +23,8 @@ const linkStatistics = {
   weekdayClicks: [],
 }
 
-const getLinkStatistics = jest.fn()
-const updateLinkStatistics = jest.fn()
+const getLinkStatistics = vi.fn()
+const updateLinkStatistics = vi.fn()
 getLinkStatistics.mockResolvedValue(linkStatistics)
 // Binds mockups before binding default
 container.bind<OtpRepository>(DependencyIds.otpRepository).to(OtpRepositoryMock)
@@ -37,13 +37,13 @@ container
   .toConstantValue({ getLinkStatistics, updateLinkStatistics })
 
 // Importing setup app.
-// A dynamic require, not a static import: ES imports are hoisted above the
+// A dynamic import(), not a static import: ES imports are hoisted above the
 // container.bind() mock registrations above by the compiler, but setup.ts's
 // bindInversifyDependencies() only binds an identifier if nothing else has
 // claimed it yet -- these mocks need to run first.
-const app = require('./setup').default
+const app = (await import('./setup')).default
 
-describe('GET /api/link-stats', () => {
+describe('GET /api/link-stats', async () => {
   test('get statistics of mocked link', async () => {
     const shortUrl = 'random'
     const query = `/api/link-stats?url=${shortUrl}`

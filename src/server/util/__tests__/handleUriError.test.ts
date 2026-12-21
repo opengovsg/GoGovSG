@@ -39,9 +39,9 @@ describe('handleUriError', () => {
     it('returns 400 JSON for API paths', () => {
       const req = { path: '/api/v1/urls/%zz' } as express.Request
       const res = {
-        badRequest: jest.fn(),
-        status: jest.fn().mockReturnThis(),
-        render: jest.fn(),
+        badRequest: vi.fn(),
+        status: vi.fn().mockReturnThis(),
+        render: vi.fn(),
       } as unknown as express.Response
 
       handleUriError(req, res)
@@ -54,9 +54,9 @@ describe('handleUriError', () => {
     it('renders the redirect 404 page for non-API paths', () => {
       const req = { path: '/%zz' } as express.Request
       const res = {
-        badRequest: jest.fn(),
-        status: jest.fn().mockReturnThis(),
-        render: jest.fn(),
+        badRequest: vi.fn(),
+        status: vi.fn().mockReturnThis(),
+        render: vi.fn(),
       } as unknown as express.Response
 
       handleUriError(req, res)

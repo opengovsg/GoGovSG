@@ -11,11 +11,11 @@ import {
 } from '../../../src/server/repositories/enums'
 import { sequelize } from '../../../src/server/util/sequelize'
 
-jest.mock('../../../src/server/models/user', () => ({
+vi.mock('../../../src/server/models/user', () => ({
   User: userModelMock,
 }))
 
-jest.mock('../../../src/server/models/url', () => ({
+vi.mock('../../../src/server/models/url', () => ({
   Url: urlModelMock,
 }))
 
@@ -56,19 +56,19 @@ const expectedUrl = {
 const baseUser = {
   id: 2,
   email: 'user@agency.gov.sg',
-  update: jest.fn(),
+  update: vi.fn(),
   apiKeyHash: 'apiKeyHash',
 }
 
 const baseUserNoKeyHash = {
   id: 2,
   email: 'user@agency.gov.sg',
-  update: jest.fn(),
+  update: vi.fn(),
   apiKeyHash: null,
 }
 describe('UserRepository', () => {
   describe('findById', () => {
-    const findByPk = jest.spyOn(userModelMock, 'findByPk')
+    const findByPk = vi.spyOn(userModelMock, 'findByPk')
 
     beforeEach(() => {
       findByPk.mockReset()
@@ -107,7 +107,7 @@ describe('UserRepository', () => {
   })
 
   describe('findByEmail', () => {
-    const findOne = jest.spyOn(userModelMock, 'findOne')
+    const findOne = vi.spyOn(userModelMock, 'findOne')
 
     beforeEach(() => {
       findOne.mockReset()
@@ -152,9 +152,9 @@ describe('UserRepository', () => {
   })
 
   describe('findOrCreateByEmail', () => {
-    const findSpy = jest.spyOn(userModelMock, 'findOne')
-    const createSpy = jest.spyOn(userModelMock, 'create')
-    const txSpy = jest.spyOn(sequelize, 'transaction')
+    const findSpy = vi.spyOn(userModelMock, 'findOne')
+    const createSpy = vi.spyOn(userModelMock, 'create')
+    const txSpy = vi.spyOn(sequelize, 'transaction')
     // NOTE: Marking as `any` because jest infers the argument of callback
     // to be `TransactionOptions | undefined` but the callback style
     // is accepted by sequelize as valid syntax:
@@ -202,7 +202,7 @@ describe('UserRepository', () => {
 
   describe('findOneUrlForUser', () => {
     const { scope } = userModelMock
-    const findOne = jest.fn()
+    const findOne = vi.fn()
 
     beforeEach(() => {
       scope.mockReset()
@@ -241,7 +241,7 @@ describe('UserRepository', () => {
 
   describe('findUserByUrl', () => {
     const { scope } = userModelMock
-    const findOne = jest.fn()
+    const findOne = vi.fn()
 
     beforeEach(() => {
       scope.mockReset()
@@ -271,8 +271,8 @@ describe('UserRepository', () => {
   })
 
   describe('findUrlsForUser', () => {
-    const scope = jest.spyOn(urlModelMock, 'scope')
-    const findAndCountAll = jest.fn()
+    const scope = vi.spyOn(urlModelMock, 'scope')
+    const findAndCountAll = vi.fn()
     const conditions = {
       limit: 2,
       offset: 0,
@@ -352,8 +352,8 @@ describe('UserRepository', () => {
 
   describe('saveApiKeyHash', () => {
     const apiKeyHash = 'apiKeyHash'
-    const findOne = jest.spyOn(userModelMock, 'findOne')
-    const update = jest.spyOn(baseUser, 'update')
+    const findOne = vi.spyOn(userModelMock, 'findOne')
+    const update = vi.spyOn(baseUser, 'update')
     beforeEach(() => {
       findOne.mockReset()
       update.mockReset()
@@ -376,7 +376,7 @@ describe('UserRepository', () => {
   })
 
   describe('hasApiKey', () => {
-    const findOne = jest.spyOn(userModelMock, 'findOne')
+    const findOne = vi.spyOn(userModelMock, 'findOne')
     beforeEach(() => {
       findOne.mockReset()
     })
@@ -401,7 +401,7 @@ describe('UserRepository', () => {
 
   describe('findUserByApiKey', () => {
     const apiKeyHash = 'apiKeyHash'
-    const findOne = jest.spyOn(userModelMock, 'findOne')
+    const findOne = vi.spyOn(userModelMock, 'findOne')
     beforeEach(() => {
       findOne.mockReset()
     })

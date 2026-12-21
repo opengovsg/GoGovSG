@@ -11,9 +11,9 @@ describe('S3ServerSide', () => {
   const fileURLPrefix = 'https://'
   const s3Bucket = 'file-staging.go.gov.sg'
 
-  const MockS3 = jest.fn(() => ({
-    send: jest.fn(),
-  }))
+  const MockS3 = vi.fn(function MockS3Client() {
+    return { send: vi.fn() }
+  })
   let mockS3Client = new MockS3()
 
   afterEach(() => {

@@ -4,7 +4,7 @@ import { TagRepository } from '../../../src/server/repositories/TagRepository'
 import { TagMapper } from '../../../src/server/mappers/TagMapper'
 import { Url } from '../../../src/server/models/url'
 
-jest.mock('../../../src/server/models/tag', () => ({
+vi.mock('../../../src/server/models/tag', () => ({
   Tag: tagModelMock,
 }))
 const repository = new TagRepository(new TagMapper())
@@ -12,13 +12,13 @@ const repository = new TagRepository(new TagMapper())
 describe('TagRepository', () => {
   const userId = 2
   const searchText = 'tag1'
-  const scope = jest.spyOn(tagModelMock, 'scope')
-  const findOneSpy = jest.spyOn(tagModelMock, 'findOne')
-  const createSpy = jest.spyOn(tagModelMock, 'create')
-  const findAll = jest.fn()
+  const scope = vi.spyOn(tagModelMock, 'scope')
+  const findOneSpy = vi.spyOn(tagModelMock, 'findOne')
+  const createSpy = vi.spyOn(tagModelMock, 'create')
+  const findAll = vi.fn()
 
   beforeEach(() => {
-    jest.resetAllMocks()
+    vi.resetAllMocks()
   })
 
   it('passes findTagsWithConditions through findAll', async () => {

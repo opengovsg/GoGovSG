@@ -218,9 +218,9 @@ export const devicesModelMock = sequelizeMock.define(
 
 export const mockTransaction = sequelizeMock.transaction
 
-export const mockQuery = jest.fn()
+export const mockQuery = vi.fn()
 
-export const mockDefine = jest.fn()
+export const mockDefine = vi.fn()
 
 mockQuery.mockImplementation((query: string) => {
   // For rawDirectorySearch count queries
@@ -267,10 +267,10 @@ mockQuery.mockImplementation((query: string) => {
 })
 
 export const userModelMock = {
-  findByPk: jest.fn(),
-  findOne: jest.fn(),
-  scope: jest.fn(),
-  create: jest.fn(),
+  findByPk: vi.fn(),
+  findOne: vi.fn(),
+  scope: vi.fn(),
+  create: vi.fn(),
   findOrCreate: ({ where: { email } }: { where: { email: string } }) =>
     Promise.resolve([
       {

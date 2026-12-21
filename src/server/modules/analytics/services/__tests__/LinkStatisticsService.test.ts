@@ -13,12 +13,12 @@ const linkStatistics = {
   weekdayClicks: [{ weekday: 2, hours: 23, clicks: 1 }],
 }
 
-const NO_OP = jest.fn()
+const NO_OP = vi.fn()
 
-const findOneUrlForUser = jest.fn()
+const findOneUrlForUser = vi.fn()
 
-const findByShortUrl = jest.fn()
-const updateLinkStatistics = jest.fn()
+const findByShortUrl = vi.fn()
+const updateLinkStatistics = vi.fn()
 
 const service = new LinkStatisticsService(
   { getDeviceType: () => deviceType },

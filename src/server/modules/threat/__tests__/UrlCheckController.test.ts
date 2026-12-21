@@ -23,8 +23,8 @@ const scanError = new Error(
 )
 
 const mockUrlThreatScanService = {
-  isThreat: jest.fn(),
-  isThreatBulk: jest.fn(),
+  isThreat: vi.fn(),
+  isThreatBulk: vi.fn(),
 }
 
 describe('UrlCheckController test', () => {
@@ -32,7 +32,7 @@ describe('UrlCheckController test', () => {
     const url = 'https://example.com'
 
     const controller = new UrlCheckController(mockUrlThreatScanService)
-    const badRequest = jest.fn()
+    const badRequest = vi.fn()
 
     beforeEach(() => {
       mockUrlThreatScanService.isThreat.mockClear()
@@ -42,7 +42,7 @@ describe('UrlCheckController test', () => {
     it('does not invoke checks if no urls', async () => {
       const req = createRequestWithUser(undefined)
       const res = httpMocks.createResponse()
-      const next = jest.fn()
+      const next = vi.fn()
 
       await controller.singleUrlCheck(req, res, next)
 
@@ -54,7 +54,7 @@ describe('UrlCheckController test', () => {
       const req = createRequestWithUser(undefined)
       req.body.longUrl = url
       const res = httpMocks.createResponse() as any
-      const next = jest.fn()
+      const next = vi.fn()
 
       mockUrlThreatScanService.isThreat.mockRejectedValue(scanError)
       res.serviceUnavailable = badRequest
@@ -73,7 +73,7 @@ describe('UrlCheckController test', () => {
       const req = createRequestWithUser(undefined)
       req.body.longUrl = url
       const res = httpMocks.createResponse() as any
-      const next = jest.fn()
+      const next = vi.fn()
 
       mockUrlThreatScanService.isThreat.mockResolvedValue(true)
       res.badRequest = badRequest
@@ -89,7 +89,7 @@ describe('UrlCheckController test', () => {
       const req = createRequestWithUser(undefined)
       req.body.longUrl = url
       const res = httpMocks.createResponse() as any
-      const next = jest.fn()
+      const next = vi.fn()
 
       mockUrlThreatScanService.isThreat.mockResolvedValue(false)
       res.badRequest = badRequest
@@ -107,7 +107,7 @@ describe('UrlCheckController test', () => {
     const urls = ['https://example.com', 'https://example1.com']
 
     const controller = new UrlCheckController(mockUrlThreatScanService)
-    const badRequest = jest.fn()
+    const badRequest = vi.fn()
 
     beforeEach(() => {
       mockUrlThreatScanService.isThreat.mockClear()
@@ -117,7 +117,7 @@ describe('UrlCheckController test', () => {
     it('does not invoke checks if no urls', async () => {
       const req = createRequestWithUser(undefined)
       const res = httpMocks.createResponse()
-      const next = jest.fn()
+      const next = vi.fn()
 
       await controller.bulkUrlCheck(req, res, next)
 
@@ -129,7 +129,7 @@ describe('UrlCheckController test', () => {
       const req = createRequestWithUser(undefined)
       req.body.longUrls = urls
       const res = httpMocks.createResponse() as any
-      const next = jest.fn()
+      const next = vi.fn()
 
       mockUrlThreatScanService.isThreatBulk.mockRejectedValue(scanError)
       res.serviceUnavailable = badRequest
@@ -148,7 +148,7 @@ describe('UrlCheckController test', () => {
       const req = createRequestWithUser(undefined)
       req.body.longUrls = urls
       const res = httpMocks.createResponse() as any
-      const next = jest.fn()
+      const next = vi.fn()
 
       mockUrlThreatScanService.isThreatBulk.mockResolvedValue(true)
       res.badRequest = badRequest
@@ -164,7 +164,7 @@ describe('UrlCheckController test', () => {
       const req = createRequestWithUser(undefined)
       req.body.longUrls = urls
       const res = httpMocks.createResponse() as any
-      const next = jest.fn()
+      const next = vi.fn()
 
       mockUrlThreatScanService.isThreatBulk.mockResolvedValue(false)
       res.badRequest = badRequest

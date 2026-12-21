@@ -6,8 +6,8 @@ import { UrlType } from '../../../models/url'
 
 import { LinkStatisticsController } from '..'
 
-const getLinkStatistics = jest.fn()
-const updateLinkStatistics = jest.fn()
+const getLinkStatistics = vi.fn()
+const updateLinkStatistics = vi.fn()
 getLinkStatistics.mockResolvedValue({
   totalClicks: 1,
   deviceClicks: {
@@ -34,7 +34,7 @@ describe('LinkStatisticsController test', () => {
   test('no short url included', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
 
     await controller.getLinkStatistics(req, res)
     expect(getLinkStatistics).not.toHaveBeenCalled()
@@ -44,7 +44,7 @@ describe('LinkStatisticsController test', () => {
   test('authenticated user with no short url', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.session!.user = userCredentials
 
     await controller.getLinkStatistics(req, res)
@@ -55,7 +55,7 @@ describe('LinkStatisticsController test', () => {
   test('unauthenticated user with short url', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
 
     await controller.getLinkStatistics(req, res)
@@ -66,7 +66,7 @@ describe('LinkStatisticsController test', () => {
   test('authenticated user with short url', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.session!.user = userCredentials
 
@@ -82,7 +82,7 @@ describe('LinkStatisticsController test', () => {
   test('authenticated user with short url and offset', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.query.offset = '3650'
     req.session!.user = userCredentials
@@ -99,7 +99,7 @@ describe('LinkStatisticsController test', () => {
   test('LinkStatisticsService throws error', async () => {
     const req = createRequestWithShortUrl('')
     const res = httpMocks.createResponse()
-    const responseSpy = jest.spyOn(res, 'status')
+    const responseSpy = vi.spyOn(res, 'status')
     req.query.url = 'test'
     req.session!.user = userCredentials
 

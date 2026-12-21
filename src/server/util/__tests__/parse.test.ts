@@ -1,6 +1,7 @@
 import { extractShortUrl } from '../parse'
 
-jest.mock('../../config', () => ({
+vi.mock('../../config', async () => ({
+  ...(await import('../../../../test/server/config')).configMock,
   ogHostname: 'test.gov.sg',
 }))
 

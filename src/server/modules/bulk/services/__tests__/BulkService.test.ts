@@ -1,4 +1,3 @@
-/* eslint-disable node/global-require */
 import { UploadedFile } from 'express-fileupload'
 import { BULK_UPLOAD_HEADER } from '../../../../../shared/constants'
 import blackListedSites from '../../../../resources/blacklist'
@@ -63,16 +62,17 @@ const validUrlTests: UrlTest[] = [
   },
 ]
 
-describe('BulkService tests', () => {
-  afterAll(jest.resetModules)
+describe('BulkService tests', async () => {
+  afterAll(vi.resetModules)
 
-  describe('parseCsv tests', () => {
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+  describe('parseCsv tests', async () => {
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       bulkUploadMaxNum: BULK_UPLOAD_MAX_NUM,
       ogHostname: OG_HOST_NAME,
     }))
-    const { BulkService } = require('..')
+    const { BulkService } = await import('..')
     const service = new BulkService()
 
     it('fails if file data string is empty', async () => {
@@ -110,12 +110,13 @@ describe('BulkService tests', () => {
     })
   })
 
-  describe('generateUrlMappings tests', () => {
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+  describe('generateUrlMappings tests', async () => {
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       bulkUploadRandomStrLength: BULK_UPLOAD_RANDOM_STR_LENGTH,
     }))
-    const { BulkService } = require('..')
+    const { BulkService } = await import('..')
     const service = new BulkService()
 
     it('generateUrlMappings should return shortUrls of specified length', async () => {

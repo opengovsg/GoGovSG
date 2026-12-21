@@ -12,25 +12,25 @@ import { DailyClicks } from '../../../../models/statistics/daily'
 import { WeekdayClicks } from '../../../../models/statistics/weekday'
 import { getLocalDayGroup } from '../../../../util/time'
 
-jest.mock('../../../../util/sequelize', () => ({
+vi.mock('../../../../util/sequelize', () => ({
   sequelize: sequelizeMock,
 }))
-jest.mock('../../../../models/url', () => ({
+vi.mock('../../../../models/url', () => ({
   Url: urlModelMock,
 }))
 
-jest.mock('../../../../models/statistics/devices', () => ({
+vi.mock('../../../../models/statistics/devices', () => ({
   Devices: { getTableName: () => 'devices' },
 }))
-jest.mock('../../../../models/statistics/daily', () => ({
+vi.mock('../../../../models/statistics/daily', () => ({
   DailyClicks: { getTableName: () => 'daily' },
 }))
-jest.mock('../../../../models/statistics/weekday', () => ({
+vi.mock('../../../../models/statistics/weekday', () => ({
   WeekdayClicks: { getTableName: () => 'weekday' },
 }))
 
-const findOne = jest.spyOn(urlModelMock, 'findOne')
-const scope = jest.spyOn(urlModelMock, 'scope')
+const findOne = vi.spyOn(urlModelMock, 'findOne')
+const scope = vi.spyOn(urlModelMock, 'scope')
 
 const shortUrl = 'short-url'
 
@@ -146,7 +146,7 @@ describe('LinkStatisticsRepository', () => {
   })
 
   it('correctly calls sequelize from updateLinkStatistics', () => {
-    const query = jest.spyOn(sequelizeMock, 'query')
+    const query = vi.spyOn(sequelizeMock, 'query')
     sequelizeMock.$queueQueryResult({})
 
     const device = 'desktop'

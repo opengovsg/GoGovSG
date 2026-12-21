@@ -38,12 +38,12 @@ updates:
           - inversify
           - reflect-metadata
 
-      jest:
+      vitest:
         patterns:
-          - jest
-          - '@swc/jest'
+          - vitest
+          - '@vitest/*'
+          - unplugin-swc
           - '@swc/core'
-          - '@types/jest'
           - testcafe
           - supertest
           - '@types/supertest'
@@ -166,11 +166,12 @@ updates:
         patterns:
           - typescript
 
-      jest-security:
+      vitest-security:
         applies-to: security-updates
         patterns:
-          - jest
-          - '@swc/jest'
+          - vitest
+          - '@vitest/*'
+          - unplugin-swc
           - testcafe
 
       express-security:

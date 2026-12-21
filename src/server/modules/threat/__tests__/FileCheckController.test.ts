@@ -19,16 +19,16 @@ export function createRequestWithFile(file: any): Request {
 
 describe('FileCheckController test', () => {
   const file = { data: Buffer.from('data'), name: 'file.csv' }
-  const getExtensionAndMimeType = jest.fn()
-  const hasAllowedExtensionType = jest.fn()
+  const getExtensionAndMimeType = vi.fn()
+  const hasAllowedExtensionType = vi.fn()
 
-  const scanFile = jest.fn()
+  const scanFile = vi.fn()
 
   const controller = new FileCheckController(
     { getExtensionAndMimeType, hasAllowedExtensionType },
     { scanFile },
   )
-  const badRequest = jest.fn()
+  const badRequest = vi.fn()
 
   beforeEach(() => {
     hasAllowedExtensionType.mockClear()
@@ -40,9 +40,9 @@ describe('FileCheckController test', () => {
   it('does not invoke checks if no files', async () => {
     const req = createRequestWithFile(undefined)
     const res = httpMocks.createResponse()
-    const afterSingleFileCheck = jest.fn()
-    const afterFileExtensionCheck = jest.fn()
-    const afterFileVirusCheck = jest.fn()
+    const afterSingleFileCheck = vi.fn()
+    const afterFileExtensionCheck = vi.fn()
+    const afterFileVirusCheck = vi.fn()
     await controller.singleFileCheck(req, res, afterSingleFileCheck)
     await controller.fileExtensionAndMimeTypeCheck()(
       req,
@@ -62,7 +62,7 @@ describe('FileCheckController test', () => {
   it('does not accept file array', async () => {
     const req = createRequestWithFile([])
     const res = httpMocks.createResponse() as any
-    const next = jest.fn()
+    const next = vi.fn()
 
     res.unprocessableEntity = badRequest
 
@@ -77,7 +77,7 @@ describe('FileCheckController test', () => {
 
     const req = createRequestWithFile(nonCsvFile)
     const res = httpMocks.createResponse() as any
-    const afterFileExtensionCheck = jest.fn()
+    const afterFileExtensionCheck = vi.fn()
 
     getExtensionAndMimeType.mockResolvedValue({
       extension: 'svg',
@@ -102,7 +102,7 @@ describe('FileCheckController test', () => {
   it('returns bad request on virus scan failure', async () => {
     const req = createRequestWithFile(file)
     const res = httpMocks.createResponse() as any
-    const afterFileVirusCheck = jest.fn()
+    const afterFileVirusCheck = vi.fn()
 
     scanFile.mockRejectedValue(new Error())
     res.badRequest = badRequest
@@ -117,7 +117,7 @@ describe('FileCheckController test', () => {
   it('returns bad request on virulent file', async () => {
     const req = createRequestWithFile(file)
     const res = httpMocks.createResponse() as any
-    const afterFileVirusCheck = jest.fn()
+    const afterFileVirusCheck = vi.fn()
 
     scanFile.mockResolvedValue({ hasVirus: true, isPasswordProtected: false })
     res.badRequest = badRequest
@@ -133,9 +133,9 @@ describe('FileCheckController test', () => {
     const req = createRequestWithFile(file)
     const res = httpMocks.createResponse() as any
 
-    const afterSingleFileCheck = jest.fn()
-    const afterFileExtensionCheck = jest.fn()
-    const afterFileVirusCheck = jest.fn()
+    const afterSingleFileCheck = vi.fn()
+    const afterFileExtensionCheck = vi.fn()
+    const afterFileVirusCheck = vi.fn()
 
     hasAllowedExtensionType.mockResolvedValue(true)
     getExtensionAndMimeType.mockResolvedValue({
@@ -180,8 +180,8 @@ describe('FileCheckController test', () => {
     const req = createRequestWithFile(file)
     const res = httpMocks.createResponse() as any
 
-    const afterSingleFileCheck = jest.fn()
-    const afterFileExtensionCheck = jest.fn()
+    const afterSingleFileCheck = vi.fn()
+    const afterFileExtensionCheck = vi.fn()
 
     scanFile.mockResolvedValue(false)
 

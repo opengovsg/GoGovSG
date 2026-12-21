@@ -3,14 +3,14 @@ import { SafeBrowsingMapper } from '../../mappers/SafeBrowsingMapper'
 
 const redisMockClient = redisMock.createClient()
 
-jest.mock('../../../../redis', () => ({
+vi.mock('../../../../redis', () => ({
   safeBrowsingClient: redisMockClient,
 }))
 
-const setSpy = jest.spyOn(redisMockClient, 'set')
-const getSpy = jest.spyOn(redisMockClient, 'get')
+const setSpy = vi.spyOn(redisMockClient, 'set')
+const getSpy = vi.spyOn(redisMockClient, 'get')
 
-const { SafeBrowsingRepository } = require('..')
+const { SafeBrowsingRepository } = await import('..')
 
 const repository = new SafeBrowsingRepository(new SafeBrowsingMapper())
 
@@ -21,7 +21,7 @@ const threat = {
   expireTime: '2024-03-20T05:29:41.898456500Z',
 }
 
-describe('safe browsing repository redis test', () => {
+describe('safe browsing repository redis test', async () => {
   beforeEach(async () => {
     await new Promise<void>((resolve) => {
       redisMockClient.flushall(() => resolve())

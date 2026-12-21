@@ -7,24 +7,24 @@ import { AlreadyExistsError, NotFoundError } from '../../../../util/error'
 import { AdminApiV1Controller } from '../AdminApiV1Controller'
 
 const urlManagementService = {
-  createUrl: jest.fn(),
-  updateUrl: jest.fn(),
-  changeOwnership: jest.fn(),
-  getUrlsWithConditions: jest.fn(),
-  bulkCreate: jest.fn(),
-  deactivateMaliciousShortUrl: jest.fn(),
+  createUrl: vi.fn(),
+  updateUrl: vi.fn(),
+  changeOwnership: vi.fn(),
+  getUrlsWithConditions: vi.fn(),
+  bulkCreate: vi.fn(),
+  deactivateMaliciousShortUrl: vi.fn(),
 }
 
 const userRepository = {
-  findById: jest.fn(),
-  findByEmail: jest.fn(),
-  findOrCreateWithEmail: jest.fn(),
-  findOneUrlForUser: jest.fn(),
-  findUserByUrl: jest.fn(),
-  findUrlsForUser: jest.fn(),
-  saveApiKeyHash: jest.fn(),
-  findUserByApiKey: jest.fn(),
-  hasApiKey: jest.fn(),
+  findById: vi.fn(),
+  findByEmail: vi.fn(),
+  findOrCreateWithEmail: vi.fn(),
+  findOneUrlForUser: vi.fn(),
+  findUserByUrl: vi.fn(),
+  findUrlsForUser: vi.fn(),
+  saveApiKeyHash: vi.fn(),
+  findUserByApiKey: vi.fn(),
+  hasApiKey: vi.fn(),
 }
 
 const urlV1Mapper = new UrlV1Mapper()
@@ -65,7 +65,7 @@ describe('AdminApiV1Controller', () => {
       })
 
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = {
         shortUrl,
         longUrl,
@@ -129,7 +129,7 @@ describe('AdminApiV1Controller', () => {
       })
 
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = {
         shortUrl,
         longUrl,
@@ -177,7 +177,7 @@ describe('AdminApiV1Controller', () => {
     it('reports server error with user creation', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.serverError = jest.fn()
+      res.serverError = vi.fn()
 
       userRepository.findOrCreateWithEmail.mockRejectedValue(new Error())
 
@@ -190,7 +190,7 @@ describe('AdminApiV1Controller', () => {
     it('reports not found on NotFoundError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.notFound = jest.fn()
+      res.notFound = vi.fn()
 
       userRepository.findOrCreateWithEmail.mockResolvedValue({})
       urlManagementService.createUrl.mockRejectedValue(new NotFoundError(''))
@@ -204,7 +204,7 @@ describe('AdminApiV1Controller', () => {
     it('reports bad request on AlreadyExistsError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       userRepository.findOrCreateWithEmail.mockResolvedValue({})
       urlManagementService.createUrl.mockRejectedValue(
@@ -221,7 +221,7 @@ describe('AdminApiV1Controller', () => {
     it('reports bad request on Sequelize.ValidationError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       userRepository.findOrCreateWithEmail.mockResolvedValue({})
       urlManagementService.createUrl.mockRejectedValue(
@@ -237,7 +237,7 @@ describe('AdminApiV1Controller', () => {
     it('reports server error on generic Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.serverError = jest.fn()
+      res.serverError = vi.fn()
 
       userRepository.findOrCreateWithEmail.mockResolvedValue({})
       urlManagementService.createUrl.mockRejectedValue(new Error())

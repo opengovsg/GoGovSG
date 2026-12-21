@@ -1,31 +1,30 @@
-/* eslint-disable node/global-require */
 import SequelizeMock from 'sequelize-mock'
 import { JobItemStatusEnum } from '../../../../../shared/util/jobs'
 
 export const sequelizeMock = new SequelizeMock()
 
 export const jobItemModelMock = {
-  create: jest.fn(),
-  scope: jest.fn(),
+  create: vi.fn(),
+  scope: vi.fn(),
 }
 
-jest.mock('../../../../models/job', () => ({
+vi.mock('../../../../models/job', () => ({
   JobItem: jobItemModelMock,
 }))
 
-describe('JobItemRepository', () => {
-  const { JobItemRepository } = require('../JobItemRepository')
+describe('JobItemRepository', async () => {
+  const { JobItemRepository } = await import('../JobItemRepository')
   const repository = new JobItemRepository()
 
-  const create = jest.spyOn(jobItemModelMock, 'create')
-  const scope = jest.spyOn(jobItemModelMock, 'scope')
+  const create = vi.spyOn(jobItemModelMock, 'create')
+  const scope = vi.spyOn(jobItemModelMock, 'scope')
 
-  beforeEach(() => {
+  beforeEach(async () => {
     create.mockReset()
     scope.mockReset()
   })
 
-  describe('findByJobItemId', () => {
+  describe('findByJobItemId', async () => {
     const mockJobItem = {
       id: 1,
       jobId: 3,
@@ -33,7 +32,7 @@ describe('JobItemRepository', () => {
       status: JobItemStatusEnum.InProgress,
       jobItemId: '123/0',
     }
-    const findOne = jest.fn()
+    const findOne = vi.fn()
 
     it('findByJobItemId uses default scope, passes to findOne, and returns if it exists', async () => {
       scope.mockImplementationOnce(() => ({ findOne }))
@@ -43,7 +42,7 @@ describe('JobItemRepository', () => {
     })
   })
 
-  describe('findJobItemsByJobId', () => {
+  describe('findJobItemsByJobId', async () => {
     const mockJobItems = [
       {
         id: 1,
@@ -60,7 +59,7 @@ describe('JobItemRepository', () => {
         jobItemId: '123/0',
       },
     ]
-    const findAll = jest.fn()
+    const findAll = vi.fn()
     const jobId = 3
 
     it('findJobItemsByJobId uses default scope, passes to findAll and returns list of jobItems if any', async () => {
@@ -72,7 +71,7 @@ describe('JobItemRepository', () => {
     })
   })
 
-  describe('create', () => {
+  describe('create', async () => {
     const jobItemProperties = {
       jobId: 3,
       params: 'hi',
@@ -91,20 +90,20 @@ describe('JobItemRepository', () => {
     })
   })
 
-  describe('update', () => {
+  describe('update', async () => {
     const mockJobItem = {
       id: 1,
       jobId: 3,
       params: 'hi',
       status: JobItemStatusEnum.InProgress,
       jobItemId: '123/0',
-      update: jest.fn(),
+      update: vi.fn(),
     }
     const mockChanges = {
       status: JobItemStatusEnum.Success,
     }
-    const update = jest.spyOn(mockJobItem, 'update')
-    const findOne = jest.fn()
+    const update = vi.spyOn(mockJobItem, 'update')
+    const findOne = vi.fn()
 
     it('update uses default scope, passes to findOne, calls JobItem.update, and returns updated job', async () => {
       scope.mockImplementationOnce(() => ({ findOne }))

@@ -20,11 +20,11 @@ import bindInversifyDependencies from '../../../src/server/inversify.config'
 bindInversifyDependencies()
 
 // Import testing Routes.
-// A dynamic require, not a static import: ES imports are hoisted above
+// A dynamic import(), not a static import: ES imports are hoisted above
 // bindInversifyDependencies() by the compiler, but this file (and api/index.ts,
 // which resolves inversify bindings at module-load time) depends on binding
 // registration having already run first.
-const api = require('../../../src/server/api').default
+const api = (await import('../../../src/server/api')).default
 
 const app = express()
 app.use(bodyParser.json())
@@ -75,12 +75,12 @@ app.use(primeMock)
 app.use('/api', api)
 
 // Redis Mock
-jest.mock('../../../src/server/redis', () => ({
+vi.mock('../../../src/server/redis', () => ({
   otpClient: redisMockClient,
 }))
 
 // Temporary sequelize mock - the goal would be to have a real sequalize instance used here
-jest.mock('../../../src/server/util/sequelize', () => ({
+vi.mock('../../../src/server/util/sequelize', () => ({
   transaction: mockTransaction,
   sequelize: {
     query: mockQuery,
@@ -89,35 +89,37 @@ jest.mock('../../../src/server/util/sequelize', () => ({
   },
 }))
 
-jest.mock('../../../src/server/models/url', () => ({
+vi.mock('../../../src/server/models/url', () => ({
   Url: urlModelMock,
 }))
 
-jest.mock('../../../src/server/models/statistics/clicks', () => ({
+vi.mock('../../../src/server/models/statistics/clicks', () => ({
   UrlClicks: urlClicksModelMock,
 }))
 
 // Necessary mock for app to work
-jest.mock('../../../src/server/models/statistics/daily', () => ({
+vi.mock('../../../src/server/models/statistics/daily', () => ({
   DailyClicks: clicksModelMock,
 }))
 
 // Necessary mock for app to work
-jest.mock('../../../src/server/models/statistics/weekday', () => ({
+vi.mock('../../../src/server/models/statistics/weekday', () => ({
   WeekdayClicks: heatMapModelMock,
 }))
 
 // Necessary mock for app to work
-jest.mock('../../../src/server/models/statistics/devices', () => ({
+vi.mock('../../../src/server/models/statistics/devices', () => ({
   Devices: devicesModelMock,
 }))
 
 // Necessary mock for app to work
-jest.mock('../../../src/server/services/email', () => ({
+vi.mock('../../../src/server/services/email', () => ({
   MailerNode: MailerMock,
+  // Interface, but read at runtime by SWC's emitted decorator metadata.
+  Mailer: undefined,
 }))
 
-jest.mock('../../../src/server/models/user', () => ({
+vi.mock('../../../src/server/models/user', () => ({
   User: userModelMock,
 }))
 

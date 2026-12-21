@@ -6,10 +6,10 @@ import { UserTagsQueryConditions } from '../../../../src/server/repositories/typ
 class TagRepositoryMock implements TagRepositoryInterface {
   public findTagsWithConditions: (
     conditions: UserTagsQueryConditions,
-  ) => Promise<string[]> = jest.fn()
+  ) => Promise<string[]> = vi.fn()
 
   public upsertTags: (tags: string[], t: Transaction) => Promise<TagType[]> =
-    jest.fn()
+    vi.fn()
 }
 
 export default TagRepositoryMock

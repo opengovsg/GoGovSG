@@ -1,38 +1,37 @@
-/* eslint-disable node/global-require */
 import SequelizeMock from 'sequelize-mock'
 import { JobStatusEnum } from '../../../../../shared/util/jobs'
 
 export const sequelizeMock = new SequelizeMock()
 
 export const jobModelMock = {
-  create: jest.fn(),
-  scope: jest.fn(),
-  findByPk: jest.fn(),
-  findOne: jest.fn(),
+  create: vi.fn(),
+  scope: vi.fn(),
+  findByPk: vi.fn(),
+  findOne: vi.fn(),
 }
 
-jest.mock('../../../../models/job', () => ({
+vi.mock('../../../../models/job', () => ({
   Job: jobModelMock,
 }))
 
-describe('JobRepository', () => {
+describe('JobRepository', async () => {
   const userId = 2
-  const { JobRepository } = require('../JobRepository')
+  const { JobRepository } = await import('../JobRepository')
   const repository = new JobRepository()
 
-  const create = jest.spyOn(jobModelMock, 'create')
-  const scope = jest.spyOn(jobModelMock, 'scope')
-  const findByPk = jest.spyOn(jobModelMock, 'findByPk')
-  const findOne = jest.spyOn(jobModelMock, 'findOne')
+  const create = vi.spyOn(jobModelMock, 'create')
+  const scope = vi.spyOn(jobModelMock, 'scope')
+  const findByPk = vi.spyOn(jobModelMock, 'findByPk')
+  const findOne = vi.spyOn(jobModelMock, 'findOne')
 
-  beforeEach(() => {
+  beforeEach(async () => {
     create.mockReset()
     scope.mockReset()
     findByPk.mockReset()
     findOne.mockReset()
   })
 
-  describe('findById', () => {
+  describe('findById', async () => {
     it('findById calls Job.findByPk and returns if it exists', async () => {
       findByPk.mockImplementationOnce(() => ({ id: 1 }))
       await expect(repository.findById(1)).resolves.toEqual({ id: 1 })
@@ -40,25 +39,25 @@ describe('JobRepository', () => {
     })
   })
 
-  describe('create', () => {
+  describe('create', async () => {
     it('create calls Job.create and returns created job', async () => {
       create.mockImplementationOnce(() => ({ id: 1 }))
       await expect(repository.create(userId)).resolves.toEqual({ id: 1 })
     })
   })
 
-  describe('update', () => {
+  describe('update', async () => {
     const mockJob = {
       id: 1,
-      update: jest.fn(),
+      update: vi.fn(),
       userId: 3,
       status: JobStatusEnum.InProgress,
     }
     const mockChanges = {
       status: JobStatusEnum.Success,
     }
-    const update = jest.spyOn(mockJob, 'update')
-    const findOne = jest.fn()
+    const update = vi.spyOn(mockJob, 'update')
+    const findOne = vi.fn()
 
     it('update uses default scope, passes to findOne, calls Job.update, and returns updated job', async () => {
       scope.mockImplementationOnce(() => ({ findOne }))
@@ -74,10 +73,10 @@ describe('JobRepository', () => {
     })
   })
 
-  describe('findLatestJobForUser', () => {
+  describe('findLatestJobForUser', async () => {
     const mockJob = {
       id: 1,
-      update: jest.fn(),
+      update: vi.fn(),
       userId: 3,
       status: JobStatusEnum.InProgress,
     }
@@ -96,10 +95,10 @@ describe('JobRepository', () => {
     })
   })
 
-  describe('findJobForUser', () => {
+  describe('findJobForUser', async () => {
     const mockJob = {
       id: 1,
-      update: jest.fn(),
+      update: vi.fn(),
       userId: 3,
       status: JobStatusEnum.InProgress,
     }

@@ -1,4 +1,3 @@
-/* eslint-disable node/global-require */
 import {
   JobItemStatusEnum,
   JobStatusEnum,
@@ -9,38 +8,38 @@ import { JobInformation, JobItemCallbackStatus } from '../../interfaces'
 import { JobItemType, JobType } from '../../../../models/job'
 
 const mockJobRepository = {
-  findById: jest.fn(),
-  create: jest.fn(),
-  update: jest.fn(),
-  findLatestJobForUser: jest.fn(),
-  findJobForUser: jest.fn(),
+  findById: vi.fn(),
+  create: vi.fn(),
+  update: vi.fn(),
+  findLatestJobForUser: vi.fn(),
+  findJobForUser: vi.fn(),
 }
 
 const mockJobItemRepository = {
-  findJobItemsByJobId: jest.fn(),
-  findByJobItemId: jest.fn(),
-  create: jest.fn(),
-  update: jest.fn(),
+  findJobItemsByJobId: vi.fn(),
+  findByJobItemId: vi.fn(),
+  create: vi.fn(),
+  update: vi.fn(),
 }
 
 const mockUserRepository = {
-  findById: jest.fn(),
-  findByEmail: jest.fn(),
-  findOrCreateWithEmail: jest.fn(),
-  findOneUrlForUser: jest.fn(),
-  findUserByUrl: jest.fn(),
-  findUrlsForUser: jest.fn(),
-  saveApiKeyHash: jest.fn(),
-  findUserByApiKey: jest.fn(),
-  hasApiKey: jest.fn(),
+  findById: vi.fn(),
+  findByEmail: vi.fn(),
+  findOrCreateWithEmail: vi.fn(),
+  findOneUrlForUser: vi.fn(),
+  findUserByUrl: vi.fn(),
+  findUrlsForUser: vi.fn(),
+  saveApiKeyHash: vi.fn(),
+  findUserByApiKey: vi.fn(),
+  hasApiKey: vi.fn(),
 }
 
 const mockMailer = {
-  initMailer: jest.fn(),
-  mailOTP: jest.fn(),
-  mailJobFailure: jest.fn(),
-  mailJobSuccess: jest.fn(),
-  mailDeactivatedMaliciousShortUrl: jest.fn(),
+  initMailer: vi.fn(),
+  mailOTP: vi.fn(),
+  mailJobFailure: vi.fn(),
+  mailJobSuccess: vi.fn(),
+  mailDeactivatedMaliciousShortUrl: vi.fn(),
 }
 
 const service = new JobManagementService(
@@ -50,8 +49,8 @@ const service = new JobManagementService(
   mockMailer,
 )
 
-describe('JobManagementService tests', () => {
-  describe('createJob', () => {
+describe('JobManagementService tests', async () => {
+  describe('createJob', async () => {
     it('should throw error if user creating job does not exist', async () => {
       mockUserRepository.findById.mockResolvedValue(null)
 
@@ -80,7 +79,7 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('createJobItem', () => {
+  describe('createJobItem', async () => {
     it('should throw error if job does not exist', async () => {
       const mockJobItemParams = {
         params: <JSON>(<unknown>{ testParams: 'hello world' }),
@@ -122,9 +121,9 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('updateJobItemStatus', () => {
-    beforeEach(() => {
-      jest.clearAllMocks()
+  describe('updateJobItemStatus', async () => {
+    beforeEach(async () => {
+      vi.clearAllMocks()
     })
 
     it('should throw error if job item does not exist', async () => {
@@ -221,7 +220,7 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('computeJobStatus', () => {
+  describe('computeJobStatus', async () => {
     it('should return JobStatusEnum.Failure if any job item fails', async () => {
       const mockJobItems = [
         {
@@ -322,10 +321,10 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('updateJobStatus', () => {
-    const spy = jest.spyOn(service, 'computeJobStatus')
+  describe('updateJobStatus', async () => {
+    const spy = vi.spyOn(service, 'computeJobStatus')
 
-    beforeAll(() => {
+    beforeAll(async () => {
       mockJobItemRepository.findByJobItemId.mockClear()
       mockJobRepository.findById.mockClear()
       spy.mockClear()
@@ -397,8 +396,8 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('getJobInformation', () => {
-    beforeEach(() => {
+  describe('getJobInformation', async () => {
+    beforeEach(async () => {
       mockJobItemRepository.findJobItemsByJobId.mockClear()
       mockJobRepository.findById.mockClear()
     })
@@ -426,12 +425,13 @@ describe('JobManagementService tests', () => {
     })
 
     it('should return job and jobItemUrls if successfully retrieved', async () => {
-      jest.resetModules()
-      jest.mock('../../../../config', () => ({
+      vi.resetModules()
+      vi.doMock('../../../../config', async () => ({
+        ...(await import('../../../../../../test/server/config')).configMock,
         qrCodeBucketUrl: 'https://bucket.com',
       }))
 
-      const { JobManagementService } = require('..')
+      const { JobManagementService } = await import('..')
 
       const service = new JobManagementService(
         mockJobRepository,
@@ -465,10 +465,10 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('getLatestJobForUser', () => {
-    const spy = jest.spyOn(service, 'getJobInformation')
+  describe('getLatestJobForUser', async () => {
+    const spy = vi.spyOn(service, 'getJobInformation')
 
-    beforeEach(() => {
+    beforeEach(async () => {
       spy.mockClear()
     })
 
@@ -502,7 +502,7 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('pollJobStatusUpdate', () => {
+  describe('pollJobStatusUpdate', async () => {
     it('should throw error if user has no jobs', async () => {
       mockJobRepository.findJobForUser.mockResolvedValue(null)
 
@@ -512,12 +512,13 @@ describe('JobManagementService tests', () => {
     })
 
     it('should throw an error if the max attempts are exceeded', async () => {
-      jest.resetModules()
-      jest.mock('../../../../config', () => ({
+      vi.resetModules()
+      vi.doMock('../../../../config', async () => ({
+        ...(await import('../../../../../../test/server/config')).configMock,
         jobPollAttempts: 2,
         jobPollInterval: 1,
       }))
-      const { JobManagementService } = require('..')
+      const { JobManagementService } = await import('..')
       const service = new JobManagementService(
         mockJobRepository,
         mockJobItemRepository,
@@ -526,7 +527,7 @@ describe('JobManagementService tests', () => {
       )
 
       mockJobRepository.findJobForUser.mockReturnValueOnce({})
-      const getJobInformationSpy = jest
+      const getJobInformationSpy = vi
         .spyOn(service, 'getJobInformation')
         .mockImplementation(() => ({
           job: { status: JobStatusEnum.InProgress },
@@ -540,12 +541,13 @@ describe('JobManagementService tests', () => {
     })
 
     it('should resolve with the updated job information if the job status has changed', async () => {
-      jest.resetModules()
-      jest.mock('../../../../config', () => ({
+      vi.resetModules()
+      vi.doMock('../../../../config', async () => ({
+        ...(await import('../../../../../../test/server/config')).configMock,
         jobPollAttempts: 2,
         jobPollInterval: 1,
       }))
-      const { JobManagementService } = require('..')
+      const { JobManagementService } = await import('..')
       const service = new JobManagementService(
         mockJobRepository,
         mockJobItemRepository,
@@ -554,7 +556,7 @@ describe('JobManagementService tests', () => {
       )
 
       mockJobRepository.findJobForUser.mockReturnValueOnce({})
-      const getJobInformationSpy = jest
+      const getJobInformationSpy = vi
         .spyOn(service, 'getJobInformation')
         .mockImplementation(() => ({
           job: { status: JobStatusEnum.Success },
@@ -569,9 +571,9 @@ describe('JobManagementService tests', () => {
     })
   })
 
-  describe('sendJobCompletionEmail', () => {
+  describe('sendJobCompletionEmail', async () => {
     it('should throw a NotFoundError if the user is not found', async () => {
-      jest.spyOn(service, 'getJobInformation').mockImplementation(
+      vi.spyOn(service, 'getJobInformation').mockImplementation(
         async () =>
           ({
             job: { status: JobStatusEnum.Success },
@@ -586,7 +588,7 @@ describe('JobManagementService tests', () => {
     })
 
     it('should throw an error if there is an error mailing the job completion email', async () => {
-      jest.spyOn(service, 'getJobInformation').mockImplementation(
+      vi.spyOn(service, 'getJobInformation').mockImplementation(
         async () =>
           ({
             job: { status: JobStatusEnum.Success },
@@ -606,7 +608,7 @@ describe('JobManagementService tests', () => {
     })
 
     it('should mail the job success email if the job status is Success', async () => {
-      jest.spyOn(service, 'getJobInformation').mockImplementation(
+      vi.spyOn(service, 'getJobInformation').mockImplementation(
         async () =>
           ({
             job: { status: JobStatusEnum.Success },
@@ -625,7 +627,7 @@ describe('JobManagementService tests', () => {
     })
 
     it('should mail the job failure email if the job status is Failure', async () => {
-      jest.spyOn(service, 'getJobInformation').mockImplementation(
+      vi.spyOn(service, 'getJobInformation').mockImplementation(
         async () =>
           ({
             job: { status: JobStatusEnum.Failure },

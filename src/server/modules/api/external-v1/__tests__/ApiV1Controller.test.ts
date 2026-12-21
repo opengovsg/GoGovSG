@@ -11,12 +11,12 @@ import {
 import { ApiV1Controller } from '../ApiV1Controller'
 
 const urlManagementService = {
-  createUrl: jest.fn(),
-  updateUrl: jest.fn(),
-  changeOwnership: jest.fn(),
-  getUrlsWithConditions: jest.fn(),
-  bulkCreate: jest.fn(),
-  deactivateMaliciousShortUrl: jest.fn(),
+  createUrl: vi.fn(),
+  updateUrl: vi.fn(),
+  changeOwnership: vi.fn(),
+  getUrlsWithConditions: vi.fn(),
+  bulkCreate: vi.fn(),
+  deactivateMaliciousShortUrl: vi.fn(),
 }
 
 const urlV1Mapper = new UrlV1Mapper()
@@ -50,7 +50,7 @@ describe('ApiV1Controller', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = {
         shortUrl,
@@ -87,7 +87,7 @@ describe('ApiV1Controller', () => {
     it('reports not found on NotFoundError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.notFound = jest.fn()
+      res.notFound = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(new NotFoundError(''))
 
@@ -100,7 +100,7 @@ describe('ApiV1Controller', () => {
     it('reports bad request on AlreadyExistsError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(
         new AlreadyExistsError(''),
@@ -116,7 +116,7 @@ describe('ApiV1Controller', () => {
     it('reports bad request on Sequelize.ValidationError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(
         new ValidationError('', []),
@@ -131,7 +131,7 @@ describe('ApiV1Controller', () => {
     it('reports server error on generic Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.serverError = jest.fn()
+      res.serverError = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(new Error())
 
@@ -149,7 +149,7 @@ describe('ApiV1Controller', () => {
     it('processes query with defaults', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -198,7 +198,7 @@ describe('ApiV1Controller', () => {
       })
 
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = {
         urls: [
           {
@@ -274,7 +274,7 @@ describe('ApiV1Controller', () => {
         query: { isFile: true },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -291,7 +291,7 @@ describe('ApiV1Controller', () => {
         query: { isFile: false },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -305,7 +305,7 @@ describe('ApiV1Controller', () => {
     it('reports serverError on Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.serverError = jest.fn()
+      res.serverError = vi.fn()
       const serverError = new Error()
       urlManagementService.getUrlsWithConditions.mockRejectedValue(serverError)
 
@@ -330,7 +330,7 @@ describe('ApiV1Controller', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.updateUrl.mockResolvedValue(result)
@@ -357,7 +357,7 @@ describe('ApiV1Controller', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.updateUrl.mockResolvedValue(result)
@@ -384,7 +384,7 @@ describe('ApiV1Controller', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.updateUrl.mockResolvedValue(result)
@@ -404,7 +404,7 @@ describe('ApiV1Controller', () => {
     it('reports bad request on Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.updateUrl.mockRejectedValue(new Error())
 
@@ -417,7 +417,7 @@ describe('ApiV1Controller', () => {
     it('reports bad request on InvalidUrlUpdateError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.updateUrl.mockRejectedValue(
         new InvalidUrlUpdateError(''),
@@ -432,7 +432,7 @@ describe('ApiV1Controller', () => {
     it('reports forbidden request on NotFoundError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.forbidden = jest.fn()
+      res.forbidden = vi.fn()
 
       urlManagementService.updateUrl.mockRejectedValue(new NotFoundError(''))
 

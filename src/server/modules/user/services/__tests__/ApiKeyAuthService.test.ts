@@ -1,18 +1,18 @@
 import ApiKeyAuthService from '../ApiKeyAuthService'
 
 const userRepository = {
-  findById: jest.fn(),
-  findByEmail: jest.fn(),
-  findOneUrlForUser: jest.fn(),
-  findUserByUrl: jest.fn(),
-  findUrlsForUser: jest.fn(),
-  findOrCreateWithEmail: jest.fn(),
-  saveApiKeyHash: jest.fn(),
-  findUserByApiKey: jest.fn(),
-  hasApiKey: jest.fn(),
+  findById: vi.fn(),
+  findByEmail: vi.fn(),
+  findOneUrlForUser: vi.fn(),
+  findUserByUrl: vi.fn(),
+  findUrlsForUser: vi.fn(),
+  findOrCreateWithEmail: vi.fn(),
+  saveApiKeyHash: vi.fn(),
+  findUserByApiKey: vi.fn(),
+  hasApiKey: vi.fn(),
 }
 const apiAuthService = new ApiKeyAuthService(userRepository)
-jest.spyOn(ApiKeyAuthService, 'getApiKeyHash').mockResolvedValue('')
+vi.spyOn(ApiKeyAuthService, 'getApiKeyHash').mockResolvedValue('')
 const baseUserId = 1
 
 describe('ApiKeyAuthService', () => {

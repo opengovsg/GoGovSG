@@ -1,4 +1,3 @@
-/* eslint-disable node/global-require */
 import httpMocks from 'node-mocks-http'
 import { ValidationError } from 'sequelize'
 import {
@@ -18,21 +17,21 @@ import {
 } from '../../../util/error'
 
 const urlManagementService = {
-  createUrl: jest.fn(),
-  updateUrl: jest.fn(),
-  changeOwnership: jest.fn(),
-  getUrlsWithConditions: jest.fn(),
-  bulkCreate: jest.fn(),
-  deactivateMaliciousShortUrl: jest.fn(),
+  createUrl: vi.fn(),
+  updateUrl: vi.fn(),
+  changeOwnership: vi.fn(),
+  getUrlsWithConditions: vi.fn(),
+  bulkCreate: vi.fn(),
+  deactivateMaliciousShortUrl: vi.fn(),
 }
 
 const tagManagementService = {
-  getTagsWithConditions: jest.fn(),
+  getTagsWithConditions: vi.fn(),
 }
 
 const apiKeyAuthService = {
-  upsertApiKey: jest.fn(),
-  hasApiKey: jest.fn(),
+  upsertApiKey: vi.fn(),
+  hasApiKey: vi.fn(),
 }
 
 const userMessage = 'The quick brown fox jumps over a lazy dog'
@@ -66,7 +65,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.unprocessableEntity = jest.fn()
+      res.unprocessableEntity = vi.fn()
 
       await controller.createUrl(req, res)
       expect(res.unprocessableEntity).toHaveBeenCalledWith({
@@ -89,7 +88,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.createUrl.mockResolvedValue(result)
@@ -109,7 +108,7 @@ describe('UserController', () => {
     it('reports not found on NotFoundError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.notFound = jest.fn()
+      res.notFound = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(new NotFoundError(''))
 
@@ -122,7 +121,7 @@ describe('UserController', () => {
     it('reports bad request on AlreadyExistsError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(
         new AlreadyExistsError(''),
@@ -138,7 +137,7 @@ describe('UserController', () => {
     it('reports bad request on Sequelize.ValidationError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(
         new ValidationError('', []),
@@ -153,7 +152,7 @@ describe('UserController', () => {
     it('reports bad request on generic Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.createUrl.mockRejectedValue(new Error())
 
@@ -178,7 +177,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.unprocessableEntity = jest.fn()
+      res.unprocessableEntity = vi.fn()
 
       await controller.updateUrl(req, res)
       expect(res.unprocessableEntity).toHaveBeenCalledWith({
@@ -196,7 +195,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.updateUrl.mockResolvedValue(result)
@@ -228,7 +227,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.updateUrl.mockResolvedValue(result)
@@ -261,7 +260,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
 
       const result = { shortUrl }
       urlManagementService.updateUrl.mockResolvedValue(result)
@@ -284,7 +283,7 @@ describe('UserController', () => {
     it('reports bad request on InvalidUrlUpdateError', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.updateUrl.mockRejectedValue(
         new InvalidUrlUpdateError(''),
@@ -299,7 +298,7 @@ describe('UserController', () => {
     it('reports bad request on Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       urlManagementService.updateUrl.mockRejectedValue(new Error())
 
@@ -325,7 +324,7 @@ describe('UserController', () => {
 
     it('changes ownership', async () => {
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       urlManagementService.changeOwnership.mockResolvedValue({ shortUrl })
       await controller.changeOwnership(req, res)
       expect(res.ok).toHaveBeenCalledWith({ shortUrl })
@@ -338,7 +337,7 @@ describe('UserController', () => {
 
     it('reports badRequest on Error', async () => {
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
       urlManagementService.changeOwnership.mockRejectedValue(
         new Error('Not Found'),
       )
@@ -358,7 +357,7 @@ describe('UserController', () => {
     it('make sure urlManagementService.getTagsWithConditions is called exactly 1 time', async () => {
       const req = createGetTagsRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       await controller.getTagsWithConditions(req, res)
       expect(tagManagementService.getTagsWithConditions).toHaveBeenCalledTimes(
         1,
@@ -373,8 +372,8 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
-      res.badRequest = jest.fn()
+      res.ok = vi.fn()
+      res.badRequest = vi.fn()
       await controller.getTagsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
     })
@@ -387,14 +386,14 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
       await controller.getTagsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
     })
     it('processes query with defaults', async () => {
       const req = createGetTagsRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result: string[] = []
       tagManagementService.getTagsWithConditions.mockResolvedValue(result)
       await controller.getTagsWithConditions(req, res)
@@ -414,7 +413,7 @@ describe('UserController', () => {
         },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result: string[] = ['tag1', 'tag2']
       tagManagementService.getTagsWithConditions.mockResolvedValue(result)
       await controller.getTagsWithConditions(req, res)
@@ -432,7 +431,7 @@ describe('UserController', () => {
     it('processes query with defaults', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -470,7 +469,7 @@ describe('UserController', () => {
       })
 
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -494,7 +493,7 @@ describe('UserController', () => {
         query: { isFile: 'true' },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -511,7 +510,7 @@ describe('UserController', () => {
         query: { isFile: 'false' },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -528,7 +527,7 @@ describe('UserController', () => {
         query: { isFile: 'false', tags: '' },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -545,7 +544,7 @@ describe('UserController', () => {
         query: { isFile: 'false', tags: 'tag1;tag2' },
       })
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       const result = { urls: [], count: 0 }
       urlManagementService.getUrlsWithConditions.mockResolvedValue(result)
 
@@ -562,7 +561,7 @@ describe('UserController', () => {
         query: { isFile: 'false', tags: '01234567890123456789012345;tag2' },
       })
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       await controller.getUrlsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
@@ -574,7 +573,7 @@ describe('UserController', () => {
         query: { isFile: 'false', tags: 'tag1^%^;tag2' },
       })
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       await controller.getUrlsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
@@ -586,7 +585,7 @@ describe('UserController', () => {
         query: { isFile: 'false', tags: 'tag1;tag2;tag3;tag4;tag5;tag6' },
       })
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       await controller.getUrlsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
@@ -598,7 +597,7 @@ describe('UserController', () => {
         query: { isFile: 'false', state: 'invalid' },
       })
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       await controller.getUrlsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
@@ -610,7 +609,7 @@ describe('UserController', () => {
         query: { isFile: 'false', state: '' },
       })
       const res: any = httpMocks.createResponse()
-      res.badRequest = jest.fn()
+      res.badRequest = vi.fn()
 
       await controller.getUrlsWithConditions(req, res)
       expect(res.badRequest).toHaveBeenCalledTimes(1)
@@ -619,7 +618,7 @@ describe('UserController', () => {
     it('reports serverError on Error', async () => {
       const req = createRequestWithUser(undefined)
       const res: any = httpMocks.createResponse()
-      res.serverError = jest.fn()
+      res.serverError = vi.fn()
       const serverError = new Error()
       urlManagementService.getUrlsWithConditions.mockRejectedValue(serverError)
 
@@ -637,7 +636,7 @@ describe('UserController', () => {
     it('apiKeyService.createAPIKey is called exactly one time', async () => {
       const req: any = httpMocks.createRequest()
       const res: any = httpMocks.createResponse()
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       await controller.createAPIKey(req, res)
       expect(apiKeyAuthService.upsertApiKey).toHaveBeenCalledTimes(1)
       expect(res.ok).toHaveBeenCalledTimes(1)
@@ -645,10 +644,10 @@ describe('UserController', () => {
     it('error is handled properly', async () => {
       const req: any = httpMocks.createRequest()
       const res: any = httpMocks.createResponse()
-      apiKeyAuthService.upsertApiKey = jest
+      apiKeyAuthService.upsertApiKey = vi
         .fn()
         .mockRejectedValue(new Error('Server Error'))
-      res.serverError = jest.fn()
+      res.serverError = vi.fn()
       await controller.createAPIKey(req, res)
       expect(apiKeyAuthService.upsertApiKey).toHaveBeenCalledTimes(1)
       expect(res.serverError).toHaveBeenCalledTimes(1)
@@ -663,7 +662,7 @@ describe('UserController', () => {
       const req: any = httpMocks.createRequest()
       const res: any = httpMocks.createResponse()
       apiKeyAuthService.hasApiKey.mockResolvedValue(true)
-      res.ok = jest.fn()
+      res.ok = vi.fn()
       await controller.hasAPIKey(req, res)
       expect(apiKeyAuthService.hasApiKey).toHaveBeenCalledTimes(1)
       expect(res.ok).toHaveBeenCalledTimes(1)
@@ -672,8 +671,8 @@ describe('UserController', () => {
       const req: any = httpMocks.createRequest()
       const res: any = httpMocks.createResponse()
       apiKeyAuthService.hasApiKey.mockRejectedValue(new Error('Server Error'))
-      res.serverError = jest.fn()
-      res.ok = jest.fn()
+      res.serverError = vi.fn()
+      res.ok = vi.fn()
       await controller.hasAPIKey(req, res)
       expect(apiKeyAuthService.hasApiKey).toHaveBeenCalledTimes(1)
       expect(res.serverError).toHaveBeenCalledTimes(1)
@@ -683,7 +682,7 @@ describe('UserController', () => {
   it('sends userMessage', async () => {
     const req = createRequestWithUser(undefined)
     const res = httpMocks.createResponse()
-    const send = jest.spyOn(res, 'send')
+    const send = vi.spyOn(res, 'send')
     await controller.getUserMessage(req, res)
     expect(send).toHaveBeenCalledWith(userMessage)
   })
@@ -691,7 +690,7 @@ describe('UserController', () => {
   it('sends userAnnouncement', async () => {
     const req = createRequestWithUser(undefined)
     const res = httpMocks.createResponse()
-    const send = jest.spyOn(res, 'send')
+    const send = vi.spyOn(res, 'send')
 
     await controller.getUserAnnouncement(req, res)
     expect(send).toHaveBeenCalledWith(userAnnouncement)
@@ -700,7 +699,7 @@ describe('UserController', () => {
   it('sends confettiSurvey', async () => {
     const req = createRequestWithUser(undefined)
     const res = httpMocks.createResponse()
-    const send = jest.spyOn(res, 'send')
+    const send = vi.spyOn(res, 'send')
 
     await controller.getConfettiSurvey(req, res)
     expect(send).toHaveBeenCalledWith(confettiSurvey)

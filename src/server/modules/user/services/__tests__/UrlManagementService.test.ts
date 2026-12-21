@@ -7,38 +7,38 @@ import {
 } from '../../../../util/error'
 import { DATETIME_REGEX } from '../../../../../../test/integration/util/helpers'
 
-describe('UrlManagementService', () => {
+describe('UrlManagementService', async () => {
   const userRepository = {
-    findById: jest.fn(),
-    findByEmail: jest.fn(),
-    findOneUrlForUser: jest.fn(),
-    findUserByUrl: jest.fn(),
-    findUrlsForUser: jest.fn(),
-    findOrCreateWithEmail: jest.fn(),
-    findUserByApiKey: jest.fn(),
-    saveApiKeyHash: jest.fn(),
-    hasApiKey: jest.fn(),
+    findById: vi.fn(),
+    findByEmail: vi.fn(),
+    findOneUrlForUser: vi.fn(),
+    findUserByUrl: vi.fn(),
+    findUrlsForUser: vi.fn(),
+    findOrCreateWithEmail: vi.fn(),
+    findUserByApiKey: vi.fn(),
+    saveApiKeyHash: vi.fn(),
+    hasApiKey: vi.fn(),
   }
 
   const urlRepository = {
-    update: jest.fn(),
-    create: jest.fn(),
-    findByShortUrlWithTotalClicks: jest.fn(),
-    isShortUrlAvailable: jest.fn(),
-    getLongUrl: jest.fn(),
-    plainTextSearch: jest.fn(),
-    rawDirectorySearch: jest.fn(),
-    bulkCreate: jest.fn(),
-    updateSafeBrowsingExpiry: jest.fn(),
-    deactivateShortUrl: jest.fn(),
+    update: vi.fn(),
+    create: vi.fn(),
+    findByShortUrlWithTotalClicks: vi.fn(),
+    isShortUrlAvailable: vi.fn(),
+    getLongUrl: vi.fn(),
+    plainTextSearch: vi.fn(),
+    rawDirectorySearch: vi.fn(),
+    bulkCreate: vi.fn(),
+    updateSafeBrowsingExpiry: vi.fn(),
+    deactivateShortUrl: vi.fn(),
   }
 
   const mockMailer = {
-    initMailer: jest.fn(),
-    mailOTP: jest.fn(),
-    mailJobSuccess: jest.fn(),
-    mailJobFailure: jest.fn(),
-    mailDeactivatedMaliciousShortUrl: jest.fn(),
+    initMailer: vi.fn(),
+    mailOTP: vi.fn(),
+    mailJobSuccess: vi.fn(),
+    mailJobFailure: vi.fn(),
+    mailDeactivatedMaliciousShortUrl: vi.fn(),
   }
 
   const service = new UrlManagementService(
@@ -47,14 +47,14 @@ describe('UrlManagementService', () => {
     mockMailer,
   )
 
-  describe('createUrl', () => {
+  describe('createUrl', async () => {
     const userId = 2
     const longUrl = 'https://www.agency.gov.sg'
     const shortUrl = 'abcdef'
     const sourceConsole = StorableUrlSource.Console
     const sourceApi = StorableUrlSource.Api
 
-    beforeEach(() => {
+    beforeEach(async () => {
       userRepository.findById.mockReset()
       urlRepository.findByShortUrlWithTotalClicks.mockReset()
       urlRepository.create.mockReset()
@@ -137,12 +137,13 @@ describe('UrlManagementService', () => {
     })
 
     it('processes new API-created url with no shortUrl', async () => {
-      jest.resetModules()
-      jest.mock('../../../../config', () => ({
+      vi.resetModules()
+      vi.doMock('../../../../config', async () => ({
+        ...(await import('../../../../../../test/server/config')).configMock,
         apiLinkRandomStrLength: 4,
       }))
       // eslint-disable-next-line node/global-require
-      const { UrlManagementService } = require('..')
+      const { UrlManagementService } = await import('..')
       const service = new UrlManagementService(userRepository, urlRepository)
 
       userRepository.findById.mockResolvedValue({ id: userId })
@@ -169,7 +170,7 @@ describe('UrlManagementService', () => {
     })
   })
 
-  describe('updateUrl', () => {
+  describe('updateUrl', async () => {
     const userId = 2
     const linkUrl = { shortUrl: 'abcdef', isFile: false }
     const fileUrl = { shortUrl: 'abcdef', isFile: true }
@@ -186,7 +187,7 @@ describe('UrlManagementService', () => {
       mimetype: 'application/json',
     }
 
-    beforeEach(() => {
+    beforeEach(async () => {
       userRepository.findOneUrlForUser.mockReset()
       urlRepository.update.mockReset()
     })
@@ -273,12 +274,12 @@ describe('UrlManagementService', () => {
     })
   })
 
-  describe('changeOwnership', () => {
+  describe('changeOwnership', async () => {
     const userId = 2
     const url = { shortUrl: 'abcdef' }
     const newUserEmail = 'recipient@agency.gov.sg'
 
-    beforeEach(() => {
+    beforeEach(async () => {
       userRepository.findOneUrlForUser.mockReset()
       userRepository.findByEmail.mockReset()
       urlRepository.update.mockReset()
@@ -368,7 +369,7 @@ describe('UrlManagementService', () => {
     expect(userRepository.findUrlsForUser).toHaveBeenCalledWith(conditions)
   })
 
-  describe('bulkCreate', () => {
+  describe('bulkCreate', async () => {
     it('passes through bulkCreate to UrlRepository', async () => {
       const userId = 1
       const urlMappings = [
@@ -387,7 +388,7 @@ describe('UrlManagementService', () => {
     })
   })
 
-  describe('deactivateMaliciousShortUrl', () => {
+  describe('deactivateMaliciousShortUrl', async () => {
     it('should throw NotFoundError if the shortUrl does not exist', async () => {
       // Arrange
       const shortUrl = 'nonexistent'

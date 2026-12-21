@@ -1,69 +1,69 @@
-/* eslint-disable node/global-require */
+import type { Mock } from 'vitest'
 import * as analytics from '../../ga'
 
-// jest.spyOn cannot redefine `generateCookie` directly: it's a named export
+// vi.spyOn cannot redefine `generateCookie` directly: it's a named export
 // compiled to a non-configurable property (true ESM namespace semantics).
-// Wrapping it in jest.fn(actual) via jest.mock keeps the real
+// Wrapping it in vi.fn(actual) via vi.mock keeps the real
 // implementation while staying spy-trackable.
-jest.mock('../../ga', () => {
-  const actual = jest.requireActual('../../ga')
+vi.mock('../../ga', async () => {
+  const actual = await vi.importActual('../../ga')
   return {
     ...actual,
-    generateCookie: jest.fn(actual.generateCookie),
+    generateCookie: vi.fn(actual.generateCookie),
   }
 })
 
-describe('AnalyticsLoggerService', () => {
+describe('AnalyticsLoggerService', async () => {
   const gaTrackingId = 'UA-000000-2'
 
-  afterAll(jest.resetModules)
+  afterAll(vi.resetModules)
 
-  describe('with no gaTrackingId', () => {
-    const fetch = jest.fn()
-    const generateCookie = analytics.generateCookie as jest.Mock
+  describe('with no gaTrackingId', async () => {
+    const fetch = vi.fn()
+    const generateCookie = analytics.generateCookie as Mock
 
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: console,
       gaTrackingId: null,
     }))
-    jest.mock('cross-fetch', () => fetch)
+    vi.doMock('cross-fetch', () => ({ default: fetch }))
 
-    const {
-      default: AnalyticsLoggerService,
-    } = require('../AnalyticsLoggerService')
+    const { default: AnalyticsLoggerService } =
+      await import('../AnalyticsLoggerService')
     const service = new AnalyticsLoggerService()
 
-    it('does not call GA', () => {
+    it('does not call GA', async () => {
       service.logRedirectAnalytics({})
       expect(fetch).not.toHaveBeenCalled()
     })
 
-    it('does not generate cookie', () => {
+    it('does not generate cookie', async () => {
       expect(service.generateCookie()).toBeFalsy()
       expect(generateCookie).not.toHaveBeenCalled()
     })
   })
 
-  describe('logRedirectAnalytics', () => {
-    const fetch = jest.fn()
-    const logger = { error: jest.fn() }
+  describe('logRedirectAnalytics', async () => {
+    const fetch = vi.fn()
+    const logger = { error: vi.fn() }
 
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger,
       gaTrackingId,
     }))
-    jest.mock('cross-fetch', () => fetch)
+    vi.doMock('cross-fetch', () => ({ default: fetch }))
 
-    const {
-      default: AnalyticsLoggerService,
-    } = require('../AnalyticsLoggerService')
+    const { default: AnalyticsLoggerService } =
+      await import('../AnalyticsLoggerService')
     const service = new AnalyticsLoggerService()
 
     beforeEach(fetch.mockReset)
 
-    it('submits via fetch', () => {
+    it('submits via fetch', async () => {
       fetch.mockResolvedValue({ ok: true })
       const pageViewHit = { foo: 'bar' }
       service.logRedirectAnalytics(pageViewHit)
@@ -78,8 +78,8 @@ describe('AnalyticsLoggerService', () => {
       expect(logger.error).not.toHaveBeenCalled()
     })
 
-    it('logs on error', () => {
-      const then = jest.fn()
+    it('logs on error', async () => {
+      const then = vi.fn()
       fetch.mockReturnValue({ then })
       then.mockImplementation((callback) =>
         callback({
@@ -103,23 +103,23 @@ describe('AnalyticsLoggerService', () => {
     })
   })
 
-  describe('generateCookie', () => {
-    jest.resetModules()
-    jest.mock('../../../../config', () => ({
+  describe('generateCookie', async () => {
+    vi.resetModules()
+    vi.doMock('../../../../config', async () => ({
+      ...(await import('../../../../../../test/server/config')).configMock,
       logger: () => {},
       gaTrackingId,
     }))
 
-    const {
-      default: AnalyticsLoggerService,
-    } = require('../AnalyticsLoggerService')
+    const { default: AnalyticsLoggerService } =
+      await import('../AnalyticsLoggerService')
     const service = new AnalyticsLoggerService()
 
-    it('returns nothing if gaClientId is set', () => {
+    it('returns nothing if gaClientId is set', async () => {
       expect(service.generateCookie('gaClientId=12345')).toBeNull()
     })
 
-    it('returns a new cookie if gaClientId not set', () => {
+    it('returns a new cookie if gaClientId not set', async () => {
       expect(service.generateCookie('foo=bar')).toStrictEqual([
         'gaClientId',
         expect.any(String),
@@ -129,7 +129,7 @@ describe('AnalyticsLoggerService', () => {
       ])
     })
 
-    it('returns a new cookie if no cookie set', () => {
+    it('returns a new cookie if no cookie set', async () => {
       expect(service.generateCookie()).toStrictEqual([
         'gaClientId',
         expect.any(String),

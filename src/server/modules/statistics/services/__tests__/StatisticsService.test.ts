@@ -1,7 +1,7 @@
 import { StatisticsService } from '..'
 
 describe('StatisticsService', () => {
-  const getGlobalStatistics = jest.fn()
+  const getGlobalStatistics = vi.fn()
   it('should return statistics from repository', () => {
     // NOTE: these are injected inside `test/server/config`
     // and hence, don't actually read from the config file

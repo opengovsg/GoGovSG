@@ -4,9 +4,9 @@ import { LogoutController } from '..'
 describe('LogoutController', () => {
   const controller = new LogoutController()
   it('should destroy session', () => {
-    const destroySpy = jest.fn()
+    const destroySpy = vi.fn()
     destroySpy.mockImplementation((onDestroy) => onDestroy())
-    const okSpy = jest.fn()
+    const okSpy = vi.fn()
     const req = httpMocks.createRequest({
       session: {
         destroy: destroySpy,
@@ -22,7 +22,7 @@ describe('LogoutController', () => {
   })
 
   it('should report a one.gov.sg session', () => {
-    const okSpy = jest.fn()
+    const okSpy = vi.fn()
     const req = httpMocks.createRequest({
       session: {
         oneGovSg: true,
@@ -38,8 +38,8 @@ describe('LogoutController', () => {
   })
 
   it('should send server error when no session', () => {
-    const serverErrorSpy = jest.fn()
-    const okSpy = jest.fn()
+    const serverErrorSpy = vi.fn()
+    const okSpy = vi.fn()
     const req = httpMocks.createRequest()
     const res: any = httpMocks.createResponse()
     res.serverError = serverErrorSpy

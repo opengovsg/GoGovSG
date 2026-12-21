@@ -6,7 +6,7 @@ describe('RotatingLinksController tests', () => {
   const controller = new RotatingLinksController(linksToRotate)
   it('Should return rotating links defined in the application configurations', () => {
     const { req, res } = httpMocks.createMocks()
-    jest.spyOn(res, 'send')
+    vi.spyOn(res, 'send')
     controller.getRotatingLinks(req, res)
 
     expect(res.send).toHaveBeenCalledWith(linksToRotate)
