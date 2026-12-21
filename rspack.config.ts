@@ -131,6 +131,14 @@ export default () => {
       historyApiFallback: true,
       allowedHosts: 'all',
     },
+    optimization: {
+      minimizer: [
+        new rspack.SwcJsMinimizerRspackPlugin({
+          extractComments: true,
+        }),
+        '...',
+      ],
+    },
     devtool: 'source-map',
     plugins: [
       new rspack.HtmlRspackPlugin({
