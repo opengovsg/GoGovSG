@@ -4,6 +4,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import bodyParser from 'body-parser'
 import express from 'express'
+import helmet from 'helmet'
 import morgan from 'morgan'
 import session from 'express-session'
 import cookieSession from 'cookie-session'
@@ -58,7 +59,7 @@ import getIp from './util/request.js'
 import { container } from './util/inversify.js'
 import { DependencyIds, ERROR_404_PATH } from './constants.js'
 import { Mailer } from './services/email.js'
-import securityHeaders from './util/helmet.js'
+import parseDomain from './util/domain.js'
 import {
   RedirectController,
   shortUrlRouteGuard,
@@ -97,11 +98,82 @@ const morganOutputStream = {
   },
 }
 
+const confettiOrigin = 'https://confetti.gov.sg'
+
+// v5+ RUM uses the apex intake host (not rum.*); *. does not match the apex.
+const datadogIntakeOrigins = [
+  'https://browser-intake-datadoghq.com/',
+  'https://quota.browser-intake-datadoghq.com/',
+  'https://*.browser-intake-datadoghq.com/',
+]
+
+const connectSrc = [
+  "'self'",
+  confettiOrigin,
+  'https://www.google-analytics.com/',
+  'https://stats.g.doubleclick.net/',
+  ...datadogIntakeOrigins,
+]
+if (cspReportUri) {
+  connectSrc.push(parseDomain(cspReportUri))
+}
+
 const app = express()
 // Secret enables signed cookies (req.signedCookies), used by the one.gov.sg
 // login flow's own short-lived, SameSite=Lax transaction cookie.
 app.use(cookieParser(sessionSettings.secret))
-app.use(securityHeaders(s3Bucket, cspReportUri, cspOnlyReportViolations))
+// Helmet 4 sent this; Helmet 7 dropped it. max-age=0 is a no-op and
+// browsers no longer read Expect-CT, so this can go whenever.
+app.use((_req, res, next) => {
+  res.setHeader('Expect-CT', 'max-age=0')
+  next()
+})
+// The useDefaults/false/maxAge overrides pin Helmet 9 to the exact headers
+// Helmet 4.6 sent; each is a Helmet 5+ default we have not opted into yet.
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: false,
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          'https://fonts.googleapis.com/',
+          confettiOrigin,
+        ],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com/'],
+        imgSrc: [
+          "'self'",
+          'data:',
+          'https://www.google-analytics.com/',
+          'https://www.googletagmanager.com/',
+          'https://stats.g.doubleclick.net/',
+          `https://${s3Bucket}/`,
+        ],
+        scriptSrc: [
+          "'self'",
+          'https://www.google-analytics.com/',
+          'https://ssl.google-analytics.com/',
+          'https://www.googletagmanager.com/',
+          ...datadogIntakeOrigins,
+          'https://www.datadoghq-browser-agent.com/',
+          confettiOrigin,
+        ],
+        workerSrc: ['blob:'],
+        connectSrc,
+        frameAncestors: ["'self'"],
+        ...(cspReportUri ? { reportUri: cspReportUri } : {}),
+        upgradeInsecureRequests: [],
+      },
+      reportOnly: cspOnlyReportViolations,
+    },
+    crossOriginOpenerPolicy: false,
+    crossOriginResourcePolicy: false,
+    originAgentCluster: false,
+    strictTransportSecurity: { maxAge: 15552000, includeSubDomains: true },
+  }),
+)
 
 Promise.all([
   initDb(),
