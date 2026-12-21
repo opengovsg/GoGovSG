@@ -133,7 +133,7 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Start the stack
         # server-only: this suite drives the API directly and never loads a
-        # page, so the webpack dev server would only cost a compile and then
+        # page, so the rspack dev server would only cost a compile and then
         # contend for CPU with the tests.
         run: pnpm run dev:server-only &
       - name: Wait for the stack to accept requests

@@ -1,4 +1,4 @@
-# Runs Express without the webpack dev server.
+# Runs Express without the rspack dev server.
 #
 # For consumers that only talk to the API. The integration suite is one: it
 # drives localhost:8080/api, maildev, floci and Postgres directly, and

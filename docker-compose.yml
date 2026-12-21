@@ -11,7 +11,7 @@ services:
       - redis
       - floci
     ports:
-      - '3000:3000' # Webpack dev server
+      - '3000:3000' # Rspack dev server
       - '8080:8080' # Express
       - '9229:9229' # Debugging for Node.js
     environment:

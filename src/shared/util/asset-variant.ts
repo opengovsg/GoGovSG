@@ -13,7 +13,7 @@ const foundVariant: AssetVariants | undefined = assetVariants.find(
 // ensure that foundVariant is defined
 if (!foundVariant) throw Error('Invalid variant name!')
 
-// exports a typed assetVariant variable for use in most files except webpack (used before ts compiles)
+// exports a typed assetVariant variable for use in most files except the rspack config (used before ts compiles)
 
 const assetVariant: AssetVariants = foundVariant
 export default assetVariant
