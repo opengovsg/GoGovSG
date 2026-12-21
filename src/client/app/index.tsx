@@ -1,10 +1,6 @@
 import React from 'react'
 import { render } from 'react-dom'
 
-// top level application entrypoint polyfill imports
-import 'core-js/stable'
-import 'regenerator-runtime/runtime'
-
 import { createHashHistory } from 'history'
 
 import Root from './components/pages/RootPage'

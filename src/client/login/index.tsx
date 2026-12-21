@@ -45,7 +45,6 @@ const useStyles = makeStyles((theme) =>
     container: {
       display: 'flex',
       flexGrow: 1,
-      '-ms-flex': '1 1 auto',
     },
     loginContainer: {
       display: 'flex',
@@ -100,12 +99,6 @@ const useStyles = makeStyles((theme) =>
     loginGraphic: {
       userDrag: 'none',
       height: '100%',
-    },
-    '@media screen\\0': {
-      // Styles for Internet Explorer compatibility
-      logoLink: {
-        marginBottom: '0',
-      },
     },
     secondaryButton: {
       fontWeight: 400,

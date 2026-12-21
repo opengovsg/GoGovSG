@@ -60,7 +60,6 @@ allowBuilds:
   '@swc/core': true
   aws-sdk: false
   bcrypt: true
-  core-js: false
   esbuild: true
   sharp: true
   unix-dgram: true
