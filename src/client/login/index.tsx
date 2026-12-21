@@ -45,7 +45,6 @@ const useStyles = makeStyles((theme) =>
     container: {
       display: 'flex',
       flexGrow: 1,
-      '-ms-flex': '1 1 auto',
     },
     loginContainer: {
       display: 'flex',

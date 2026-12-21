@@ -28,7 +28,6 @@ const useStyles = makeStyles(() =>
         backgroundColor: 'transparent',
         '& #root': {
           flexGrow: 1,
-          '-ms-flex': '1 1 auto',
           display: 'flex',
           flexDirection: 'column',
           minHeight: '100vh',
@@ -43,7 +42,6 @@ const useStyles = makeStyles(() =>
       display: 'flex',
       flexDirection: 'column',
       flexGrow: 1,
-      '-ms-flex': '1 1 auto',
     },
   }),
 )
