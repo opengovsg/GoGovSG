@@ -258,7 +258,7 @@ Run `pnpm run lint` / `pnpm run lint:fix` to lint, and `pnpm run format` / `pnpm
 1. **entry:** entry: ./src/client/app/index.tsx is where the application starts executing and webpack starts bundling.
 2. **output path and filename:** the target directory and the filename for the bundled output
 3. **resolve:** We use aliasing at bundle time to inject and resolve the right asset variant path, which allows us to easily switch between asset folders for the different environments.
-4. **module loaders:** Module loaders are transformations that are applied on the source code of a module. We pass all TypeScript/TSX files through [swc-loader](https://github.com/swc-project/swc-loader) to transform them to ES2020 JavaScript. Fonts and images are loaded through [file-loader](https://github.com/webpack-contrib/file-loader).
+4. **module loaders:** Module loaders are transformations that are applied on the source code of a module. We pass all TypeScript/TSX files through [swc-loader](https://github.com/swc-project/swc-loader) to transform them to ES2020 JavaScript. Fonts and images are emitted as files using webpack's built-in [asset modules](https://webpack.js.org/guides/asset-modules/) (`asset/resource`).
 5. **Dev Server:** Configurations for the webpack-dev-server which will be described incoming section.
 6. **plugins:** [clean-webpack-plugin](https://github.com/johnagan/clean-webpack-plugin) is a webpack plugin to remove the build folder(s) before building. [html-webpack-plugin](https://github.com/jantimon/html-webpack-plugin) simplifies creation of HTML files to serve your webpack bundles. It loads the template (public/index.html) and injects the output bundle.
 
