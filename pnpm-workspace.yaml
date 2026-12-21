@@ -74,3 +74,6 @@ allowBuilds:
   '@parcel/watcher': true
   # Transitive via osls logging (cli-color → log-node). postinstall is optional.
   es5-ext: false
+  # Binary ships via per-platform optionalDependencies; hooks are installed by
+  # the `prepare` script instead, so the postinstall isn't needed.
+  lefthook: false

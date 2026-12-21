@@ -147,11 +147,6 @@ updates:
           - commitizen
           - cz-conventional-changelog
 
-      husky-lint-staged:
-        patterns:
-          - husky
-          - lint-staged
-
       # --- Security updates: mirror critical toolchains ---
 
       webpack-security:

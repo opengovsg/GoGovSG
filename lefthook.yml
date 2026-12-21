@@ -1,0 +1,26 @@
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+pre-commit:
+  piped: true
+  commands:
+    secrets:
+      priority: 1
+      run: sh secrets-check.sh
+    lint:
+      priority: 2
+      glob: '*.{js,jsx,ts,tsx}'
+      run: pnpm exec oxlint --type-aware --fix {staged_files} && pnpm exec oxfmt --write {staged_files}
+      stage_fixed: true
+
+pre-push:
+  parallel: true
+  commands:
+    lint:
+      run: pnpm run lint && pnpm exec commitlint --from origin/develop --to HEAD --verbose
+    typecheck:
+      run: pnpm run typecheck
+    format:
+      run: pnpm run format:check

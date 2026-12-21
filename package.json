@@ -28,7 +28,7 @@
     "test:integration": "jest --config=./test/integration/jest.config.cjs",
     "cz": "git-cz",
     "release": "./release.sh",
-    "prepare": "husky",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; if [ \"$(git config --local --get core.hooksPath 2>/dev/null)\" = \".husky/_\" ]; then git config --local --unset-all core.hooksPath; fi; lefthook install",
     "db:migrate:new": "pnpm exec sequelize-cli migration:generate --name",
     "db:migrate:test": "source .env.test && pnpm exec sequelize-cli db:migrate",
     "db:migrate:go:prod": "source .env.go.prod && pnpm exec sequelize-cli db:migrate",
@@ -179,10 +179,9 @@
     "eslint-plugin-import": "^2.32.0",
     "form-data": "^4.0.6",
     "html-webpack-plugin": "^5.6.8",
-    "husky": "^9.1.7",
     "jest": "^30.5.2",
     "jsqr": "^1.4.0",
-    "lint-staged": "^17.7.0",
+    "lefthook": "^2.3.3",
     "node-mocks-http": "^1.18.1",
     "osls": "3.78.0",
     "oxfmt": "0.83.0",
@@ -204,12 +203,6 @@
     "webpack": "^5.114.0",
     "webpack-cli": "^7.3.3",
     "webpack-dev-server": "^6.4.1"
-  },
-  "lint-staged": {
-    "**/*.(js|jsx|ts|tsx)": [
-      "oxlint --type-aware --fix",
-      "oxfmt --write"
-    ]
   },
   "overrides": {
     "@types/node": "$@types/node"
