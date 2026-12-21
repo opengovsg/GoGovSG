@@ -16,6 +16,7 @@ pre-commit:
       stage_fixed: true
 
 pre-push:
+  parallel: true
   commands:
     lint:
       run: pnpm run lint && pnpm exec commitlint --from origin/develop --to HEAD --verbose

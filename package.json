@@ -28,7 +28,7 @@
     "test:integration": "jest --config=./test/integration/jest.config.cjs",
     "cz": "git-cz",
     "release": "./release.sh",
-    "prepare": "lefthook install --reset-hooks-path || true",
+    "prepare": "sh scripts/install-git-hooks.sh",
     "db:migrate:new": "pnpm exec sequelize-cli migration:generate --name",
     "db:migrate:test": "source .env.test && pnpm exec sequelize-cli db:migrate",
     "db:migrate:go:prod": "source .env.go.prod && pnpm exec sequelize-cli db:migrate",
