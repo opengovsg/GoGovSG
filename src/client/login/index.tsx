@@ -101,12 +101,6 @@ const useStyles = makeStyles((theme) =>
       userDrag: 'none',
       height: '100%',
     },
-    '@media screen\\0': {
-      // Styles for Internet Explorer compatibility
-      logoLink: {
-        marginBottom: '0',
-      },
-    },
     secondaryButton: {
       fontWeight: 400,
       marginLeft: theme.spacing(2),

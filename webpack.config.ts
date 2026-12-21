@@ -49,14 +49,8 @@ const metaVariant = metaVariantMap[assetVariant] || govMetaTags
 
 export default () => {
   const jsBundle = {
-    target: ['web', 'es5'],
-    entry: [
-      // explicitly specify transpilation order to prevent IE 11 from breaking
-      'babel-polyfill',
-      'react',
-      'react-dom',
-      path.join(srcDirectory, 'index.tsx'),
-    ],
+    target: ['web', 'es2020'],
+    entry: path.join(srcDirectory, 'index.tsx'),
     output: {
       path: path.join(dirname, outputDirectory),
       filename: 'bundle.js',
@@ -105,18 +99,9 @@ export default () => {
                     runtime: 'classic',
                   },
                 },
-                // Matches @babel/preset-env's IE11 target for .js files
-                // (babel.config.json) -- this app has real IE11 support code.
-                target: 'es5',
+                target: 'es2020',
               },
             },
-          },
-        },
-        {
-          test: /\.(js|jsx)$/,
-          exclude: /node_modules/,
-          use: {
-            loader: 'babel-loader',
           },
         },
         {

@@ -13,8 +13,6 @@ import Masthead from './Masthead'
 import BaseLayoutHeader from './BaseLayoutHeader'
 import BaseLayoutFooter from './BaseLayoutFooter'
 import BaseLayoutLowFooter from './BaseLayoutLowFooter'
-import checkIsIE from './util/ie'
-import BannerForIE from './BannerForIE'
 import { USER_PAGE } from '../../util/types'
 import Banner from './widgets/Banner'
 import { GoGovReduxState } from '../../reducers/types'
@@ -68,10 +66,9 @@ const BaseLayout: FunctionComponent<BaseLayoutProps> = ({
 }: PropsWithChildren<BaseLayoutProps>) => {
   const classes = useStyles()
   const path = useLocation().pathname
-  const isIE = checkIsIE()
   const message = useSelector((state: GoGovReduxState) => state.user.message)
 
-  const toStick = isIE || !!message
+  const toStick = !!message
   // To store y-position to trigger useEffect
   const prevScrollY = useRef(0)
   const [isSticky, setIsSticky] = useState(false)
@@ -97,7 +94,6 @@ const BaseLayout: FunctionComponent<BaseLayoutProps> = ({
     <>
       <CssBaseline />
       {displayMasthead && <Masthead isSticky={isSticky} toStick={toStick} />}
-      {path === USER_PAGE && isIE && <BannerForIE isSticky={isSticky} />}
       {path === USER_PAGE && message && (
         <Banner text={message} isSticky={isSticky} />
       )}

@@ -20,17 +20,12 @@ updates:
           - webpack-dev-server
           - html-webpack-plugin
           - clean-webpack-plugin
-          - babel-loader
           - swc-loader
 
       typescript:
         patterns:
           - typescript
           - tsx
-
-      babel:
-        patterns:
-          - '@babel/*'
 
       inversify:
         # reflect-metadata major must match inversify peer (e.g. v6 needs ~0.2.x)

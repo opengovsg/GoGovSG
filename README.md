@@ -21,7 +21,6 @@ The official Singapore government link shortener.
   - [Developer Documentation](#developer-documentation)
     - [Folder Structure](#folder-structure)
     - [Asset variants](#asset-variants)
-    - [Babel](#babel)
     - [Oxlint](#oxlint)
     - [Webpack](#webpack)
     - [Webpack dev server](#webpack-dev-server)
@@ -242,13 +241,6 @@ All source code resides in the `src` directory. Inside `src`, there is `client` 
 
 This repository serves as the codebase to serve three link shortener environments: [Go.gov.sg](https://www.go.gov.sg), [for.edu.sg](https://www.for.edu.sg), and [for.sg](https://www.for.sg). These environments are run on separate infrastructure, and the deployment pipeline is set up to deploy any code changes in this codebase across all infrastructure environments. The environments are identical apart from the assets, copy and list of authorized users.
 
-### Babel
-
-[Babel](https://babeljs.io/) helps us to write code in the latest version of JavaScript. If an environment does not support certain features natively, Babel will help us to compile those features down to a supported version. It also helps us to convert JSX to Javascript.
-[babel.config.json file](https://babeljs.io/docs/en/configuration#babelconfigjson) is used to describe the configurations required for Babel.
-
-Babel requires plugins to do the transformation. Presets are the set of plugins defined by Babel. Preset **env** allows to use babel-preset-es2015, babel-preset-es2016, and babel-preset-es2017 and it will transform them to ES5. Preset **react** allows us to use JSX syntax and it will transform JSX to Javascript.
-
 ### Oxlint
 
 [Oxlint](https://oxc.rs/docs/guide/usage/linter.html) is a Rust-based linter used for identifying and reporting on patterns in JavaScript and TypeScript. Formatting is handled separately by [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html), a Prettier-compatible formatter.
@@ -264,10 +256,9 @@ Run `pnpm run lint` / `pnpm run lint:fix` to lint, and `pnpm run format` / `pnpm
 [webpack.config.js](https://webpack.js.org/configuration/) file is used to describe the configurations required for webpack.
 
 1. **entry:** entry: ./src/client/app/index.tsx is where the application starts executing and webpack starts bundling.
-   Note: babel-polyfill is added to support async/await. Read more [here](https://babeljs.io/docs/en/babel-polyfill#usage-in-node-browserify-webpack).
 2. **output path and filename:** the target directory and the filename for the bundled output
 3. **resolve:** We use aliasing at bundle time to inject and resolve the right asset variant path, which allows us to easily switch between asset folders for the different environments.
-4. **module loaders:** Module loaders are transformations that are applied on the source code of a module. We pass all the js file through [babel-loader](https://github.com/babel/babel-loader) to transform JSX to Javascript. Fonts and images are loaded through [file-loader](https://github.com/webpack-contrib/file-loader).
+4. **module loaders:** Module loaders are transformations that are applied on the source code of a module. We pass all TypeScript/TSX files through [swc-loader](https://github.com/swc-project/swc-loader) to transform them to ES2020 JavaScript. Fonts and images are loaded through [file-loader](https://github.com/webpack-contrib/file-loader).
 5. **Dev Server:** Configurations for the webpack-dev-server which will be described incoming section.
 6. **plugins:** [clean-webpack-plugin](https://github.com/johnagan/clean-webpack-plugin) is a webpack plugin to remove the build folder(s) before building. [html-webpack-plugin](https://github.com/jantimon/html-webpack-plugin) simplifies creation of HTML files to serve your webpack bundles. It loads the template (public/index.html) and injects the output bundle.
 
