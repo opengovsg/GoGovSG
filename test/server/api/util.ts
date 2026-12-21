@@ -116,9 +116,6 @@ export class MockSequelizeTransaction {
 
 type Row = Record<string, any>
 
-// Stand-in for a Sequelize model: finders resolve to an instance built from
-// `defaults` merged with the query's `where`, so tests that don't stub a
-// finder still get a plausible row back.
 export function mockModel(
   tableName: string,
   defaults: Row | Row[],
