@@ -12,7 +12,6 @@ import {
 import personIcon from '@assets/components/directory/directory-results/person-icon.svg'
 import copyEmailIcon from '@assets/components/directory/directory-results/copy-email-icon.svg'
 import i18next from 'i18next'
-import { SetSuccessMessageAction } from '../../../../app/components/pages/RootPage/actions/types'
 import rootActions from '../../../../app/components/pages/RootPage/actions'
 import useAppMargins from '../../../../app/components/AppMargins/appMargins'
 import { UrlTypePublic } from '../../../reducers/types'
@@ -96,11 +95,13 @@ const MobilePanel: FunctionComponent<MobilePanelProps> = ({
   const classes = useStyles({ appMargins })
   const dispatch = useDispatch()
 
-  const onCopyEmail = () => {
-    navigator.clipboard.writeText(url.email).catch(() => {})
-    dispatch<SetSuccessMessageAction>(
-      rootActions.setSuccessMessage('Email has been copied'),
-    )
+  const onCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(url.email)
+      dispatch(rootActions.setSuccessMessage('Email has been copied'))
+    } catch {
+      dispatch(rootActions.setErrorMessage('Error copying email'))
+    }
   }
 
   // inactive and active icons/ colors
