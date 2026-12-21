@@ -1,6 +1,5 @@
 import React, { FunctionComponent } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import copy from 'copy-to-clipboard'
 import {
   Hidden,
   Link,
@@ -16,7 +15,6 @@ import personIcon from '@assets/components/directory/directory-results/person-ic
 import i18next from 'i18next'
 import { UrlTypePublic } from '../../../../reducers/types'
 import useAppMargins from '../../../../../app/components/AppMargins/appMargins'
-import { SetSuccessMessageAction } from '../../../../../app/components/pages/RootPage/actions/types'
 import rootActions from '../../../../../app/components/pages/RootPage/actions'
 import DirectoryFileIcon from '../../../../widgets/DirectoryFileIcon'
 import DirectoryUrlIcon from '../../../../widgets/DirectoryUrlIcon'
@@ -217,7 +215,9 @@ const DirectoryTableRow: FunctionComponent<DirectoryTableRowProps> = ({
     }
   }
 
-  const onClickEmail = (e: React.MouseEvent<HTMLSpanElement, MouseEvent>) => {
+  const onClickEmail = async (
+    e: React.MouseEvent<HTMLSpanElement, MouseEvent>,
+  ) => {
     GAEvent(
       'directory result',
       `${query}`,
@@ -226,10 +226,12 @@ const DirectoryTableRow: FunctionComponent<DirectoryTableRowProps> = ({
     )
     if (!isMobileView) {
       e.stopPropagation()
-      copy(url.email)
-      dispatch<SetSuccessMessageAction>(
-        rootActions.setSuccessMessage('Email has been copied'),
-      )
+      try {
+        await navigator.clipboard.writeText(url.email)
+        dispatch(rootActions.setSuccessMessage('Email has been copied'))
+      } catch {
+        dispatch(rootActions.setErrorMessage('Error copying email'))
+      }
     }
   }
 

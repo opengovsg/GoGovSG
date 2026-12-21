@@ -1,5 +1,4 @@
 import React from 'react'
-import FileSaver from 'file-saver'
 
 import { useDrawerState } from '../..'
 import ImageFormat from '../../../../../../shared/util/image-format'
@@ -7,6 +6,7 @@ import ConfigOption, {
   TrailingPosition,
 } from '../../../../widgets/ConfigOption'
 import { get } from '../../../../../app/util/requests'
+import { saveBlob } from '../../../../../app/util/download'
 import { GAEvent } from '../../../../../app/util/ga'
 import {
   DropdownButton,
@@ -46,7 +46,7 @@ async function downloadServerQrCode(
     const blob = new Blob([bodyBlob], {
       type: response.headers.get('content-type') || format,
     })
-    FileSaver.saveAs(blob, `${fileName}.${getFileExtension(format)}`)
+    saveBlob(blob, `${fileName}.${getFileExtension(format)}`)
   } else {
     GAEvent('qr code generation', format.toString(), 'unsuccesful')
   }

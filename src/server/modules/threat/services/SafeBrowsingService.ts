@@ -1,4 +1,3 @@
-import fetch from 'cross-fetch'
 import { inject, injectable } from 'inversify'
 import _ from 'lodash'
 import { UrlThreatScanService } from '../interfaces/index.js'

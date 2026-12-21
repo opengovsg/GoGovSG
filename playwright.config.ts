@@ -21,6 +21,7 @@ export default defineConfig({
   use: {
     baseURL: rootLocation,
     viewport: { width: 1280, height: 800 },
+    permissions: ['clipboard-read', 'clipboard-write'],
     // So a failure that only reproduces in CI arrives with a trace.
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',

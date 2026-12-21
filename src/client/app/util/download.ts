@@ -1,4 +1,3 @@
-import { saveAs } from 'file-saver'
 import rootActions from '../components/pages/RootPage/actions'
 import userActions from '../../user/actions'
 import { GAEvent } from './ga'
@@ -6,12 +5,22 @@ import { UrlTableConfig } from '../../user/reducers/types'
 import queryObjFromTableConfig from '../helpers/urlQueryHelper'
 import { BULK_UPLOAD_HEADER } from '../../../shared/constants'
 
+export const saveBlob = (blob: Blob, filename: string) => {
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = filename
+  a.click()
+  // Revoke on a delay: some browsers start the download asynchronously.
+  setTimeout(() => URL.revokeObjectURL(url), 40_000)
+}
+
 export const downloadCsv = (csvString: string, filename: string) => {
   const blob = new Blob([csvString], {
     type: 'text/csv;charset=utf-8',
   })
 
-  saveAs(blob, filename)
+  saveBlob(blob, filename)
 }
 
 export const downloadSampleBulkCsv = () => {

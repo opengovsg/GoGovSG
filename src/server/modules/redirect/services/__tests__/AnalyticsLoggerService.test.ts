@@ -16,7 +16,11 @@ jest.mock('../../ga', () => {
 describe('AnalyticsLoggerService', () => {
   const gaTrackingId = 'UA-000000-2'
 
-  afterAll(jest.resetModules)
+  const realFetch = global.fetch
+  afterAll(() => {
+    global.fetch = realFetch
+    jest.resetModules()
+  })
 
   describe('with no gaTrackingId', () => {
     const fetch = jest.fn()
@@ -27,7 +31,9 @@ describe('AnalyticsLoggerService', () => {
       logger: console,
       gaTrackingId: null,
     }))
-    jest.mock('cross-fetch', () => fetch)
+    beforeEach(() => {
+      global.fetch = fetch
+    })
 
     const {
       default: AnalyticsLoggerService,
@@ -54,7 +60,9 @@ describe('AnalyticsLoggerService', () => {
       logger,
       gaTrackingId,
     }))
-    jest.mock('cross-fetch', () => fetch)
+    beforeEach(() => {
+      global.fetch = fetch
+    })
 
     const {
       default: AnalyticsLoggerService,

@@ -1,5 +1,4 @@
 import { expect } from '@playwright/test'
-import { fetch } from 'cross-fetch'
 import { test } from './fixtures'
 import {
   apiLocation,

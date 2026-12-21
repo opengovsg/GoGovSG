@@ -5,6 +5,14 @@ describe('SafeBrowsingService', () => {
   const set = jest.fn()
   const mockFetch = jest.fn()
 
+  const realFetch = global.fetch
+  beforeAll(() => {
+    global.fetch = mockFetch
+  })
+  afterAll(() => {
+    global.fetch = realFetch
+  })
+
   const url = 'https://google.com'
 
   afterAll(jest.resetModules)
@@ -35,7 +43,6 @@ describe('SafeBrowsingService', () => {
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: true,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
 
     const { SafeBrowsingService } = require('..')
     const service = new SafeBrowsingService({ get, set })
@@ -154,7 +161,6 @@ describe('SafeBrowsingService', () => {
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: false,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
 
     const { SafeBrowsingService } = require('..')
     const service = new SafeBrowsingService({ get, set })
@@ -333,7 +339,6 @@ describe('SafeBrowsingService', () => {
       logger: console,
       safeBrowsingKey: '',
     }))
-    jest.mock('cross-fetch', () => mockFetch)
 
     const { SafeBrowsingService } = require('..')
     const service = new SafeBrowsingService({ get, set })
@@ -358,7 +363,6 @@ describe('SafeBrowsingService', () => {
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: true,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
 
     const { SafeBrowsingService } = require('..')
     const service = new SafeBrowsingService({ get, set })
@@ -436,7 +440,6 @@ describe('SafeBrowsingService', () => {
       safeBrowsingKey: 'key',
       safeBrowsingLogOnly: false,
     }))
-    jest.mock('cross-fetch', () => mockFetch)
 
     const { SafeBrowsingService } = require('..')
     const service = new SafeBrowsingService({ get, set })

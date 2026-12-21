@@ -19,6 +19,14 @@ describe('Mailer tests', () => {
 
   const mockFetch = jest.fn()
 
+  const realFetch = global.fetch
+  beforeAll(() => {
+    global.fetch = mockFetch
+  })
+  afterAll(() => {
+    global.fetch = realFetch
+  })
+
   beforeEach(() => {
     jest.resetModules()
     mockFetch.mockReset()
@@ -53,7 +61,6 @@ describe('Mailer tests', () => {
     })
 
     it('should throw error if postman fails to send mail', async () => {
-      jest.mock('cross-fetch', () => mockFetch)
       jest.mock('../../config', () => ({
         logger: console,
         postmanApiKey: 'key',
@@ -106,7 +113,6 @@ describe('Mailer tests', () => {
     })
 
     it('should send via Postman if activatePostmanFallback is true', async () => {
-      jest.mock('cross-fetch', () => mockFetch)
       jest.mock('../../config', () => ({
         logger: console,
         activatePostmanFallback: true,

@@ -3,7 +3,6 @@
 
 import { injectable } from 'inversify'
 import nodemailer, { type SendMailOptions, type Transporter } from 'nodemailer'
-import fetch from 'cross-fetch'
 import assetVariant from '../../shared/util/asset-variant.js'
 import {
   activatePostmanFallback,

@@ -1,5 +1,3 @@
-import fetch from 'cross-fetch'
-
 const DEFAULT_MAILDEV_URL = 'http://localhost:1080/api/email'
 const DEFAULT_CLEAR_URL = 'http://localhost:1080/api/email/all'
 

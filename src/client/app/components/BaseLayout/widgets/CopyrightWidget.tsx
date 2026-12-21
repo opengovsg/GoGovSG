@@ -1,6 +1,6 @@
 import React from 'react'
 import { Typography, createStyles, makeStyles } from '@material-ui/core'
-import classNames from 'classnames'
+import clsx from 'clsx'
 import i18next from 'i18next'
 import { format } from 'date-fns-tz'
 
@@ -29,7 +29,7 @@ type CopyrightWidgetProps = {
 function CopyrightWidget({ className }: CopyrightWidgetProps) {
   const classes = useStyles()
   return (
-    <span className={classNames(className, classes.copyright)}>
+    <span className={clsx(className, classes.copyright)}>
       <Typography variant="caption" className={classes.copyrightText}>
         © {format(Date.now(), 'yyyy')} {i18next.t('general.copyright')},
         <br className={classes.mobileFooter} />{' '}

@@ -1,7 +1,7 @@
-import React from 'react'
-import copy from 'copy-to-clipboard'
+import React, { useState } from 'react'
 import {
   Button,
+  Tooltip,
   Typography,
   TypographyVariant,
   createStyles,
@@ -9,7 +9,6 @@ import {
 } from '@material-ui/core'
 
 import copyIcon from '@assets/widgets/user/copy-icon.svg'
-import OnClickTooltip from './OnClickTooltip'
 
 type StyleProps = {
   iconSize: number
@@ -44,15 +43,32 @@ export default function CopyButton({
 }: CopyButtonProps) {
   const classes = useStyles({ iconSize })
   const urlToCopy = `${document.location.protocol}//${document.location.host}/${shortUrl}`
+  const [tooltipOpen, setTooltipOpen] = useState(false)
+  const [tooltipText, setTooltipText] = useState('')
 
   return (
-    <OnClickTooltip tooltipText="Short link copied">
+    <Tooltip
+      PopperProps={{
+        disablePortal: true,
+      }}
+      title={tooltipText}
+      open={tooltipOpen}
+      onClose={() => setTooltipOpen(false)}
+      placement="top"
+      arrow
+    >
       <Button
-        onClick={(e) => {
-          copy(urlToCopy)
+        onClick={async (e) => {
           if (stopPropagation) {
             e.stopPropagation()
           }
+          try {
+            await navigator.clipboard.writeText(urlToCopy)
+            setTooltipText('Short link copied')
+          } catch {
+            setTooltipText('Could not copy short link')
+          }
+          setTooltipOpen(true)
         }}
       >
         <div className={classes.copyLinkDiv}>
@@ -66,6 +82,6 @@ export default function CopyButton({
           </Typography>
         </div>
       </Button>
-    </OnClickTooltip>
+    </Tooltip>
   )
 }

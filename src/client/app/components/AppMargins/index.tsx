@@ -1,5 +1,5 @@
 import React from 'react'
-import classNames from 'classnames'
+import clsx from 'clsx'
 import { createStyles, makeStyles } from '@material-ui/core'
 
 import useAppMargins from './appMargins'
@@ -37,7 +37,7 @@ export function ApplyAppMargins({ className, children }: AppMarginsProps) {
   const appMargins = useAppMargins()
   const classes = useStyles({ appMargins })
   return (
-    <div className={classNames(className, classes.applyAppMarginsContainer)}>
+    <div className={clsx(className, classes.applyAppMarginsContainer)}>
       {children}
     </div>
   )
@@ -47,7 +47,7 @@ export function IgnoreAppMargins({ className, children }: AppMarginsProps) {
   const appMargins = useAppMargins()
   const classes = useStyles({ appMargins })
   return (
-    <div className={classNames(className, classes.ignoreAppMarginsContainer)}>
+    <div className={clsx(className, classes.ignoreAppMarginsContainer)}>
       {children}
     </div>
   )
@@ -60,9 +60,7 @@ export function IgnoreAppRightMargins({
   const appMargins = useAppMargins()
   const classes = useStyles({ appMargins })
   return (
-    <div
-      className={classNames(className, classes.ignoreAppRightMarginsContainer)}
-    >
+    <div className={clsx(className, classes.ignoreAppRightMarginsContainer)}>
       {children}
     </div>
   )

@@ -1,7 +1,7 @@
 import React from 'react'
 import { useDispatch } from 'react-redux'
 import { Button, createStyles, makeStyles } from '@material-ui/core'
-import classNames from 'classnames'
+import clsx from 'clsx'
 import userActions from '../../actions'
 
 const useStyles = makeStyles((theme) =>
@@ -29,7 +29,7 @@ export default function CreateButton({ className }: CreateButtonProps) {
       color="primary"
       variant="contained"
       onClick={openCreateUrlModal}
-      className={classNames(className, classes.createButton)}
+      className={clsx(className, classes.createButton)}
     >
       Create link
     </Button>

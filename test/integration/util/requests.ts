@@ -1,6 +1,3 @@
-import fetch from 'cross-fetch'
-import FormData from 'form-data'
-
 export const postJson = (
   url: string,
   data: object,
@@ -37,7 +34,7 @@ export const postFormData = (
       ...(authCookie && { Cookie: authCookie }),
       ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
     },
-    body: data as any, // Circumvent typescript error where form-data cannot be used as request body
+    body: data,
   }
   return fetch(url, opts)
 }
@@ -78,7 +75,7 @@ export const patchFormData = (
       ...(authCookie && { Cookie: authCookie }),
       ...(apiKey && { Authorization: `Bearer ${apiKey}` }),
     },
-    body: data as any, // Circumvent typescript error where form-data cannot be used as request body
+    body: data,
   }
   return fetch(url, opts)
 }
