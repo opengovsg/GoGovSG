@@ -28,7 +28,7 @@
     "test:integration": "jest --config=./test/integration/jest.config.cjs",
     "cz": "git-cz",
     "release": "./release.sh",
-    "prepare": "sh scripts/install-git-hooks.sh",
+    "prepare": "git rev-parse --git-dir >/dev/null 2>&1 || exit 0; if [ \"$(git config --local --get core.hooksPath 2>/dev/null)\" = \".husky/_\" ]; then git config --local --unset-all core.hooksPath; fi; lefthook install",
     "db:migrate:new": "pnpm exec sequelize-cli migration:generate --name",
     "db:migrate:test": "source .env.test && pnpm exec sequelize-cli db:migrate",
     "db:migrate:go:prod": "source .env.go.prod && pnpm exec sequelize-cli db:migrate",
