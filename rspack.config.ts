@@ -1,10 +1,7 @@
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { createRequire } from 'module'
-import HtmlWebpackPlugin from 'html-webpack-plugin'
-import { CleanWebpackPlugin } from 'clean-webpack-plugin'
-import MinimizerPlugin from 'minimizer-webpack-plugin'
-import webpack from 'webpack'
+import { rspack } from '@rspack/core'
 
 import assetVariant from './src/shared/util/asset-variant.js'
 import { ddEnv, ddService } from './src/shared/util/environment-variables.js'
@@ -57,6 +54,7 @@ export default () => {
       filename: 'bundle.js',
       publicPath: '/',
       assetModuleFilename: 'assets/[name][ext]',
+      clean: true,
     },
     resolve: {
       extensions: ['.jsx', '.js', '.tsx', '.ts', '.json', '.png', '.svg'],
@@ -88,7 +86,7 @@ export default () => {
           test: /\.(ts|tsx)$/,
           exclude: /node_modules/,
           use: {
-            loader: 'swc-loader',
+            loader: 'builtin:swc-loader',
             options: {
               jsc: {
                 parser: {
@@ -134,19 +132,21 @@ export default () => {
       allowedHosts: 'all',
     },
     optimization: {
-      minimizer: [new MinimizerPlugin({ minify: MinimizerPlugin.swcMinify })],
+      minimizer: [
+        new rspack.SwcJsMinimizerRspackPlugin({
+          extractComments: true,
+        }),
+        new rspack.LightningCssMinimizerRspackPlugin(),
+      ],
     },
     devtool: 'source-map',
     plugins: [
-      new CleanWebpackPlugin(),
-      new HtmlWebpackPlugin({
+      new rspack.HtmlRspackPlugin({
         template: path.join('./public', `index-${assetVariant}.html`),
         favicon: `./src/client/app/${assetResolveDir}/favicon/favicon.ico`,
-        // @ts-ignore - type definition is incorrect, chunksSortMode 'none' only performs identity mapping (no-sort).
-        chunksSortMode: 'none',
         meta: metaVariant,
       }),
-      new webpack.DefinePlugin({
+      new rspack.DefinePlugin({
         'process.env.ASSET_VARIANT': JSON.stringify(assetVariant),
         'process.env.DD_SERVICE': JSON.stringify(ddService),
         'process.env.DD_ENV': JSON.stringify(ddEnv),

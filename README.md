@@ -22,8 +22,8 @@ The official Singapore government link shortener.
     - [Folder Structure](#folder-structure)
     - [Asset variants](#asset-variants)
     - [Oxlint](#oxlint)
-    - [Webpack](#webpack)
-    - [Webpack dev server](#webpack-dev-server)
+    - [Rspack](#rspack)
+    - [Rspack dev server](#rspack-dev-server)
     - [ts-node-dev](#ts-node-dev)
     - [Express](#express)
     - [Concurrently](#concurrently)
@@ -70,7 +70,7 @@ pnpm run dev
 
 Docker-compose will spin up a postgresql database and redis container to be connected to the backend server.
 Once the setup is complete, the local version of GoGovSG can be accessed on your browser via `localhost:3000`.
-Note that 3000 is the port number that the webpack dev server listens on; the backend server actually listens
+Note that 3000 is the port number that the rspack dev server listens on; the backend server actually listens
 on port 8080 instead.
 
 Because redirects are served directly from the backend, shortlinks can be accessed via `localhost:3000/shortlink`,
@@ -168,7 +168,7 @@ After these have been set up, set the environment variables according to the tab
 |      GCS_BUCKET       |   Yes    |       Name of bucket in GCS to write to       | No                         |
 | CRONITOR_MONITOR_CODE |    No    | ID for Cronitor monitor to monitor batch jobs | No                         |
 
-Trigger the typescript compilation and webpack bundling process by calling `pnpm run build`.
+Trigger the typescript compilation and rspack bundling process by calling `pnpm run build`.
 
 Finally, start the production server by running `pnpm start`.
 
@@ -249,36 +249,20 @@ This repository serves as the codebase to serve three link shortener environment
 
 Run `pnpm run lint` / `pnpm run lint:fix` to lint, and `pnpm run format` / `pnpm run format:check` to format.
 
-### Webpack
+### Rspack
 
-[Webpack](https://webpack.js.org/) is a module bundler. Its main purpose is to bundle JavaScript files for usage in a browser.
+[Rspack](https://rspack.rs/) is a Rust-based, webpack-compatible module bundler. `rspack.config.ts` describes how the client is bundled:
 
-[webpack.config.js](https://webpack.js.org/configuration/) file is used to describe the configurations required for webpack.
-
-1. **entry:** entry: ./src/client/app/index.tsx is where the application starts executing and webpack starts bundling.
-2. **output path and filename:** the target directory and the filename for the bundled output
+1. **entry:** `./src/client/app/index.tsx` is where the application starts executing and bundling begins.
+2. **output:** the target directory and filename for the bundle; `output.clean` empties `dist` before each build.
 3. **resolve:** We use aliasing at bundle time to inject and resolve the right asset variant path, which allows us to easily switch between asset folders for the different environments.
-4. **module loaders:** Module loaders are transformations that are applied on the source code of a module. We pass all TypeScript/TSX files through [swc-loader](https://github.com/swc-project/swc-loader) to transform them to ES2020 JavaScript. Fonts and images are emitted as files using webpack's built-in [asset modules](https://webpack.js.org/guides/asset-modules/) (`asset/resource`).
-5. **Dev Server:** Configurations for the webpack-dev-server which will be described incoming section.
-6. **plugins:** [clean-webpack-plugin](https://github.com/johnagan/clean-webpack-plugin) is a webpack plugin to remove the build folder(s) before building. [html-webpack-plugin](https://github.com/jantimon/html-webpack-plugin) simplifies creation of HTML files to serve your webpack bundles. It loads the template (public/index.html) and injects the output bundle.
+4. **module rules:** TypeScript/TSX files go through Rspack's built-in SWC loader (`builtin:swc-loader`) to ES2020. Fonts and images are emitted as files using [asset modules](https://rspack.rs/guide/features/asset-module) (`asset/resource`). Production builds are minified by Rspack's built-in SWC minifier.
+5. **devServer:** see below.
+6. **plugins:** `HtmlRspackPlugin` loads the template (`public/index-<variant>.html`) and injects the bundle; `DefinePlugin` inlines the asset variant and Datadog env.
 
-### Webpack dev server
+### Rspack dev server
 
-[Webpack dev server](https://webpack.js.org/configuration/dev-server/) is used along with webpack. It provides a development server that provides live reloading for the client side code. This should be used for development only.
-
-The devServer section of webpack.config.js contains the configuration required to run webpack-dev-server which is given below.
-
-```javascript
-devServer: {
-    port: 3000,
-    open: true,
-    proxy: {
-        "/api": "http://localhost:8080"
-    }
-}
-```
-
-[**Port**](https://webpack.js.org/configuration/dev-server/#devserver-port) specifies the Webpack dev server to listen on this particular port (3000 in this case). When [**open**](https://webpack.js.org/configuration/dev-server/#devserver-open) is set to true, it will automatically open the home page on startup. [Proxying](https://webpack.js.org/configuration/dev-server/#devserver-proxy) URLs can be useful when we have a separate API backend development server and we want to send API requests on the same domain. In our case, we have a Node.js/Express backend where we want to send the API requests to.
+`pnpm run client-dev` runs `rspack dev`, which serves the client on port 3000 with hot reloading and proxies everything except the bundle and assets to the Express server on `localhost:8080`. This should be used for development only.
 
 ### ts-node-dev
 
@@ -306,12 +290,12 @@ Express is a web application framework for Node.js. It is used to build our back
 
 ### Concurrently
 
-[Concurrently](https://github.com/kimmobrunfeldt/concurrently) is used to run multiple commands concurrently. I am using it to run the webpack dev server and the backend node server concurrently in the development environment. Below are the package.json script commands used.
+[Concurrently](https://github.com/kimmobrunfeldt/concurrently) is used to run multiple commands concurrently. It runs the rspack dev server and the backend node server together inside the dev container. Below are the package.json script commands used.
 
 ```javascript
-"client": "webpack-dev-server --mode development --devtool inline-source-map --hot",
-"server": "nodemon src/server/index.js",
-"dev": "concurrently \"pnpm run server\" \"pnpm run client\""
+"client-dev": "NODE_OPTIONS='--import tsx' rspack dev --mode development --host 0.0.0.0 --devtool inline-source-map --hot",
+"server-dev": "tsx watch --inspect=0.0.0.0 -r dotenv/config src/server/index.ts",
+"docker-dev": "concurrently \"pnpm run server-dev\" \"pnpm run client-dev\""
 ```
 
 ### VSCode + Oxc

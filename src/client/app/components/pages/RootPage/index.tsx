@@ -17,7 +17,7 @@ import MessageSnackbar from '../../MessageSnackbar'
 import ScrollToTop from './ScrollToTop'
 import ApiIntegrationPage from '../../../../apiintegration'
 
-// Add extra favicons to webpack bundle
+// Add extra favicons to the bundle
 import '@assets/favicon/android-chrome-192x192.png'
 import '@assets/favicon/android-chrome-512x512.png'
 import '@assets/favicon/apple-touch-icon.png'
