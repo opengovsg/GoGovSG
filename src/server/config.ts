@@ -6,7 +6,6 @@ import { parse } from 'url'
 import { parse as parseUri } from 'pg-connection-string'
 import assetVariant from '../shared/util/asset-variant.js'
 import generateOTP, { OtpFunction } from './util/otp.js'
-import trustedProxies from './util/proxy.js'
 
 // Check environment
 export const DEV_ENV: boolean = process.env.NODE_ENV === 'development'
@@ -96,11 +95,12 @@ if (ffOneGovSgLogin) {
 
 const otpFunction: OtpFunction | null = generateOTP
 let transporterOpts: SMTPPoolOptions | null = null
-let proxy: string[] | false = trustedProxies(
-  // Unset means behind Cloudflare, as every environment was before it could
-  // be removed
-  process.env.BEHIND_CLOUDFLARE !== 'false',
-)
+// Proxies that append to X-Forwarded-For before the app: the load balancer,
+// and Cloudflare while it fronts the app. Unset means behind Cloudflare, as
+// every environment was before it could be removed
+const CLOUDFLARE_AND_LOAD_BALANCER_HOPS = 2
+let proxy: number | false =
+  Number(process.env.TRUST_PROXY_HOPS) || CLOUDFLARE_AND_LOAD_BALANCER_HOPS
 let cookieConfig = null
 let otpLimit: number = 5
 
@@ -220,7 +220,7 @@ export const redisSafeBrowsingUri = process.env
   .REDIS_SAFE_BROWSING_URI as string
 export const getOTP: OtpFunction = otpFunction
 export const transporterOptions: SMTPPoolOptions = transporterOpts
-export const trustProxy: string[] | false = proxy
+export const trustProxy: number | false = proxy
 export const otpRateLimit: number = otpLimit
 export const cookieSettings: CookieSettings = cookieConfig
 export const cookieSessionMaxSizeBytes =
