@@ -1,9 +1,9 @@
 name: Deploy to staging
 
-permissions:
-  contents: read
-  id-token: write
+permissions: {}
 
+# GHA is free for public repos
+# jactionlint ignore=concurrency-limits
 on:
   push:
     branches:
@@ -33,6 +33,9 @@ jobs:
             serverless_service: health
             eb_env: health-staging
             use_existing_version: true
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/build-and-deploy.yml
     with:
       asset_variant: ${{ matrix.variant.asset_variant }}
