@@ -122,9 +122,18 @@ const app = express()
 // Secret enables signed cookies (req.signedCookies), used by the one.gov.sg
 // login flow's own short-lived, SameSite=Lax transaction cookie.
 app.use(cookieParser(sessionSettings.secret))
+// Helmet 4 sent this; Helmet 7 dropped it. max-age=0 is a no-op and
+// browsers no longer read Expect-CT, so this can go whenever.
+app.use((_req, res, next) => {
+  res.setHeader('Expect-CT', 'max-age=0')
+  next()
+})
+// The useDefaults/false/maxAge overrides pin Helmet 9 to the exact headers
+// Helmet 4.6 sent; each is a Helmet 5+ default we have not opted into yet.
 app.use(
   helmet({
     contentSecurityPolicy: {
+      useDefaults: false,
       directives: {
         defaultSrc: ["'self'"],
         styleSrc: [
@@ -159,6 +168,10 @@ app.use(
       },
       reportOnly: cspOnlyReportViolations,
     },
+    crossOriginOpenerPolicy: false,
+    crossOriginResourcePolicy: false,
+    originAgentCluster: false,
+    strictTransportSecurity: { maxAge: 15552000, includeSubDomains: true },
   }),
 )
 

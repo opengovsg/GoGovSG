@@ -221,8 +221,8 @@ importers:
         specifier: ^22.3.0
         version: 22.3.0(supports-color@10.2.2)
       helmet:
-        specifier: ^4.6.0
-        version: 4.6.0
+        specifier: ^9.0.0
+        version: 9.0.0
       history:
         specifier: ^4.10.1
         version: 4.10.1
@@ -5636,9 +5636,9 @@ packages:
     resolution: {integrity: sha512-F/1DnUGPopORZi0ni+CvrCgHQ5FyEAHRLSApuYWMmrbSwoN2Mn/7k+Gl38gJnR7yyDZk6WLXwiGod1JOWNDKGw==}
     hasBin: true
 
-  helmet@4.6.0:
-    resolution: {integrity: sha512-HVqALKZlR95ROkrnesdhbbZJFi/rIVSoNq6f3jA/9u6MIbTsPh3xZwihjeI5+DO/2sOV6HMHooXcEOuwskHpTg==}
-    engines: {node: '>=10.0.0'}
+  helmet@9.0.0:
+    resolution: {integrity: sha512-qUB7OsI+3U0xCSYLJZE10TwIwG+I87WtJYUhSc/A/uEiWMYW8y425Ey8OODnZXm+P8WCr8qdtWEMHnH2D/bgfg==}
+    engines: {node: '>=22.0.0'}
 
   history@4.10.1:
     resolution: {integrity: sha512-36nwAD620w12kuzPAsyINPWJqlNbij+hpK1k9XRloDtym8mxzGYl2c17LnV6IAGB2Dmg4tEa7G7DlawS0+qjew==}
@@ -14019,7 +14019,7 @@ snapshots:
 
   he@1.2.0: {}
 
-  helmet@4.6.0: {}
+  helmet@9.0.0: {}
 
   history@4.10.1:
     dependencies:

@@ -87,7 +87,7 @@
     "express-session": "^1.19.0",
     "file-saver": "^2.0.5",
     "file-type": "^22.3.0",
-    "helmet": "^4.6.0",
+    "helmet": "^9.0.0",
     "history": "^4.10.1",
     "hot-shots": "^18.0.1",
     "i18next": "^27.2.13",
