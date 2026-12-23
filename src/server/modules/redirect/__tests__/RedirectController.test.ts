@@ -1,7 +1,6 @@
 /* eslint-disable no-underscore-dangle */
 import httpMocks from 'node-mocks-http'
 import redisMock from 'redis-mock'
-import SequelizeMock from 'sequelize-mock'
 
 import { DependencyIds } from '../../../constants'
 import { ACTIVE } from '../../../models/types'
@@ -22,11 +21,10 @@ import {
   RedirectService,
 } from '../services'
 import { RedirectDestination } from '../../../repositories/types'
+import { mockModel, sequelizeMock } from '../../../../../test/server/api/util'
 
 const redisMockClient = redisMock.createClient()
-const sequelizeMock = new SequelizeMock()
-
-const urlModelMock = sequelizeMock.define(
+const urlModelMock = mockModel(
   'url',
   {
     shortUrl: 'a',
@@ -38,14 +36,12 @@ const urlModelMock = sequelizeMock.define(
     },
   },
   {
-    instanceMethods: {
-      findOne: () => {},
-      increment: () => {},
-    },
+    findOne: () => {},
+    increment: () => {},
   },
 )
 
-const clicksModelMock = sequelizeMock.define(
+const clicksModelMock = mockModel(
   'daily_stats',
   [
     {
@@ -65,13 +61,11 @@ const clicksModelMock = sequelizeMock.define(
     },
   ],
   {
-    instanceMethods: {
-      increment: () => {},
-    },
+    increment: () => {},
   },
 )
 
-const heatMapModelMock = sequelizeMock.define(
+const heatMapModelMock = mockModel(
   'weekday_stats',
   [
     {
@@ -91,13 +85,11 @@ const heatMapModelMock = sequelizeMock.define(
     },
   ],
   {
-    instanceMethods: {
-      increment: () => {},
-    },
+    increment: () => {},
   },
 )
 
-const devicesModelMock = sequelizeMock.define(
+const devicesModelMock = mockModel(
   'devices_stats',
   {
     shortUrl: 'a',
@@ -107,18 +99,16 @@ const devicesModelMock = sequelizeMock.define(
     others: 0,
   },
   {
-    instanceMethods: {
-      increment: () => {},
-    },
+    increment: () => {},
   },
 )
 
-const userModelMock = sequelizeMock.define('user', {
+const userModelMock = mockModel('user', {
   id: 1,
   email: 'test@example.com',
 })
 
-const urlClicksModelMock = sequelizeMock.define('url_clicks', {
+const urlClicksModelMock = mockModel('url_clicks', {
   shortUrl: 'a',
   clicks: 0,
 })

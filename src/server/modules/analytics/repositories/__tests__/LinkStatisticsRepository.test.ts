@@ -146,8 +146,7 @@ describe('LinkStatisticsRepository', () => {
   })
 
   it('correctly calls sequelize from updateLinkStatistics', () => {
-    const query = jest.spyOn(sequelizeMock, 'query')
-    sequelizeMock.$queueQueryResult({})
+    const query = jest.spyOn(sequelizeMock, 'query').mockResolvedValueOnce({})
 
     const device = 'desktop'
 
