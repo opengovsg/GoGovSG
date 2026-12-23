@@ -6,6 +6,7 @@ import { parse } from 'url'
 import { parse as parseUri } from 'pg-connection-string'
 import assetVariant from '../shared/util/asset-variant.js'
 import generateOTP, { OtpFunction } from './util/otp.js'
+import trustedProxies from './util/proxy.js'
 
 // Check environment
 export const DEV_ENV: boolean = process.env.NODE_ENV === 'development'
@@ -95,7 +96,11 @@ if (ffOneGovSgLogin) {
 
 const otpFunction: OtpFunction | null = generateOTP
 let transporterOpts: SMTPPoolOptions | null = null
-let proxy: boolean = true
+let proxy: string[] | false = trustedProxies(
+  // Unset means behind Cloudflare, as every environment was before it could
+  // be removed
+  process.env.BEHIND_CLOUDFLARE !== 'false',
+)
 let cookieConfig = null
 let otpLimit: number = 5
 
@@ -215,7 +220,7 @@ export const redisSafeBrowsingUri = process.env
   .REDIS_SAFE_BROWSING_URI as string
 export const getOTP: OtpFunction = otpFunction
 export const transporterOptions: SMTPPoolOptions = transporterOpts
-export const trustProxy: boolean = proxy
+export const trustProxy: string[] | false = proxy
 export const otpRateLimit: number = otpLimit
 export const cookieSettings: CookieSettings = cookieConfig
 export const cookieSessionMaxSizeBytes =
