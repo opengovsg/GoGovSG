@@ -10,6 +10,10 @@ updates:
     directory: /
     schedule:
       interval: daily
+    ignore:
+      # Stay on the 1.x line.
+      - dependency-name: ua-parser-js
+        versions: ['>=2.0.0']
     groups:
       # --- Build toolchains (tight coupling) ---
 
