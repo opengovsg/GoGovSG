@@ -99,8 +99,16 @@ let transporterOpts: SMTPPoolOptions | null = null
 // and Cloudflare while it fronts the app. Unset means behind Cloudflare, as
 // every environment was before it could be removed
 const CLOUDFLARE_AND_LOAD_BALANCER_HOPS = 2
-let proxy: number | false =
-  Number(process.env.TRUST_PROXY_HOPS) || CLOUDFLARE_AND_LOAD_BALANCER_HOPS
+const trustProxyHops = Number(
+  process.env.TRUST_PROXY_HOPS || CLOUDFLARE_AND_LOAD_BALANCER_HOPS,
+)
+// At least 1: the load balancer always fronts the app, so 0 would make every
+// client's IP the load balancer's. Infinity would trust a forged header
+if (!Number.isSafeInteger(trustProxyHops) || trustProxyHops < 1) {
+  logger.error('ERROR: TRUST_PROXY_HOPS must be a positive integer')
+  process.exit(1)
+}
+let proxy: number | false = trustProxyHops
 let cookieConfig = null
 let otpLimit: number = 5
 
