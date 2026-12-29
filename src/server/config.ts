@@ -95,7 +95,20 @@ if (ffOneGovSgLogin) {
 
 const otpFunction: OtpFunction | null = generateOTP
 let transporterOpts: SMTPPoolOptions | null = null
-let proxy: boolean = true
+// Proxies that append to X-Forwarded-For before the app: the load balancer,
+// and Cloudflare while it fronts the app. Unset means behind Cloudflare, as
+// every environment was before it could be removed
+const CLOUDFLARE_AND_LOAD_BALANCER_HOPS = 2
+const trustProxyHops = Number(
+  process.env.TRUST_PROXY_HOPS || CLOUDFLARE_AND_LOAD_BALANCER_HOPS,
+)
+// At least 1: the load balancer always fronts the app, so 0 would make every
+// client's IP the load balancer's. Infinity would trust a forged header
+if (!Number.isSafeInteger(trustProxyHops) || trustProxyHops < 1) {
+  logger.error('ERROR: TRUST_PROXY_HOPS must be a positive integer')
+  process.exit(1)
+}
+let proxy: number | false = trustProxyHops
 let cookieConfig = null
 let otpLimit: number = 5
 
@@ -215,7 +228,7 @@ export const redisSafeBrowsingUri = process.env
   .REDIS_SAFE_BROWSING_URI as string
 export const getOTP: OtpFunction = otpFunction
 export const transporterOptions: SMTPPoolOptions = transporterOpts
-export const trustProxy: boolean = proxy
+export const trustProxy: number | false = proxy
 export const otpRateLimit: number = otpLimit
 export const cookieSettings: CookieSettings = cookieConfig
 export const cookieSessionMaxSizeBytes =

@@ -68,8 +68,6 @@ import assetVariant from '../shared/util/asset-variant.js'
 import dogstatsd, { ERROR_UNHANDLED_REJECTION } from './util/dogstatsd.js'
 import errorHandler from './util/errorHandler.js'
 // Define our own token for client ip
-// req.headers['cf-connecting-ip'] : Cloudflare
-
 // req.ip : Contains the remote IP address of the request.
 // If trust proxy setting is true,
 // the value of this property is derived from the left-most entry in the X-Forwarded-For header.
