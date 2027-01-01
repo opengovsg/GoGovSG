@@ -1,0 +1,4 @@
+rules:
+  # `$/` self-repository syntax is newer than jactionlint; revisit once it parses it.
+  self-repository:
+    disable: true

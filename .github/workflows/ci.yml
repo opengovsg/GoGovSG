@@ -1,4 +1,6 @@
 name: ci
+# GHA is free for public repos
+# jactionlint ignore=concurrency-limits
 on:
   workflow_dispatch:
   push:
@@ -15,32 +17,63 @@ jobs:
   lint:
     name: Lint
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm run lint
 
   format:
     name: Format
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm run format:check
 
   typecheck:
     name: Typecheck
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm run typecheck
+
+  # Lint workflows with jactionlint (https://github.com/jdx/jactionlint)
+  # and audit them for security issues with zizmor (https://docs.zizmor.sh)
+  workflow-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Run both even if one fails; the group's implicit wait fails the job afterwards
+      - parallel:
+          - uses: jdx/jactionlint@a802612e0846e690cda57bfdd3113b53cf4683a2 # v2.7.2
+          - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+            with:
+              # Report as PR annotations instead of SARIF upload, so the job needs no security-events: write
+              advanced-security: false
+              annotations: true
 
   build:
     name: Build
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - run: pnpm run build
         env:
@@ -49,8 +82,11 @@ jobs:
   supply-chain:
     name: Supply Chain Verification
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # lockfile-lint doesn't understand pnpm-lock.yaml's format (only npm/yarn) --
       # pnpm's own signature verification is the native equivalent.
       - uses: ./.github/actions/setup
@@ -66,8 +102,11 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Configure Datadog Test Visibility
         # Non-blocking: this action installs dd-trace from the npm registry, so
@@ -86,12 +125,15 @@ jobs:
   playwright:
     name: End To End Tests (${{ matrix.browser }})
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       # Do not inject CLOUDMERSIVE_KEY here. Live virus scans flake
       # (rate limits / timeouts / allowInvalidFiles on NUL fixtures), which
@@ -128,8 +170,11 @@ jobs:
   integration:
     name: Integration Tests
     runs-on: ubuntu-22.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup
       - name: Start the stack
         # server-only: this suite drives the API directly and never loads a
