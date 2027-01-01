@@ -3,7 +3,6 @@
 import { Request } from 'express'
 import httpMocks from 'node-mocks-http'
 import redisMock from 'redis-mock'
-import SequelizeMock from 'sequelize-mock'
 import { container } from '../../../src/server/util/inversify'
 import { DependencyIds } from '../../../src/server/constants'
 import { ACTIVE } from '../../../src/server/models/types'
@@ -115,9 +114,57 @@ export class MockSequelizeTransaction {
   }
 }
 
-export const sequelizeMock = new SequelizeMock()
+type Row = Record<string, any>
 
-export const urlModelMock = sequelizeMock.define(
+export function mockModel(
+  tableName: string,
+  defaults: Row | Row[],
+  instanceMethods: Row = {},
+) {
+  const build = (values: Row = {}): Row => {
+    const data: Row = {
+      createdAt: new Date(),
+      updatedAt: new Date(),
+      ...defaults,
+      ...values,
+    }
+    return {
+      ...data,
+      dataValues: data,
+      ...instanceMethods,
+      get: (key?: string) =>
+        typeof key === 'string' ? data[key] : { ...data },
+      toJSON: () => ({ ...data }),
+      save: async () => build(data),
+      update: async (changes: Row) => build({ ...data, ...changes }),
+      destroy: async () => undefined,
+      reload: async () => build(data),
+    }
+  }
+  const model = {
+    findOne: async (opts?: { where?: Row }) => build(opts?.where),
+    findByPk: async (id: any) => build({ id }),
+    findAll: async (opts?: { where?: Row }) => [build(opts?.where)],
+    create: async (values?: Row) => build(values),
+    findOrCreate: async (opts?: { where?: Row }) => [build(opts?.where), true],
+    update: async () => [1],
+    destroy: async () => 1,
+    scope: () => model,
+    getTableName: () => tableName,
+  }
+  return model
+}
+
+export const sequelizeMock = {
+  transaction: (fn?: (t: Row) => Promise<any>) =>
+    fn ? fn({}) : Promise.resolve({}),
+  query: async (): Promise<any> => undefined,
+  literal: (arg: any) => arg,
+  define: (tableName: string, defaults: Row = {}) =>
+    mockModel(tableName, defaults),
+}
+
+export const urlModelMock = mockModel(
   'url',
   {
     shortUrl: 'a',
@@ -130,25 +177,23 @@ export const urlModelMock = sequelizeMock.define(
     },
   },
   {
-    instanceMethods: {
-      findOne: () => {},
-      increment: () => {},
-      findByPk: () => {},
-    },
+    findOne: () => {},
+    increment: () => {},
+    findByPk: () => {},
   },
 )
 
-export const tagModelMock = sequelizeMock.define('tag', {
+export const tagModelMock = mockModel('tag', {
   tagString: 'Tag',
   tagKey: 'tag',
 })
 
-export const urlClicksModelMock = sequelizeMock.define('url_clicks', {
+export const urlClicksModelMock = mockModel('url_clicks', {
   shortUrl: 'a',
   clicks: 3,
 })
 
-export const clicksModelMock = sequelizeMock.define(
+export const clicksModelMock = mockModel(
   'daily_stats',
   [
     {
@@ -168,13 +213,11 @@ export const clicksModelMock = sequelizeMock.define(
     },
   ],
   {
-    instanceMethods: {
-      increment: () => {},
-    },
+    increment: () => {},
   },
 )
 
-export const heatMapModelMock = sequelizeMock.define(
+export const heatMapModelMock = mockModel(
   'weekday_stats',
   [
     {
@@ -194,13 +237,11 @@ export const heatMapModelMock = sequelizeMock.define(
     },
   ],
   {
-    instanceMethods: {
-      increment: () => {},
-    },
+    increment: () => {},
   },
 )
 
-export const devicesModelMock = sequelizeMock.define(
+export const devicesModelMock = mockModel(
   'devices_stats',
   {
     shortUrl: 'a',
@@ -210,9 +251,7 @@ export const devicesModelMock = sequelizeMock.define(
     others: 0,
   },
   {
-    instanceMethods: {
-      increment: () => {},
-    },
+    increment: () => {},
   },
 )
 

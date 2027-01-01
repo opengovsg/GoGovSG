@@ -1,10 +1,7 @@
 /* eslint-disable node/global-require */
-import SequelizeMock from 'sequelize-mock'
 import { JobStatusEnum } from '../../../../../shared/util/jobs'
 
-export const sequelizeMock = new SequelizeMock()
-
-export const jobModelMock = {
+const jobModelMock = {
   create: jest.fn(),
   scope: jest.fn(),
   findByPk: jest.fn(),
